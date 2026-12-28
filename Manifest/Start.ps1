@@ -15,13 +15,17 @@ function RunGit {
 if (!(Test-Path -LiteralPath "$gitDir/HEAD")) { RunGit init --bare }
 if (!$Offline) {
     Write-Host 'Pobieranie z prywatnego GitHub. W razie potrzeby zaloguj sie w przegladarce.'
-    RunGit fetch --depth=1 --no-tags $repo refs/heads/main
+    RunGit fetch --depth=1 --no-tags $repo '+refs/heads/main:refs/remotes/origin/main'
+    $commit=RunGit rev-parse --verify refs/remotes/origin/main
+} else {
+    $commit=RunGit rev-parse --verify refs/witcher/ready
 }
-$commit=RunGit rev-parse --verify FETCH_HEAD
+
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $files=@{}
 foreach ($id in 'witcher-expanded','witcher-library') {
-    $dir=Join-Path $cache "$commit/$id"
+    $tree=RunGit rev-parse --verify "${commit}:Windows/$id"
+    $dir=Join-Path $cache "$tree/$id"
     [void][IO.Directory]::CreateDirectory($dir)
     $zip=Join-Path $dir 'module.zip'
     $json=Join-Path $dir 'module.json'
@@ -43,6 +47,7 @@ foreach ($id in 'witcher-expanded','witcher-library') {
     $files["/$id/module.zip"]=$zip
     $files["/$id/module.json"]=$json
 }
+if (!$Offline) { RunGit update-ref refs/witcher/ready $commit }
 $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,38764)
 $listener.ExclusiveAddressUse=$true
 $listener.Start()
