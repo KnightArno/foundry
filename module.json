@@ -1,0 +1,31 @@
+{
+  "id": "witcher-expanded",
+  "title": "Witcher Expanded",
+  "version": "0.1.2",
+  "url": "https://github.com/KnightArno/foundry",
+  "manifest": "https://raw.githubusercontent.com/KnightArno/foundry/main/module.json",
+  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.1.2.zip",
+  "compatibility": {
+    "minimum": "11",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "TheWitcherTRPG",
+        "type": "system"
+      }
+    ]
+  },
+  "esmodules": [
+    "main.mjs"
+  ],
+  "packs": [
+    {
+      "name": "sources",
+      "label": "Indeks źródeł",
+      "path": "packs/sources-fd807df2f149",
+      "type": "JournalEntry"
+    }
+  ]
+}
