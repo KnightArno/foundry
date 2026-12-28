@@ -1,0 +1,61 @@
+{
+  "id": "witcher-library",
+  "title": "Witcher • Biblioteka prywatna",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "maximum": "14"
+  },
+  "packs": [
+    {
+      "name": "lands",
+      "label": "Biblioteka • Lords and Lands",
+      "path": "packs/lands",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "NONE"
+      }
+    },
+    {
+      "name": "journal",
+      "label": "Biblioteka • A Witcher’s Journal",
+      "path": "packs/journal",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "NONE"
+      }
+    },
+    {
+      "name": "tales",
+      "label": "Biblioteka • A Book of Tales",
+      "path": "packs/tales",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "NONE"
+      }
+    },
+    {
+      "name": "chaos",
+      "label": "Biblioteka • A Tome of Chaos",
+      "path": "packs/chaos",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "NONE"
+      }
+    },
+    {
+      "name": "core",
+      "label": "Biblioteka • The Witcher TRPG v1.3",
+      "path": "packs/core",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "NONE"
+      }
+    }
+  ]
+}
