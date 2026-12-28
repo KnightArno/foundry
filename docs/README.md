@@ -1,3 +1,5 @@
+Do instalacji przez manifest na lokalnym Windows użyj [instrukcji i programu Start.bat](../Manifest/README.md). Poniżej opisano instalację alternatywną.
+
 # Witcher Expanded 0.3.0 + Biblioteka 1.0
 
 Pobierz Code → Download ZIP po zalogowaniu do GitHuba. Rozpakuj całość poza Foundry Data. Zamknij Foundry. Uruchom Windows/Install.bat i potwierdź wpisując TAK. Instalator odkłada poprzednie foldery obu modułów w WitcherExpanded-backups/local-* obok Data. Własne pliki z tych folderów pozostaną w kopii. Polityka Windows musi zezwalać na uruchamianie lokalnych skryptów PowerShell. Alternatywnie po zabezpieczeniu poprzednich folderów skopiuj oba katalogi witcher-* z Windows do Data/modules przy wyłączonym Foundry.
