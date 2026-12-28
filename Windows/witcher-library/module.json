@@ -1,7 +1,7 @@
 {
   "id": "witcher-library",
   "title": "Witcher • Biblioteka prywatna",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": {
     "minimum": "13",
     "maximum": "14"
@@ -57,5 +57,7 @@
         "ASSISTANT": "NONE"
       }
     }
-  ]
+  ],
+  "manifest": "http://127.0.0.1:38764/witcher-library/module.json",
+  "download": "http://127.0.0.1:38764/witcher-library/module.zip"
 }
