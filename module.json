@@ -1,10 +1,10 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "https://raw.githubusercontent.com/KnightArno/foundry/main/module.json",
-  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.4.0.zip",
+  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.5.0.zip",
   "compatibility": {
     "minimum": "11",
     "maximum": "14"
@@ -49,6 +49,72 @@
       "type": "Item",
       "system": "TheWitcherTRPG",
       "path": "packs/professions-e8c243be1d7c",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "spells",
+      "label": "Witcher Expanded • Zaklęcia",
+      "type": "Item",
+      "system": "TheWitcherTRPG",
+      "path": "packs/spells-f8a7bea27c87",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "invocations",
+      "label": "Witcher Expanded • Inwokacje",
+      "type": "Item",
+      "system": "TheWitcherTRPG",
+      "path": "packs/invocations-9cadb7ee48ef",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "signs",
+      "label": "Witcher Expanded • Znaki",
+      "type": "Item",
+      "system": "TheWitcherTRPG",
+      "path": "packs/signs-6a530211e139",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rituals",
+      "label": "Witcher Expanded • Rytuały",
+      "type": "Item",
+      "system": "TheWitcherTRPG",
+      "path": "packs/rituals-a0e5a3c6cce7",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "hexes",
+      "label": "Witcher Expanded • Klątwy",
+      "type": "Item",
+      "system": "TheWitcherTRPG",
+      "path": "packs/hexes-d38d73d8c353",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gifts",
+      "label": "Witcher Expanded • Dary magiczne",
+      "type": "Item",
+      "system": "TheWitcherTRPG",
+      "path": "packs/gifts-aa33e05a938d",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"

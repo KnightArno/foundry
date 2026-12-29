@@ -51,6 +51,7 @@ Hooks.once("ready", () => {
   });
   function refreshSkills() {
     const a = actor();
+    refreshMagic();
     skills.replaceChildren();
     for (const [key, skill] of Object.entries(globalThis.CONFIG?.WITCHER?.skillMap ?? {})) {
       const attr = skill?.attribute?.name;
@@ -63,8 +64,27 @@ Hooks.once("ready", () => {
     status.textContent = !a ? game.user?.isGM ? "Możesz przeglądać wpisy. Utwórz lub zaimportuj postać, aby dodać je do karty." : "Utwórz postać lub poproś MG o prawa właściciela." :
       roll.disabled ? "System nie udostępnia testów dla tej karty." : "";
   }
+  const isMagic=item=>["spell","ritual","hex"].includes(item.type);
+  const known=select("Magia na karcie");
+  const cast=button(panel,"Użyj magii z karty",async()=>{
+    const a=actor();
+    const item=a?.items.get(known.value);
+    if(!a?.isOwner || !item || !isMagic(item)) throw Error("Odśwież kartę postaci.");
+    if(!item.system.stamina && !item.system.staminaIsVar) throw Error("Koszt wynosi 0 STA. System wymusza 1 STA, rozlicz tę zdolność ręcznie.");
+    if(typeof a.useItem!=="function") throw Error("System nie udostępnia useItem.");
+    panel.close();
+    return a.useItem(item.id);
+  });
+  function refreshMagic(){
+    known.replaceChildren();
+    for(const item of actor()?.items??[]){
+      if(isMagic(item))known.add(new Option(item.name+" · STA "+(item.system.staminaIsVar?"?":item.system.stamina),item.id));
+    }
+    cast.disabled=!known.length;
+    if(!known.length)known.add(new Option("Brak magii na karcie",""));
+  }
   const category=select("Kompendium");
-  for (const [key,label] of [["weapons","Broń"],["armor","Pancerze"],["professions","Profesje"]]) category.add(new Option(label,key));
+  for (const [key,label] of [["weapons","Broń"],["armor","Pancerze"],["professions","Profesje"],["spells","Zaklęcia"],["invocations","Inwokacje"],["signs","Znaki"],["rituals","Rytuały"],["hexes","Klątwy"],["gifts","Dary magiczne"]]) category.add(new Option(label,key));
   const choice=select("Wpis z podręcznika");
   const info=element(panel,"p");
   const currentPack=()=>game.packs.get(id+"."+category.value);
@@ -77,7 +97,7 @@ Hooks.once("ready", () => {
     const target=actor();
     if (!target?.isOwner) throw Error("Wybierz własną postać.");
     const doc=await currentPack().getDocument(choice.value);
-    if (!["weapon","armor","profession"].includes(doc?.type)) throw Error("Nieprawidłowy typ wpisu.");
+    if (!["weapon","armor","profession","spell","ritual","hex"].includes(doc?.type)) throw Error("Nieprawidłowy typ wpisu.");
     if (doc.type==="profession" && target.type!=="character") throw Error("Wybierz postać typu character.");
     if (target.items.some(i=>i.type===doc.type && (doc.type==="profession" || i.name===doc.name))) {
       throw Error("Na karcie jest już ten przedmiot lub przypisana profesja. Niczego nie zmieniono.");
@@ -87,12 +107,19 @@ Hooks.once("ready", () => {
     try {
       const [created]=await target.createEmbeddedDocuments("Item",[{name:doc.name,type:doc.type,system:doc.toObject().system}]);
       if (!created) throw Error("System nie zapisał wpisu.");
+      if(isMagic(created)){
+        refreshMagic();
+        known.value=created.id;
+        info.textContent="Dodano "+created.name+" · "+target.name;
+        return;
+      }
       info.textContent="Dodano "+created.name+" · "+target.name+(doc.type==="profession"?" · Ustaw poziomy na karcie.":" · Załóż na karcie.");
     } finally {add.disabled=false}
   });
   async function loadItems(){
     const pack=currentPack();
     choice.replaceChildren();
+    showDetails();
     preview.disabled=add.disabled=true;
     info.textContent="Wczytywanie…";
     try {
@@ -103,8 +130,24 @@ Hooks.once("ready", () => {
       preview.disabled=!choice.length;
       add.disabled=!choice.length || !actor()?.isOwner;
       info.textContent="Wpisów: "+choice.length;
+      showDetails();
     } catch(e){info.textContent=e.message}
   }
+  const detail=element(panel,"p");
+  panel.insertBefore(detail,preview);
+  let detailSeq=0;
+  async function showDetails(){
+    const seq=++detailSeq;
+    detail.textContent="";
+    if(!choice.value || !["spells","invocations","signs","rituals","hexes","gifts"].includes(category.value))return;
+    try{
+      const doc=await currentPack().getDocument(choice.value);
+      if(seq!==detailSeq)return;
+      const s=doc.system;
+      detail.textContent=[s.level||s.danger,"STA "+(s.staminaIsVar?"zmienna":s.stamina),s.range,s.duration,s.defence,s.difficultyCheck&&"DC "+s.difficultyCheck,s.preparationTime,s.effect,s.sideEffect,s.liftRequirement,s.sourcebook].filter(Boolean).join(" · ");
+    }catch(error){if(seq===detailSeq)detail.textContent=error.message}
+  }
+  choice.onchange=showDetails;
   category.onchange=loadItems;
   actors.onchange=()=>{refreshSkills();add.disabled=!choice.length || !actor()?.isOwner};
   if (game.user?.isGM) {
