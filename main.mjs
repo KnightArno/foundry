@@ -347,7 +347,20 @@ async function createCharacter(){
  #we-creator label{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:14px}
  #we-creator label:has(select),#we-creator label:has(input[type=text]){display:grid;grid-template-columns:1fr}
  #we-creator input,#we-creator select,#we-creator textarea{background:#101718;color:#fff4db;border:1px solid #736952;padding:5px;border-radius:4px;width:100%;height:34px}
- #we-creator input[type=number]{width:62px}#we-creator input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:#c49a5e}
+ #we-creator input[type=number]{width:62px}#we-creator label:has(input[type=checkbox]){justify-content:flex-start;cursor:pointer;min-height:32px}
+ #we-creator input[type=checkbox]{appearance:auto!important;order:-1;position:static;transform:none;width:18px;height:18px;margin:0;padding:0;flex:0 0 18px;accent-color:#c49a5e;cursor:pointer}
+ #we-creator input[type=checkbox]::before,#we-creator input[type=checkbox]::after{display:none!important;content:none!important}
+ #we-creator label,#we-creator select,#we-creator input{min-width:0;box-sizing:border-box}
+ #we-creator .identity label{display:grid;grid-template-columns:1fr}
+ #we-creator .identity input[type=number]{width:100%}
+ #we-creator fieldset>button{align-self:end;min-height:34px}
+ #we-creator .life{border-top:1px solid #736952;padding:10px 0}
+ #we-creator .life summary{color:#f5d69c;cursor:pointer;font-weight:600}
+ #we-creator .life label{margin:8px 0}
+ #we-creator .decision{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+ #we-creator .decision button{margin-bottom:8px;min-height:34px}
+ #we-creator textarea{min-height:88px;resize:vertical}
+ #we-creator .life p{font-size:14px;color:#ddd5c5;overflow-wrap:anywhere}
  #we-creator button{background:#353f40;color:white;padding:6px 12px;height:auto;width:auto;border:1px solid #75654e;border-radius:5px}
  #we-creator button:hover{border-color:#f8cc85}#we-creator footer button:last-child{background:#c59b63;color:#161c1d;font-weight:bold}
  #we-creator output{flex:1;color:#ffdea9}#we-creator pre{white-space:pre-wrap;color:inherit;font:inherit;background:transparent}
@@ -356,9 +369,9 @@ async function createCharacter(){
  const head=element(dialog,"header"),title=element(head,"strong"),counter=element(head,"span");
  const close=element(head,"button","Zamknij"),body=element(dialog,"section"),foot=element(dialog,"footer");
  const back=element(foot,"button","Wstecz"),msg=element(foot,"output"),next=element(foot,"button","Dalej");
- const steps=["Pochodzenie","Cechy","Umiejętności","Wyposażenie i magia","Podsumowanie"];
+ const steps=["Pochodzenie","Ścieżka życia","Cechy","Umiejętności","Wyposażenie i magia","Podsumowanie"];
  let step=0,busy=false;
- const s={name:"",race:"Human",job:"Bard",home:"Redania",mode:"60",stats:spread(statKeys,60,1,10),choices:{},school:"Wolf",coins:"Średnia",history:"",take:1,training:-1,trial:2,extraDiagram:"Witcher’s Medallion",points:{},pickup:{},stock:{},faith:"",age:0};
+ const s={name:"",race:"Human",job:"Bard",home:"Redania",mode:"60",stats:spread(statKeys,60,1,10),choices:{},school:"Wolf",coins:"Średnia",history:"",take:1,training:-1,trial:2,extraDiagram:"Witcher’s Medallion",points:{},pickup:{},stock:{},faith:"",age:25,academy:0,magePath:true,earlyFamily:false};
  const originsList=Object.entries(origins).flatMap(([region,line])=>line.split(" ").map(v=>{const [key,bonus]=v.split(":");return {key,region,bonus,lang:region==="north"?"commonsp":region==="mahakam"?"dwarven":"eldersp"}}));
  const home=()=>originsList.find(o=>o.key===s.home);
  const witch=()=>s.job==="Witcher",priest=()=>s.job.startsWith("Priest"),divine=()=>priest()||s.job==="Druid";
@@ -371,16 +384,25 @@ async function createCharacter(){
  const die=async()=>Number((await new Roll("1d10").evaluate()).total);
  function witcherPath(){
   const p=box("Wiedźmin · s. 238–239");
-  select(p,"Szkoła",Object.keys(schools),s.school,k=>s.school=k,k=>k+" · "+schools[k]);
-  select(p,"Wiek przy przyjęciu",[0,1,2],s.take,k=>s.take=+k,k=>childhood[k]);
-  select(p,"Szkolenie",[-1,...events.keys()],s.training,k=>s.training=+k,k=>events[k]??"Rozliczę później");
-  select(p,"Próba Traw",[0,1,2,3],s.trial,k=>s.trial=+k,k=>outcomes[k]);
+  select(p,"Rodzina przed przyjęciem",["Pomiń","Uwzględnij bez premii"],s.earlyFamily?"Uwzględnij bez premii":"Pomiń",v=>s.earlyFamily=v!=="Pomiń");
+  select(p,"Szkoła",Object.keys(schools),s.school,k=>{s.school=k;s.entryRoll=""},k=>k+" · "+schools[k]);
+  select(p,"Wiek przy przyjęciu",[0,1,2],s.take,k=>{s.take=+k;s.entryRoll=s.trialRoll=""},k=>childhood[k]);
+  select(p,"Szkolenie",[-1,...events.keys()],s.training,k=>{s.training=+k;s.trialRoll=""},k=>events[k]??"Rozliczę później");
+  select(p,"Próba Traw",[0,1,2,3],s.trial,k=>{s.trial=+k;s.trialRoll=""},k=>outcomes[k]);
+  action(p,"Losuj szkołę i wiek przyjęcia",async()=>{
+   const a=await die(),b=await die();
+   s.school=Object.keys(schools)[Math.floor((a-1)/2)];s.take=b<=2?0:b<=8?1:2;
+   s.entryRoll="Szkoła k10 → "+a+" · przyjęcie k10 → "+b;s.trialRoll="";render();
+  });
+  if(s.entryRoll)element(body,"p",s.entryRoll);
+  if(s.trialRoll)element(body,"p",s.trialRoll);
   const button=element(p,"button","Losuj szkolenie i próbę");
   button.onclick=async()=>{
     button.disabled=true;
     try{
       const event=await die()-1;
-      const result=await die()+2*(s.take-1)+(event===3?2:event===6?-2:0);
+      const base=await die(),result=base+2*(s.take-1)+(event===3?2:event===6?-2:0);
+      s.trialRoll="Szkolenie k10 → "+(event+1)+" · próba k10 → "+base+" · po modyfikatorach "+result;
       s.training=event;s.trial=result<=1?0:result<=3?1:result<10?2:3;
       render();
     }finally{button.disabled=false}
@@ -424,21 +446,153 @@ async function createCharacter(){
   const count=divine()?2:1;
   return [divine()?["invocations",2,names(low("invocations").filter(x=>x.system.source===(s.job==="Druid"||s.branch==="Druid"&&s.job==="Priest"?"druid":"preacher")))]:["spells",5,names(low("spells"))],["rituals",count,names(low("rituals"))],["hexes",count,names(catalog.hexes.filter(x=>x.system.danger==="Low"))]];
  };
- const budget=()=>Number(picked("gear").find(x=>x.startsWith("Components "))?.split(" ")[1]??0);
+ const budget=()=>(pathState?.data?.effects.components??0)+Number(picked("gear").find(x=>x.startsWith("Components "))?.split(" ")[1]??0);
  const combatCount=()=>s.job==="Man at Arms"?5:s.job==="Noble"?1:0;
  const langCount=()=>s.job==="Bard"?1:s.job==="Merchant"?2:0;
  function reset(){s.choices={};s.points={};s.pickup={};s.stock={};s.branch="Preacher";s.cash=null;s.faith=""}
  reset();
+  let pathState=null;
+ const route=()=>witch()?"witcher":s.job==="Mage"&&s.magePath?"mage":"core";
+ const context=()=>[route(),s.age,s.race,s.home,s.job,s.training,s.academy,s.earlyFamily].join("/");
+ function initLife(){
+  if(pathState?.context===context())return;
+  pathState={context:context(),risks:{},extra:[],picks:{},people:{},opened:new Set(["family","magic","keep","d10","d30"])};
+ }
+ function action(parent,label,fn){
+  const btn=element(parent,"button",label);btn.type="button";
+  btn.onclick=async()=>{
+   if(busy)return;
+   busy=body.inert=next.disabled=back.disabled=close.disabled=true;
+   try{await fn()}
+   catch(e){msg.textContent=e.message;console.error(id,e)}
+   finally{busy=body.inert=next.disabled=back.disabled=close.disabled=false}
+  };
+  return btn;
+ }
+ function changeHome(k){
+  if(k===s.home)return;
+  s.home=k;s.choices.language=[];s.points={};s.pickup={};
+ }
+ async function rollHome(){
+  const rolls=[];
+  async function roll(n=10){const r=await lifeDie(n);rolls.push("k"+n+" → "+r);return r}
+  let key;
+  if(route()==="mage"){
+   const locations=["Kovir Poviss","Redania Kaedwen","Aedirn Lyria Rivia Temeria","Cidaris Verden","Skellige","Cintra Angren Nazair","Mettina MagTurga","Gheso Ebbing Maecht","Etolia Gemmeria Vicovaro","Nilfgaard"];
+   const n=await roll(),options=locations[n-1].split(" ");
+   rolls.push(lifeTables.m19a[0][n-1]);key=options.length===1?options[0]:options[(await roll(options.length))-1];
+  }else if(await roll()%2){
+   const options=["Redania","Kaedwen","Temeria","Aedirn","Lyria Rivia","Kovir Poviss","Skellige","Cidaris","Verden","Cintra"][(await roll())-1].split(" ");
+   key=options.length===1?options[0]:options[(await roll(2))-1];
+  }else key=await roll()<=3?"Nilfgaard":originsList.filter(x=>x.region==="nilfgaard")[await roll()].key;
+  changeHome(key);s.originRoll=rolls.join(" · ")+" · "+key;render();
+ }
+ async function rebuild(patch={},overrides={}){
+  const p={...pathState,...patch};
+  const cache={...p.data?.cache,...overrides};
+  p.data=await generateLife({...s,mode:route(),region:home().region,risks:p.risks,manual:p.manual,extra:p.extra},cache);
+  pathState=p;render();
+ }
+ function lifeText(section){
+  return section.rows.map(r=>r.role?r.role+" · "+(pathState.people[r.key]||"—"):
+   r.label+(r.values?" ["+(r.manual?"wybór":"k"+r.values.length)+" "+r.n+"]":"")+" · "+r.text).join("\n");
+ }
+ function lifeNotes(){
+  const data=pathState?.data;
+  if(!data)return [];
+  return data.sections.map(g=>({title:g.title,details:lifeText(g)}));
+ }
+ function life(){
+  initLife();
+  const p=pathState,mode=route(),path=paths[mode];
+  const count=Math.max(0,Math.floor(s.age/10)-(path?2:0));
+  const top=box(({core:"Podstawka",witcher:"Wiedźmin",mage:"A Tome of Chaos"})[mode]+" · "+s.age+" lat · pełne dekady przygód "+count);
+  function fresh(manual){
+   if(p.data&&!confirm("Zastąpić dotychczasowe wyniki ścieżki życia?"))return;
+   return rebuild({manual,data:null,picks:{},people:{},skip:false});
+  }
+  action(top,p.data?"Rzuć ponownie całość":"Rzuć całą ścieżkę",()=>fresh(false));
+  action(top,"Wybierz ręcznie",()=>fresh(true));
+  if(!p.data)action(top,p.skip?"Cofnij pominięcie":"Pomiń za zgodą MG",()=>{p.skip=!p.skip;render()});
+  element(body,"p",path?"Pierwsza dekada przygód kończy się w wieku 30 lat. Wybierz ryzyko osobno dla każdej dekady.":"Jeden rzut na wydarzenie za każde pełne 10 lat życia.");
+  element(body,"p","Ręczny wybór za zgodą MG. Zmiana wieku, pochodzenia lub ścieżki wymaga ponownego wygenerowania historii.");
+  if(p.data){
+   const e=p.data.effects;
+   const bonuses=[["Korony",e.cash],["Reputacja",e.rep],["HP",e.hp],["STA",e.sta],["SPD",e.spd],["LUCK",e.luck],["Szkolenie magiczne",e.training],["Pominięte EV",e.ev],["Vigor",e.vigor],["Składniki",e.components],...Object.entries(e.skills).map(([k,v])=>[skillTitle(k),v])].filter(([,v])=>v).map(([k,v])=>k+" "+(v>0?"+":"")+v);
+   if(bonuses.length||e.gear.length)element(body,"p","Na kartę · "+[...bonuses,...e.gear].join(" · "));
+   if(e.rewards.length)element(body,"p","Dodatkowe wybory w wyposażeniu · "+e.rewards.length);
+   element(body,"p","Pozostałe skutki, długi, wybory nagród i premie sytuacyjne rozlicz z MG według opisów.");
+   for(const g of p.data.sections){
+    const panel=element(body,"details");panel.className="life";
+    const short=g.rows.find(r=>r.label==="Wydarzenie")??g.rows.find(r=>r.values);
+    element(panel,"summary",g.title+(short?" · "+String(short.text).slice(0,55):""));
+    panel.open=p.opened.has(g.key);
+    panel.ontoggle=()=>{if(panel.isConnected)panel.open?p.opened.add(g.key):p.opened.delete(g.key)};
+    if(g.risk!==undefined){
+     const sel=element(element(panel,"label","Działalność"),"select");
+     path.names.forEach((v,i)=>sel.add(new Option(v+" · "+path.risk[i]+"%",i)));
+     sel.value=g.risk;
+     sel.onchange=()=>update({risks:{...p.risks,[g.decade]:+sel.value}});
+    }
+    for(const row of g.rows){
+     if(row.role){input(panel,row.role+" · imię i notatki",p.people,row.key);continue}
+     if(!row.values){element(panel,"p",row.label+" · "+row.text);continue}
+     const line=element(panel,"div");line.className="decision";
+     const label=element(line,"label",row.label+(row.manual?" · wybór":" · k"+row.values.length));
+     const sel=element(label,"select");
+     row.values.forEach((v,i)=>sel.add(new Option((i+1)+" · "+String(v).slice(0,88),i+1)));
+     sel.value=row.n;
+     sel.onchange=()=>update({},{[row.key]:{n:+sel.value,sides:row.values.length,manual:true}});
+     const btn=action(line,"Rzuć",async()=>rebuild({},{[row.key]:{n:await lifeDie(row.values.length),sides:row.values.length,manual:false}}));
+     btn.setAttribute("aria-label","Rzuć · "+row.label);
+     if(String(row.text).length>45)element(panel,"p",row.text);
+    }
+    if(g.rows.some(r=>r.values))action(panel,"Losuj tę sekcję",()=>rebuild({manual:false},Object.fromEntries(g.rows.map(r=>[r.key,undefined]))));
+   }
+   const contacts=box("Dodaj kontakt");
+   for(const type of ["Sojusznik","Wróg","Inna relacja"])action(contacts,type,()=>{
+    p.opened.add("extra"+p.extra.length);return rebuild({extra:[...p.extra,type]});
+   });
+   if(p.extra.length)action(contacts,"Usuń ostatni",()=>{
+    if(confirm("Usunąć ostatni dodatkowy kontakt?")){
+     const key="extra"+(p.extra.length-1)+"/";
+     return rebuild({extra:p.extra.slice(0,-1),people:Object.fromEntries(Object.entries(p.people).filter(([k])=>!k.startsWith(key)))});
+    }
+   });
+  }
+  const area=element(box("Własna historia"),"textarea");
+  area.value=s.history;area.oninput=()=>s.history=area.value;
+  async function update(patch,changes){
+   if(busy)return;
+   busy=body.inert=next.disabled=back.disabled=close.disabled=true;
+   try{await rebuild(patch,changes)}
+   catch(error){render();msg.textContent=error.message}
+   finally{busy=body.inert=next.disabled=back.disabled=close.disabled=false}
+  }
+ }
  function start(){
-  const f=box("Tożsamość");
-  input(f,"Imię",s,"name");input(f,"Wiek · 0 pomija",s,"age",999);
+  const eligible=r=>witch()?r==="Witcher":s.job==="Mage"?["Elf","Human","Gnome","Vran","Werebbub"].includes(r):divine()?["Human","Elf"].includes(r):r!=="Witcher";
+  const f=box("Tożsamość");f.className="identity";
+  input(f,"Imię",s,"name");input(f,"Wiek",s,"age",999);
   select(f,"Profesja",Object.keys(profiles),s.job,j=>{
-    s.job=j;reset();if(witch())s.race="Witcher";else if(s.race==="Witcher"||((divine()||j==="Mage")&&!["Human","Elf"].includes(s.race)))s.race="Human";
+    s.job=j;s.originRoll="";reset();if(witch())s.race="Witcher";else if(!eligible(s.race))s.race="Human";
   });
-  const races=catalog.races.map(x=>x.name).filter(r=>witch()?r==="Witcher":divine()||s.job==="Mage"?["Elf","Human"].includes(r):r!=="Witcher");
+  const races=catalog.races.map(x=>x.name).filter(eligible);
   select(f,"Rasa",races,s.race,r=>{s.race=r;s.choices.gnome=[]});
-  select(f,"Ojczyzna",originsList.map(o=>o.key),s.home,k=>{s.home=k;s.choices.language=[];s.points={};s.pickup={}});
+  select(f,"Ojczyzna",originsList.map(o=>o.key),s.home,k=>{changeHome(k);s.originRoll=""});
   element(body,"p",languages[home().lang]+" 8 · +1 "+skillTitle(home().bonus)+" · Vigor "+vigor());
+  if(s.job==="Mage"){
+   select(f,"Ścieżka życia",["A Tome of Chaos","Podstawka"],s.magePath?"A Tome of Chaos":"Podstawka",v=>{s.magePath=v!=="Podstawka";s.originRoll=""});
+   if(s.magePath){
+    select(f,"Akademia",[0,1,2,3],s.academy,k=>s.academy=+k,k=>["Aretuza","Ban Ard","Gweison Haul / Imperial Magic Academy","Minor Academia"][k]);
+    element(body,"p","Północ i Skellige · Aretuza lub Ban Ard. Nilfgaard · Gweison Haul. Starsze ziemie · Minor Academia.");
+   }
+  }
+  action(f,"Losuj ojczyznę",rollHome);
+  if(s.race==="Halfling")action(f,"Losuj Starsze Ziemie",async()=>{
+   const r=await die();changeHome(r%2?"Mahakam":"DolBlathanna");s.originRoll="k10 → "+r+" · "+s.home;render();
+  });
+  if(s.originRoll)element(body,"p",s.originRoll);
   const prof=profession();
   const details=element(body,"details");
   element(details,"summary",prof.definingSkill.skillName+" · "+[1,2,3].map(i=>prof["skillPath"+i].pathName).join(" / "));
@@ -453,7 +607,7 @@ async function createCharacter(){
   if(combatCount())checks("Umiejętności bojowe","combat",combatSkills,combatCount(),skillTitle);
   if(langCount())checks("Dodatkowe języki","language",Object.keys(languages).filter(k=>k!==home().lang),langCount(),skillTitle);
   if(s.race==="Gnome")checks("Eye for Detail · +2","gnome",Object.keys(map).filter(k=>map[k].attribute.name==="cra"),3,skillTitle);
-  input(box("Historia"),"Ścieżka życia, rodzina i wydarzenia",s,"history");
+
  }
  function stats(){
   const f=box("Podstawka · s. 47");
@@ -488,7 +642,43 @@ async function createCharacter(){
  const limit=()=>s.job==="Merchant"?1000:budget();
  const cost=k=>Number(find(k.split("/")[0],k.slice(k.indexOf("/")+1)).system.cost);
  const spent=()=>Math.round(total(s.stock,cost)*100)/100;
+ function rewardOptions(type){
+  const list=(g,fn)=>catalog[g].filter(fn).map(x=>g+"/"+x.name);
+  switch(type){
+   case "int":return ["Nauczyciel · INT",Object.keys(map).filter(k=>map[k].attribute.name==="int")];
+   case "combat":return ["Trening bojowy",combatSkills];
+   case "common":return ["Rodzina · schemat lub receptura C",["diagrams","formulae"].flatMap(g=>list(g,x=>stockGroups.some(k=>["Common","C"].includes(find(k,x.name)?.system.avail))))];
+   case "witcher":return ["Sekrety wiedźmina",list("formulae",x=>["potion","oil","decoction"].includes(x.system.type))];
+   case "formula":return ["Receptura nowicjusza",list("formulae",x=>x.system.level==="novice")];
+   case "novice":case "journeyman":case "scroll":return [type==="scroll"?"Zwój · wybierz z MG":"Zaklęcie · "+type,list("spells",x=>x.system.level===(type==="scroll"?"journeyman":type))];
+   case "divination":return ["Wróżbiarstwo",list("rituals",x=>["Hydromancy","Pyromancy","Tyromancy","Oneiromancy"].includes(x.name))];
+   case "weapon":return ["Prawo Niespodzianki",list("weapons",x=>x.system.cost>0&&x.system.cost<=500)];
+   case "animal":return ["Chowaniec",["Cat","Dog","Bird","Serpent"]];
+   case "child":return ["Dziecko Niespodzianka",["Dalszy los ustali MG","Pozostaje w warowni","Oddane pod opiekę","Próby wiedźmińskie"]];
+   case "element":return ["Blokada magiczna",["Earth","Air","Fire","Water"]];
+   case "sense":return ["Utracony zmysł",["Taste","Smell","Touch"]];
+   default:return ["Wiedza",[type]];
+  }
+ }
+ function rewards(){
+  return (pathState?.data?.effects.rewards??[]).map((type,i)=>{
+   const [label,options]=rewardOptions(type),key=i+"-"+type;
+   return {type,key,label,options,choice:options.length===1?options[0]:pathState.picks[key]};
+  });
+ }
+ function rewardTitle(k){return map[k]?skillTitle(k):k?.split("/").at(-1)}
  function gear(){
+  if(rewards().length){
+   const f=box("Ścieżka życia · nagrody i konsekwencje");
+   for(const {label,key,options,choice}of rewards()){
+    if(options.length===1)element(f,"p",label+" · "+rewardTitle(choice));
+    else select(f,label,["",...options],choice??"",v=>{pathState.picks[key]=v;delete pathState.picks[key+"-trial"]},v=>v?rewardTitle(v):"Wybierz…");
+    if(choice==="Próby wiedźmińskie"){
+     const trial=pathState.picks[key+"-trial"];
+     action(f,trial?"Próba · k10 → "+trial+(trial<=3?" · przeżył":" · zmarł"):"Rzuć na przeżycie dziecka",async()=>{pathState.picks[key+"-trial"]=await die();render()});
+    }
+   }
+  }
   checks("Pakiet startowy","gear",profiles[s.job][2].split("|"),gearCount(),x=>x.startsWith("Components")?"Składniki za "+x.split(" ")[1]+" kr":x,true);
   if(witch())element(body,"p","Otrzymasz oba miecze, medalion i pięć podstawowych znaków. "+schools[s.school]);
   if(s.job==="Merchant")element(body,"p","Dodatkowo muł, wóz i towary C/E do 1000 koron.");
@@ -504,15 +694,18 @@ async function createCharacter(){
   }
  }
  function summary(){
-  const notes=[s.name+" · "+s.race+" · "+s.job,s.home+" · "+languages[home().lang]+" 8",s.faith,witch()?[s.school,schools[s.school],childhood[s.take],events[s.training],outcomes[s.trial]].filter(Boolean).join(" · "):"",s.history,
+  const notes=[...rewards().map(r=>r.label+" · "+rewardTitle(r.choice)),s.name+" · "+s.race+" · "+s.job,s.home+" · "+languages[home().lang]+" 8",s.faith,witch()?[s.school,schools[s.school],childhood[s.take],events[s.training],outcomes[s.trial]].filter(Boolean).join(" · "):"",s.history,
    statKeys.map(k=>k.toUpperCase()+" "+s.stats[k]).join("   "),"Vigor "+vigor()+" · "+(s.coins==="Średnia"?average()+" kr":"2k6 × "+profiles[s.job][0]+" kr"),
    ...[s.points,s.pickup].map(o=>Object.entries(o).filter(([,v])=>v).map(([k,v])=>(k==="defining"?profession().definingSkill.skillName:skillTitle(k))+" "+v).join(" · ")),
    ...Object.values(s.choices).map(x=>x.join(", ")),...Object.entries(s.stock).filter(([,v])=>v&&limit()).map(([k,v])=>k.split("/")[1]+" × "+v)];
   element(body,"pre",notes.filter(Boolean).join("\n\n"));
+  for(const n of lifeNotes()){
+   const panel=element(body,"details");element(panel,"summary",n.title);element(panel,"pre",n.details);
+  }
   element(body,"p","Powstanie nowa postać. Istniejące karty pozostaną bez zmian.");
  }
  function meter(){
-  msg.textContent=["Wybierz profesję i rasę","Cechy "+total(s.stats,()=>1)+" / "+(s.mode==="Losowanie"?(s.rolled??[]).reduce((a,b)=>a+b,0):s.mode),
+  msg.textContent=["Wybierz profesję i rasę",pathState?.skip?"Pominięto historię":pathState?.data?"Sekcje · "+pathState.data.sections.length:"Wylosuj lub wybierz historię","Cechy "+total(s.stats,()=>1)+" / "+(s.mode==="Losowanie"?(s.rolled??[]).reduce((a,b)=>a+b,0):s.mode),
    "Profesja "+total(s.points)+"/44 · dodatkowe "+total(s.pickup)+"/"+pool(),"Sprzęt "+picked("gear").length+"/"+gearCount()+(limit()?" · "+spent()+"/"+limit()+" kr":""),"Sprawdź wybory"][step];
  }
  function validate(i){
@@ -526,22 +719,34 @@ async function createCharacter(){
    if(Object.keys(s.points).some(k=>!required().includes(k))||Object.keys(s.pickup).some(k=>required().includes(k)||k===home().lang)){s.points={};s.pickup={}}
   }
   if(i===1){
+   ensure(pathState?.context===context()&&(pathState.data||pathState.skip),"Wylosuj historię, wybierz ręcznie lub pomiń.");
+   ensure(!/[<>]/.test(s.history+lifeNotes().map(n=>n.details).join("")),"Usuń znaki < lub > z historii i kontaktów.");
+  }
+  if(i===2){
    ensure(Object.values(s.stats).every(v=>Number.isInteger(v)&&v>=1&&v<=10),"Cechy muszą mieć od 1 do 10 punktów.");
    if(s.mode==="Losowanie")ensure(s.rolled&&[...s.rolled].sort().join()===Object.values(s.stats).sort().join(),"Rozdziel dokładnie wylosowane wartości.");
    else ensure(total(s.stats,()=>1)===Number(s.mode),"Rozdziel całą pulę cech.");
   }
-  if(i===2){
+  if(i===3){
    ensure(required().every(k=>Number.isInteger(s.points[k])&&s.points[k]>=1&&s.points[k]<=6)&&total(s.points)===44,"Wydaj 44 pkt profesji, poziomy 1–6.");
    ensure(Object.values(s.pickup).every(v=>Number.isInteger(v)&&v>=0&&v<=6)&&total(s.pickup)===pool(),"Rozdziel "+pool()+" pkt dodatkowych, poziomy 0–6.");
   }
-  if(i===3){
+  if(i===4){
+   const learned=new Set(magic().flatMap(([k])=>picked(k).map(x=>(witch()?"formulae":k)+"/"+x)));
+   for(const {label,choice,options,type,key}of rewards()){
+    if(choice==="Próby wiedźmińskie")ensure(pathState.picks[key+"-trial"],"Rzuć na przeżycie dziecka.");
+    ensure(options.includes(choice),"Wybierz · "+label);
+    if(/^(spells|rituals|formulae|diagrams)\//.test(choice)&&type!=="scroll"){
+     ensure(!learned.has(choice),"Powtórzony wybór · "+rewardTitle(choice));learned.add(choice);
+    }
+   }
    count("gear",gearCount(),"wyposażenie");
    for(const [k,n] of magic())count(k,n,k);
    if(limit())ensure(spent()>0&&spent()<=limit()&&Object.values(s.stock).every(v=>Number.isInteger(v)&&v>=0),"Wybierz towary za maks. "+limit()+" kr.");
   }
  }
  async function save(){
-  for(let i=0;i<4;i++)validate(i);
+  for(let i=0;i<5;i++)validate(i);
   if(!confirm("Utworzyć nową postać "+s.name.trim()+"?"))return;
   const items=[];
   async function add(g,name,quantity){
@@ -572,8 +777,20 @@ async function createCharacter(){
   }
   if(limit())for(const [k,n] of Object.entries(s.stock))if(n)await add(k.split("/")[0],k.slice(k.indexOf("/")+1),n);
   for(const [key] of magic())for(const name of picked(key))await add(witch()?"formulae":key,name);
+  const lifeData=pathState.data,e=lifeData?.effects;
+  for(const name of e?.gear??[]){
+   const clean=name.replace(/^(A |An |1 )/,"");
+   const g=stockGroups.find(g=>find(g,clean));
+   if(g)await add(g,clean);
+   else items.push({name:clean,type:"valuable",system:{quantity:"1",type:"general",sourcebook:"Core v1.3, pp. 28–29"}});
+  }
+  for(const {choice,type}of rewards()){
+   if(type==="scroll")items.push({type:"valuable",name:"Scroll · "+rewardTitle(choice),system:{quantity:"1",type:"general"}});
+   else if(choice.includes("/"))await add(choice.split("/")[0],choice.slice(choice.indexOf("/")+1));
+  }
+  if(e?.training)profession.system.definingSkill.level+=e.training;
   const stats=Object.fromEntries(statKeys.map(k=>{
-   let value=s.stats[k];
+   let value=Math.max(1,s.stats[k]+(e?.[k]??0));
    if(witch()){
     if(k==="emp")value=Math.max(1,value-4+[-1,-1,0,1][s.trial]);
     if(k==="dex"&&s.trial===3)value++;
@@ -592,29 +809,66 @@ async function createCharacter(){
    const dest=(skills.cra??={})[k]??={value:0,isVisible:true,modifiers:[]};
    dest.modifiers.push({name:"Eye for Detail",value:2});
   }
+  for(const [k,value]of Object.entries(e?.skills??{})){
+   const attr=map[k].attribute.name;
+   const dest=(skills[attr]??={})[k]??={value:0,isVisible:true,modifiers:[]};
+   dest.modifiers.push({name:"Ścieżka życia",value});
+  }
+  for(const {choice:k,type}of rewards())if(type==="int"||type==="combat"){
+   const attr=map[k].attribute.name;
+   const dest=(skills[attr]??={})[k]??={value:0,isVisible:true,modifiers:[]};
+   dest.value+=dest.value?1:2;
+  }
   const region=home().region;
   const social=s.job==="Druid"?(region==="skellige"?"equal":"tolerated"):s.job==="Mage"?{north:"hatedFeared",nilfgaard:"tolerated",skellige:"tolerated",dolBlathanna:"equal",mahakam:"tolerated"}[region]:race.system.socialStanding[region];
   const hp=Math.floor((stats.body.max+stats.will.max)/2)*5;
-  const derivedStats=Object.fromEntries(Object.entries({hp,sta:hp,vigor:vigor()}).map(([k,v])=>[k,{value:v,unmodifiedMax:v,max:v}]));
+  const derivedStats=Object.fromEntries(Object.entries({hp:Math.max(1,hp+(e?.hp??0)),sta:Math.max(1,hp+(e?.sta??0)),vigor:Math.max(0,vigor()+(e?.vigor??0))}).map(([k,v])=>[k,{value:v,unmodifiedMax:v,max:v}]));
   if(s.coins==="2k6"&&!s.cash)s.cash=(await new Roll("2d6").evaluate()).total*profiles[s.job][0];
-  const notes=[s.history,s.faith,witch()?[s.school,schools[s.school],childhood[s.take],events[s.training],outcomes[s.trial]].filter(Boolean).join(" • "):"",divine()?(s.job==="Druid"?"Druid":s.branch):""].filter(Boolean).map(details=>({title:"Kreator • "+s.job,details}));
+  const notes=[s.history,s.faith,s.originRoll,witch()?s.entryRoll:"",witch()?s.trialRoll:"",witch()?[s.school,schools[s.school],childhood[s.take],events[s.training],outcomes[s.trial]].filter(Boolean).join(" • "):"",divine()?(s.job==="Druid"?"Druid":s.branch):""].filter(Boolean).map(details=>({title:"Kreator • "+s.job,details}));
   const system={stats,skills,derivedStats,notes,currency:{crown:s.coins==="2k6"?s.cash:average()},general:{name:s.name.trim(),age:s.age,race:s.race,homeland:{value:s.home.toLowerCase()},socialStanding:social}};
-  const created=await (CONFIG.Actor?.documentClass??Actor).create({name:s.name.trim(),type:"character",system,items,ownership:{[game.user.id]:3},flags:{[id]:{region,school:witch()?s.school:"",faith:s.faith}}},{renderSheet:false});
+  if(e?.feared)system.general.socialStanding="feared";
+  if(lifeData){
+   const sections=lifeNotes(),lifeEvents={},background=[s.history,s.originRoll];
+   const contacts=[];
+   for(const g of lifeData.sections){
+    const text=lifeText(g);
+    if(g.decade&&g.decade<=200){
+     const result=g.rows.find(r=>r.label==="Wydarzenie")??g.rows[0];
+     lifeEvents[g.decade]={decade:g.decade/10,value:String(result.text).slice(0,75),details:text};
+    }else if(g.key!=="style")background.push(g.title+" — "+text);
+    if(g.rows.some(r=>r.role))contacts.push(g.title+" — "+text);
+   }
+   notes.push(...sections,...rewards().map(r=>({title:r.label,details:rewardTitle(r.choice)})));
+   if(contacts.length)notes.push({title:"Kontakty i relacje",details:contacts.join("\n\n")});
+   for(const {key,choice}of rewards())if(choice==="Próby wiedźmińskie"){
+    const roll=pathState.picks[key+"-trial"];
+    notes.push({title:"Dziecko Niespodzianka",details:"Próby · k10 → "+roll+(roll<=3?" · przeżył":" · zmarł")});
+   }
+   system.currency.crown+=e.cash;
+   system.lifepathModifiers={ignoredEvWhenCasting:e.ev};
+   Object.assign(system.general,{details:lifeData.details,lifeEvents,reputation:{value:String(e.rep)},background:{value:background.filter(Boolean).join("\n\n").replaceAll("\n","<br>")}});
+  }
+  if(witch())Object.assign(system.lifepathModifiers??={},{
+   strongStrikeAttackBonus:s.school==="Wolf"?3:0,jointStrikeAttackBonus:s.school==="Viper"?3:0,ignoredArmorEncumbrance:s.school==="Bear"?2:0
+  });
+  const created=await (CONFIG.Actor?.documentClass??Actor).create({name:s.name.trim(),type:"character",system,items,ownership:{[game.user.id]:3},flags:{[id]:{region,lifepath:lifeData?{mode:route(),rolls:lifeData.cache,risks:pathState.risks,contacts:Object.fromEntries(lifeData.sections.flatMap(g=>g.rows.filter(r=>r.role).map(r=>[r.key,pathState.people[r.key]??""]))),effects:e}:null,school:witch()?s.school:"",faith:s.faith}}},{renderSheet:false});
   ensure(created,"Foundry nie utworzyło postaci.");
   dialog.close();ui.notifications.info("Utworzono "+created.name);
   await created.sheet.render(true);
  }
  function render(){
   const scroll=body.scrollTop;body.replaceChildren();title.textContent=steps[step];counter.textContent=(step+1)+" / "+steps.length;
-  back.hidden=!step;next.textContent=step===4?"Utwórz postać":"Dalej";
+  back.hidden=!step;next.textContent=step===5?"Utwórz postać":"Dalej";
 
-  [start,stats,skills,gear,summary][step]();
+  [start,life,stats,skills,gear,summary][step]();
   body.scrollTop=scroll;meter();
  }
  next.onclick=async()=>{
   if(busy)return;
   busy=next.disabled=back.disabled=close.disabled=true;
-  try{validate(step);if(step===4)await save();else{step++;render();body.scrollTop=0}}
+  try{validate(step);
+   if(step===0&&pathState?.data&&pathState.context!==context()&&!confirm("Zmiana pochodzenia lub wieku zastąpi dotychczasową ścieżkę życia. Kontynuować?"))return;
+   if(step===5)await save();else{step++;render();body.scrollTop=0}}
   catch(e){msg.textContent=e.message;console.error(id,e)}
   finally{busy=next.disabled=back.disabled=close.disabled=false}
  };

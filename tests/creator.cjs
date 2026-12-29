@@ -15,6 +15,7 @@ const fs=require('fs');
  const p=await browser.newPage();p.on('pageerror',console.log);p.on('console',m=>{if(m.type()==='error'&&!/Podaj imię|Rozdziel/u.test(m.text()))console.log(m.text().slice(0,200))});
  await p.evaluate(([groups,map])=>{
  window.Hooks={once:(_,cb)=>window.ready=cb};
+ window.Roll=class{constructor(f){this.total=Math.min(5,Number(f.split("d")[1]))}async evaluate(){return this}};
  window.mod={};window.confirm=()=>true;
  window.ui={notifications:{info:()=>{},error:console.error}};
  window.CONFIG={WITCHER:{skillMap:map}};window.Actor={create:async d=>{window.created=d;return {name:d.name,sheet:{render:()=>{}}}}};
@@ -23,6 +24,15 @@ const fs=require('fs');
  await p.addScriptTag({path:dir+'/main.mjs'});
  await p.evaluate(()=>ready());
  assert.equal(await p.locator('dialog,button').count(),0);
+ await p.addStyleTag({content:'input[type=checkbox]{appearance:none}input[type=checkbox]::before{content:"";position:absolute;background:purple;width:18px;height:18px}dialog{margin:auto}'});
+ await p.evaluate(async command=>new Function(command)(),command);
+ const label=p.locator('#we-creator label:has(input[type=checkbox])').first(),check=label.locator('input');
+ assert.equal(await check.evaluate(el=>getComputedStyle(el,'::before').content),'none');
+ assert.equal(await check.evaluate(el=>getComputedStyle(el).appearance),'auto');
+ await label.click();assert(await check.isChecked());
+ await check.click();assert(!await check.isChecked());
+ await p.getByText('Zamknij',{exact:true}).click();
+ await p.waitForSelector('#we-creator',{state:'detached'});
  for(const job of Object.keys(await p.evaluate(()=>profiles))){
  const result=await p.evaluate(async([command,job])=>{
   window.created=null;
@@ -49,19 +59,34 @@ const fs=require('fs');
      items[k].click();
     }
   }}
-  checks();await next();await next();
+  fill(el('input[type=number]'),45);
+  checks();await next();
+  if(!el('header').textContent.includes('Ścieżka życia'))throw Error("Missing lifepath");
+  const button=text=>[...document.querySelectorAll('#we-creator button')].find(x=>x.textContent===text);
+  await button("Rzuć całą ścieżkę").onclick();
+  await button("Sojusznik").onclick();
+  const inputs=[...document.querySelectorAll('#we-creator .life input')];
+  fill(inputs.at(-1),"Iga z Novigradu");
+  await next();await next();
   await next();
   if(!el('header').textContent.includes('Umiejętności'))throw Error("Missing pickup points accepted");
   fields()[1].querySelector('input').oninput();let left=Number(el('output').innerText.split('/').pop());
   for(const i of fields()[1].querySelectorAll('input'))if(left>0&&!i.parentNode.innerText.includes('×2')){
     fill(i,Math.min(6,left));left-=Number(i.value)
   }
-  await next();checks();
+  await next();
+  for(let i=0;i<3;i++){
+   const sel=[...document.querySelectorAll('#we-creator select')].find(x=>!x.value&&x.parentNode.textContent.includes('Rodzina'));
+   if(!sel)break;
+   sel.selectedIndex=i+1;sel.onchange();
+  }
+  checks();
   if(job==='Merchant')el('fieldset:last-child button').click();
   await next();await next();
   if(!created)throw Error(job+': '+el('output').innerText);
   await new Promise(r=>setTimeout(r,40));
   if(job==="Witcher"&&(created.system.derivedStats.vigor.value!==4||created.items.filter(i=>i.type==='diagrams').length!==6||created.items.filter(i=>i.type==='spell').length!==5))throw Error("Witcher choices");
+  if(!created.system.general.lifeEvents[40]?.details||!created.system.general.details.personality.value||!created.system.notes.some(n=>n.title==="Kontakty i relacje"&&n.details.includes("Iga z Novigradu")))throw Error("Life data");
   if(job==="Mage"&&created.items.filter(i=>i.type==='spell').length!==5)throw Error("Mage choices");
   if(job==="Merchant"&&!created.items.find(i=>i.name==="Cart"))throw Error("Merchant cart");
   if(!created.system.skills.int.commonsp.value||!created.items[1].system.definingSkill.level)throw Error("Skills");
