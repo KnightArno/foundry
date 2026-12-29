@@ -8,6 +8,7 @@ function element(parent, tag, text = "") {
 }
 
 Hooks.once("ready", () => {
+  installMechanics();
   const mod = game.modules.get(id);
   const button=(parent,title,action)=>{
     const btn=element(parent,'button',title);
@@ -823,9 +824,13 @@ async function createCharacter(){
   const social=s.job==="Druid"?(region==="skellige"?"equal":"tolerated"):s.job==="Mage"?{north:"hatedFeared",nilfgaard:"tolerated",skellige:"tolerated",dolBlathanna:"equal",mahakam:"tolerated"}[region]:race.system.socialStanding[region];
   const hp=Math.floor((stats.body.max+stats.will.max)/2)*5;
   const derivedStats=Object.fromEntries(Object.entries({hp:Math.max(1,hp+(e?.hp??0)),sta:Math.max(1,hp+(e?.sta??0)),vigor:Math.max(0,vigor()+(e?.vigor??0))}).map(([k,v])=>[k,{value:v,unmodifiedMax:v,max:v}]));
+  for(const key of ["hp","sta"])if(e?.[key]){
+   derivedStats[key].modifiers=[{name:"Ścieżka życia",value:derivedStats[key].value-hp}];
+   derivedStats[key].unmodifiedMax=hp;
+  }
   if(s.coins==="2k6"&&!s.cash)s.cash=(await new Roll("2d6").evaluate()).total*profiles[s.job][0];
   const notes=[s.history,s.faith,s.originRoll,witch()?s.entryRoll:"",witch()?s.trialRoll:"",witch()?[s.school,schools[s.school],childhood[s.take],events[s.training],outcomes[s.trial]].filter(Boolean).join(" • "):"",divine()?(s.job==="Druid"?"Druid":s.branch):""].filter(Boolean).map(details=>({title:"Kreator • "+s.job,details}));
-  const system={stats,skills,derivedStats,notes,currency:{crown:s.coins==="2k6"?s.cash:average()},general:{name:s.name.trim(),age:s.age,race:s.race,homeland:{value:s.home.toLowerCase()},socialStanding:social}};
+  const system={lifeEventCounter:Math.min(20,Math.floor(s.age/10)),stats,skills,derivedStats,notes,currency:{crown:s.coins==="2k6"?s.cash:average()},general:{name:s.name.trim(),age:s.age,race:s.race,homeland:{value:s.home.toLowerCase()},socialStanding:social}};
   if(e?.feared)system.general.socialStanding="feared";
   if(lifeData){
    const sections=lifeNotes(),lifeEvents={},background=[s.history,s.originRoll];

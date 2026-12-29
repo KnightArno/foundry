@@ -1,0 +1,197 @@
+// TheWitcherTRPG 13.0.1. Extend the native attack / defense / damage pipeline in memory.
+const weGear=item=>{
+ const flags=item?.flags?.[id];
+ if(!flags)return null;
+ return flags.weapon||flags.availability?flags:equipmentCatalog[item.type+"/"+item.name];
+};
+function weRace(actor){
+ return actor?.items?.find(i=>i.type==="race"&&i.flags?.[id]);
+}
+function isHumanTarget(actor){
+ const targets=Array.from(game.user.targets??[]);
+ if(targets.length!==1)return false;
+ const target=targets[0].actor;
+ if(!target||target.uuid===actor.uuid)return false;
+ const race=target.items?.find(i=>i.type==="race")?.name??target.system.general?.race;
+ return /^(human|człowiek)$/i.test(race);
+}
+function socialBonus(actor,skill){
+ return ["charisma","persuasion","seduction"].includes(skill)&&weRace(actor)?.name==="Human"&&isHumanTarget(actor);
+}
+const processedAttacks=new WeakSet();
+function modifyAttack(damage){
+ const first=!processedAttacks.has(damage);
+ processedAttacks.add(damage);
+ const weapon=damage.item??globalThis.fromUuidSync?.(damage.itemUuid);
+ const traits=weGear(weapon)?.weapon;
+ const ammo=damage.ammunition;
+ if(weGear(ammo)){
+  // The system has already copied the ammunition status effects.
+  const p=damage.properties,a=ammo.system.damageProperties;
+  if(ammo.name==="Explosive"){
+   damage.formula="4d6";damage.type="elemental";
+  }
+  if(ammo.name==="Split"&&first)p.effects.push({id:"weSplitAmmo00001",name:"Split",percentage:0});
+  if(first&&a.armorPiercing&&p.armorPiercing)p.improvedArmorPiercing=true;
+  for(const key of ["armorPiercing","improvedArmorPiercing","ablating","crushingForce","isNonLethal","isMeteorite","damageToAllLocations"]){
+   if(a[key])p[key]=true;
+  }
+  if(a.silverDamage)p.silverDamage=a.silverDamage;
+ }
+ if(first&&traits?.balanced){
+  const crit=damage.crit;
+  crit.critLocationModifier=(crit.critLocationModifier??0)+traits.balanced;
+  crit.critEffectModifier=(crit.critEffectModifier??0)+1;
+ }
+}
+async function stunOnHit(actor,damage){
+ const weapon=globalThis.fromUuidSync?.(damage.itemUuid)??damage.item;
+ const penalty=weGear(weapon)?.weapon?.stun;
+ if(penalty==null||(!["head","torso"].includes(damage.location?.name)&&weapon.name!=="Samum")||!actor.isOwner)return;
+ if(Array.from(actor.system.statusEffectImmunities??[]).includes("stun")||actor.statuses?.has("stun"))return;
+ const limit=Math.min(10,Number(actor.system.coreStats.stun.current))-penalty;
+ if(!Number.isFinite(limit))return;
+ const roll=await new Roll("1d10").evaluate();
+ const failed=roll.total>=limit;
+ await roll.toMessage({speaker:ChatMessage.getSpeaker({actor}),flavor:"STUN · k10 &lt; "+limit+" · "+(failed?"Ogłuszenie":"Sukces")});
+ if(failed)await actor.toggleStatusEffect("stun",{active:true});
+}
+function weSheet(app,html){
+ const root=html?.[0]??html,actor=app.actor??app.document;
+ if(!root?.querySelectorAll||!actor?.items)return;
+ if(actor.flags?.[id]&&actor.type==="character"){
+  const events=actor.system.general.lifeEvents;
+  // v13.0.1 falls back to all twenty fields for a zero counter.
+  for(const row of root.querySelectorAll(".life-events-card[data-event]")){
+   const k=row.dataset.event,entry=events?.[k];
+   if((+k>actor.system.general.age||actor.flags[id].lifepath?.mode==="witcher"&&+k<=20)&&!entry?.value&&!entry?.details)row.hidden=true;
+  }
+ }
+ if(weRace(actor)?.name==="Human"){
+  for(const skill of ["persuasion","charisma","seduction"]){
+   const el=root.querySelector("#"+skill+"-rollable");
+   if(!el||el.querySelector(".we-perk"))continue;
+   const badge=element(el,"small"," +1*");badge.className="we-perk";
+   badge.title="Trustworthy · +1 przy jednym wskazanym ludzkim celu";
+  }
+ }
+ for(const row of root.querySelectorAll("li.item[data-item-id]")){
+  const item=actor.items.get(row.dataset.itemId);
+  if(!item?.flags?.[id]||row.querySelector(":scope > .we-description"))continue;
+  const text=item.system.description?.trim();
+  if(!text)continue;
+  const g=weGear(item),av=g?.availability;
+  const info=row.querySelector(":scope > .item-info");
+  const desc=info?.querySelector(".list-item-description");
+  const preview=element(row,"div");preview.className="we-description";
+  preview.style.cssText="flex:1 0 100%;grid-column:1/-1;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:3px 6px;font-size:13px;line-height:1.35";
+  const values={Common:"C",Everywhere:"E",Poor:"P",Rare:"R",WITCHER:"Wiedźmiński",Natural:"Naturalny"};
+  const value=item.system.avail||item.system.rarity||av?.value;
+  if(value){
+   const code=element(preview,"strong",(values[value]??value)+(av?.source==="estimate"?"*":"")+" · ");
+   code.title=value+(av?.source==="estimate"?" · oszacowanie modułu":"");
+  }
+  if(g?.weapon?.text&&text!==g.weapon.text)element(preview,"strong",g.weapon.text+" · ");
+  if(desc){
+   const summary=element(preview,"span",text.length>145?text.slice(0,142)+"…":text);
+   summary.title=text;
+   const button=element(preview,"button","Opis");
+   button.type="button";button.style.cssText="display:inline-block;width:auto;height:auto;line-height:1.2;padding:1px 5px;margin-left:6px";
+   button.onclick=event=>{event.preventDefault();event.stopPropagation();info.classList.toggle("invisible")};
+   row.insertBefore(preview,info);
+  }else element(preview,"span",text);
+ }
+}
+function installMechanics(){
+ if(!game.system||game.system.id!=="TheWitcherTRPG")return;
+ Hooks.on("renderActorSheet",weSheet);
+ Hooks.on("renderWitcherActorSheet",weSheet);
+ if(!/^13\.0\./.test(game.system.version))return;
+ const actor=CONFIG.Actor.documentClass.prototype;
+ const item=CONFIG.Item.documentClass.prototype;
+ const chat=CONFIG.ChatMessage.documentClass.prototype;
+ function extend(proto,key,wrapper){
+  const original=proto[key];
+  if(typeof original==="function")proto[key]=wrapper(original);
+ }
+ extend(actor,"addSkillModifiers",base=>function(skill){
+  const formula=base.call(this,skill);
+  return socialBonus(this,skill)?formula+" +1[Trustworthy]":formula;
+ });
+ extend(actor,"getLocationArmor",base=>function(location,properties){
+  const result=base.call(this,location,properties);
+  const sp={Dwarf:2,Vran:4}[weRace(this)?.name];
+  if(sp&&!properties.bypassesNaturalArmor&&!result.armorSet?.naturalArmor){
+   result.totalSP+=sp;result.displaySP+=" + "+sp+" [SP rasy]";
+  }
+  return result;
+ });
+ extend(actor,"prepareDerivedData",base=>function(...args){
+  const result=base.apply(this,args);
+  if(this.type!=="character")return result;
+  // Supply equipped foci to the system's casting dialog without saving over a player's choices.
+  const slots=[1,2,3,4].map(i=>this.system["focus"+i]).filter(Boolean);
+  for(const w of this.items){
+   if(!w.system.equipped||w.system.isStored)continue;
+   const amount=weGear(w)?.weapon?.text.match(/Focus\s*\((\d+)\)/i)?.[1];
+   const slot=slots.find(f=>!Number(f.value)&&!f.name);
+   if(slot&&amount&&!slots.some(f=>f.name===w.name))Object.assign(slot,{name:w.name,value:Number(amount)});
+  }
+  return result;
+ });
+ extend(actor,"handleAttackLocation",base=>function(location,damage,...args){
+  const result=base.call(this,location,damage,...args);
+  modifyAttack(damage);
+  return result;
+ });
+ extend(actor,"handleDefenseResults",base=>function(roll,context,...args){
+  const result=base.call(this,roll,context,...args);
+  if(roll.total<context.totalAttack)stunOnHit(this,context.attackDamageObject).catch(e=>ui.notifications.error(e.message));
+  return result;
+ });
+ extend(item,"rollDamage",base=>function(damage,...args){
+  const traits=weGear(this)?.weapon;
+  if(!traits&&!damage?.properties?.effects?.some(e=>e.id==="weSplitAmmo00001"))return base.call(this,damage,...args);
+  // A second click on a strong attack must not double the previous roll again.
+  const copy={...damage,properties:foundry.utils.deepClone(damage.properties)};
+  if(copy.properties.effects?.some(e=>e.id==="weSplitAmmo00001")){
+   const margin=prompt("Split · przewaga nad obroną (do 3 trafień)","1");
+   if(margin===null)return;
+   if(!/^\d+$/.test(margin)||+margin<=0)return ui.notifications.warn("Wymagana dodatnia przewaga.");
+   return (async()=>{
+    for(let i=0;i<Math.min(3,+margin);i++){
+     await base.call(this,{...copy,properties:foundry.utils.deepClone(copy.properties),location:{name:"randomHuman"}},...args);
+    }
+   })();
+  }
+  if(traits?.brawling)copy.formula="("+copy.formula+")+1d6";
+  if(traits?.charging){
+   const meters=prompt("Szarża konna · przebyte metry (0 dla zwykłego ataku)","0");
+   if(meters===null)return;
+   if(!/^\d{1,3}$/.test(meters))return ui.notifications.warn("Podaj całkowitą liczbę metrów.");
+   if(+meters)copy.formula="("+copy.formula+")+"+Number(meters)+"d6";
+  }
+  return base.call(this,copy,...args);
+ });
+ // Native damage resolves percentage rolls before armor, then applies statuses even on a block.
+ // Defer successful wound effects on a private copy until the system confirms penetration.
+ const deferred=new WeakMap();
+ extend(chat,"getFlag",base=>function(scope,key){
+  const damage=base.call(this,scope,key);
+  if(scope!=="TheWitcherTRPG"||key!=="damage"||!damage?.properties?.effects?.length)return damage;
+  if(!weGear(globalThis.fromUuidSync?.(damage.itemUuid))?.weapon)return damage;
+  const properties=foundry.utils.deepClone(damage.properties);
+  const pending=properties.effects.filter(e=>e.applied&&["bleed","poison","disease"].includes(e.statusEffect));
+  if(!pending.length)return damage;
+  for(const e of pending)e.applied=false;
+  deferred.set(properties,pending);
+  return {...damage,properties};
+ });
+ extend(actor,"applySpDamage",base=>async function(location,properties,...rest){
+  const result=await base.call(this,location,properties,...rest);
+  for(const e of deferred.get(properties)??[]){
+   e.applied=!Array.from(this.system.statusEffectImmunities??[]).includes(e.statusEffect);
+  }
+  return result;
+ });
+}

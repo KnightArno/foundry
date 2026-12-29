@@ -53,7 +53,7 @@ for(const [uuid,d] of items){
 console.log({items:items.size,effects,recipes,links});
 assert.equal(items.size,1188);
 assert.equal(recipes,239);
-assert.equal(effects,12);
+assert.equal(effects,14);
 const monsters=[];
 const bestiary=manifest.packs.find(p=>p.name==="bestiary");
 assert.equal(bestiary.type,"Actor");
@@ -109,25 +109,20 @@ for(const pack of manifest.packs.filter(p=>p.type==='JournalEntry')){
  const db=new ClassicLevel(dir+'/'+pack.path,{valueEncoding:'json',createIfMissing:false});
  try{
   for(const [key,d]of await db.iterator().all())if(key.startsWith('!journal!')){
-   const content=(await db.get('!journal.pages!'+d._id+'.'+d.pages[0])).text.content;
-   assert(content && !content.includes('witcher-library'));
+   assert.equal(d.pages.length,1);
+   const page=await db.get('!journal.pages!'+d._id+'.'+d.pages[0]);
    pages.add('Compendium.'+manifest.id+'.'+pack.name+'.JournalEntry.'+d._id);
-   if(pack.name!=='sources'){
-    const i=volumes.indexOf(pack.name),n=Number(d._id.slice(5));
-    const file='pages/'+i+'/'+n+'.jpg';
-    assert(content.includes('src="modules/witcher-expanded/'+file+'"'),file);
-    assert.equal(readFileSync(dir+'/'+file).readUInt16BE(),0xffd8,file);
-   }
-   targets.push(...Array.from(content.matchAll(/@UUID\[([^\]]+)\]/g),m=>m[1]));
+   if(pack.name==='books'){
+    const file='books/'+volumes[+d._id[4]]+'.pdf';
+    assert.equal(page.type,'pdf');
+    assert.equal(page.src,'modules/'+manifest.id+'/'+file);
+    assert.equal(readFileSync(dir+'/'+file).subarray(0,5).toString(),'%PDF-');
+   }else targets.push(...Array.from(page.text.content.matchAll(/@UUID\[([^\]]+)\]/g),m=>m[1]));
   }
  }finally{await db.close()}
 }
-for(const [i,count] of [16,160,178,218,337].entries()){
- for(let n=1;n<=count;n++){
-  assert(pages.has('Compendium.'+manifest.id+'.'+volumes[i]+'.JournalEntry.book'+i+String(n).padStart(11,'0')));
- }
-}
-assert.equal(pages.size,914);
+assert.equal(pages.size,10);
+for(let i=0;i<5;i++)assert(pages.has('Compendium.'+manifest.id+'.books.JournalEntry.book'+i+'00000000001'));
 const names=new Set();
 for(const d of [...items.values(),...monsters]){
  assert(!JSON.stringify(d).includes('witcher-library'),d.name);

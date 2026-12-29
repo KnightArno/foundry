@@ -24,6 +24,21 @@ const fs=require('fs');
  await p.addScriptTag({path:dir+'/main.mjs'});
  await p.evaluate(()=>ready());
  assert.equal(await p.locator('dialog,button').count(),0);
+ await p.evaluate(([race,weapon])=>{
+  const root=document.createElement("section");
+  root.innerHTML='<a id="persuasion-rollable"></a><li class="item" data-item-id="sword"><div class="item-info invisible"><div class="list-item-description"></div></div></li>';
+  root.querySelector(".list-item-description").textContent=weapon.system.description;
+  for(let i=10;i<=200;i+=10){
+   const el=document.createElement("div");el.dataset.event=i;el.className="life-events-card";root.append(el);
+  }
+  const actor={items:Object.assign([race,weapon],{get:()=>weapon}),flags:{"witcher-expanded":{lifepath:{mode:"core"}}},type:"character",system:{general:{age:25,lifeEvents:{}}}};
+  weSheet({actor},root);weSheet({actor},root);
+  if(root.querySelectorAll(".we-description").length!==1||!root.querySelector(".we-description").textContent.includes("Redanian"))throw Error("Inventory description");
+  if(root.querySelectorAll(".we-perk").length!==1)throw Error("Trustworthy");
+  root.querySelector(".we-description button").click();
+  if(root.querySelector(".item-info").classList.contains("invisible"))throw Error("Description toggle");
+  if(root.querySelectorAll(".life-events-card:not([hidden])").length!==2)throw Error("Future decades");
+ },[groups.races.find(x=>x.name==="Human"),groups.weapons.find(x=>x.name==="Arming Sword")]);
  await p.addStyleTag({content:'input[type=checkbox]{appearance:none}input[type=checkbox]::before{content:"";position:absolute;background:purple;width:18px;height:18px}dialog{margin:auto}'});
  await p.evaluate(async command=>new Function(command)(),command);
  const label=p.locator('#we-creator label:has(input[type=checkbox])').first(),check=label.locator('input');
@@ -86,7 +101,7 @@ const fs=require('fs');
   if(!created)throw Error(job+': '+el('output').innerText);
   await new Promise(r=>setTimeout(r,40));
   if(job==="Witcher"&&(created.system.derivedStats.vigor.value!==4||created.items.filter(i=>i.type==='diagrams').length!==6||created.items.filter(i=>i.type==='spell').length!==5))throw Error("Witcher choices");
-  if(!created.system.general.lifeEvents[40]?.details||!created.system.general.details.personality.value||!created.system.notes.some(n=>n.title==="Kontakty i relacje"&&n.details.includes("Iga z Novigradu")))throw Error("Life data");
+  if(created.system.lifeEventCounter!==4||!created.system.general.lifeEvents[40]?.details||!created.system.general.details.personality.value||!created.system.notes.some(n=>n.title==="Kontakty i relacje"&&n.details.includes("Iga z Novigradu")))throw Error("Life data");
   if(job==="Mage"&&created.items.filter(i=>i.type==='spell').length!==5)throw Error("Mage choices");
   if(job==="Merchant"&&!created.items.find(i=>i.name==="Cart"))throw Error("Merchant cart");
   if(!created.system.skills.int.commonsp.value||!created.items[1].system.definingSkill.level)throw Error("Skills");

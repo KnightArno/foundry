@@ -8,7 +8,7 @@ const titles=['Lords and Lands','A Witcher’s Journal','A Book of Tales','A Tom
 const names=['lands','journal','tales','chaos','core'];
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const pageId=(i,n)=>'book'+i+String(n).padStart(11,'0');
-const uuid=(i,n)=>'Compendium.witcher-expanded.'+names[i]+'.JournalEntry.'+pageId(i,n);
+const uuid=i=>'Compendium.witcher-expanded.books.JournalEntry.'+pageId(i,1);
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export async function integrate(tmp,out,groups,actors,topics){
  const lore=JSON.parse(fs.readFileSync('lore.json'));
@@ -27,17 +27,17 @@ export async function integrate(tmp,out,groups,actors,topics){
     const n=Number(d._id.slice(5));
     const k=i+'-'+n;
     if(index.pages[k])assert.equal(words.length,index.pages[k],k);
-    pages.set(k,{i,n,words,text,entries:[]});
+    pages.set(k,{i,n,words});
    }
   }finally{await db.close()}
  }
  for(const [group,docs] of Object.entries({...groups,bestiary:actors}))for(const doc of docs){
   const [key,fields]=index.records[group][doc.name],p=pages.get(key);
-  const links=new Set([uuid(p.i,p.n)]);
+  const links=new Set([key]);
   const s=doc.system;
   const old=s.monsterLore??s.description??'';
   for(const [,i,n] of old.matchAll(/@UUID\[Compendium\.witcher-library\.\w+\.JournalEntry\.book(\d)(\d{11})\]/g)){
-   links.add(uuid(+i,+n));
+   links.add(i+"-"+Number(n));
   }
 
   for(const [field,tokens]of Object.entries(fields)){
@@ -57,46 +57,27 @@ export async function integrate(tmp,out,groups,actors,topics){
    }else dest[key]=value;
   }
   doc.flags??={};
-  doc.flags['witcher-expanded']={...doc.flags['witcher-expanded'],sources:[...links]};
-  for(const link of links){
-   const ref=link.match(/book(\d)(\d{11})$/);
-   const target=pages.get(ref[1]+'-'+Number(ref[2]));
-   assert(target,link);
-   target.entries.push({name:doc.name,group});
-  }
+  for(const key of links)assert(pages.has(key),key);
+  doc.flags['witcher-expanded']={...doc.flags['witcher-expanded'],sourcePages:[...links],
+   sources:[...new Set([...links].map(key=>uuid(+key[0])))]};
  }
- for(const [title,topic,n] of topics){
-  const i=titles.indexOf(title),p=pages.get(i+'-'+n);
-  p.entries.push({name:topic,group:'sources'});
- }
- const packs=[];
- for(const [i,name]of names.entries()){
-  const dir=join(tmp,'pages-'+name);
-  fs.mkdirSync(dir);
-  const docs=[];
-  const count=[16,160,178,218,337][i];
-  const images=join(out,'pages',String(i));
-  fs.mkdirSync(images,{recursive:true});
-  for(const p of pages.values()){
-   if(p.i!==i)continue;
-   const _id=pageId(i,p.n);
-   const filename=p.n+'.jpg';
-   fs.copyFileSync(join('Windows/witcher-expanded/pages',String(i),filename),join(images,filename));
-   const heading=p.text.split('\n').map(s=>s.trim()).find(s=>/[a-z]{3}/i.test(s));
-   const label=String(p.n).padStart(3,'0')+' · '+(p.entries[0]?.name||heading?.slice(0,65)||titles[i]);
-   const nav=[p.n-1,p.n+1].filter(n=>n>=1&&n<=count).map(n=>
-    '@UUID['+uuid(i,n)+']{'+(n<p.n?'← '+n:n+' →')+'}').join(' · ');
-   const content='<p>'+titles[i]+' · '+p.n+' / '+count+'　'+nav+'</p>'+
-    '<img loading="lazy" style="width:100%;height:auto" src="modules/witcher-expanded/pages/'+i+'/'+filename+'" alt="'+titles[i]+' '+p.n+'">'+
-    (p.text.trim()?'<hr><pre style="white-space:pre-wrap;overflow:auto">'+esc(p.text)+'</pre>':'');
-   const doc={_id,_key:'!journal!'+_id,name:label,pages:[{_id,_key:'!journal.pages!'+_id+'.'+_id,name:label,type:'text',text:{format:1,content}}]};
-   docs.push(doc);
-   fs.writeFileSync(join(dir,_id+'.json'),JSON.stringify(doc));
-  }
-  assert.equal(docs.length,count,name);
-  const path='packs/'+name+'-'+hash(JSON.stringify(docs)).slice(0,12);
-  await compilePack(dir,join(out,path));
-  packs.push({name,label:'Witcher • '+titles[i],path,type:'JournalEntry',ownership:{PLAYER:'OBSERVER',ASSISTANT:'OWNER'}});
- }
- return {packs,link:(title,n)=>'@UUID['+uuid(titles.indexOf(title),n)+']{'+title+' · PDF '+n+'}'};
+ for(const [title,,n] of topics)assert(pages.has(titles.indexOf(title)+'-'+n));
+ const dir=join(tmp,'volumes');
+ fs.mkdirSync(dir);
+ fs.mkdirSync(join(out,'books'),{recursive:true});
+ const docs=names.map((name,i)=>{
+  const file='books/'+name+'.pdf';
+  fs.copyFileSync(join('Windows/witcher-expanded',file),join(out,file));
+  const _id=pageId(i,1),label=titles[i];
+  const doc={_id,_key:'!journal!'+_id,name:label,pages:[{
+   _id,_key:'!journal.pages!'+_id+'.'+_id,name:label,type:'pdf',title:{show:false},
+   src:'modules/witcher-expanded/'+file
+  }]};
+  fs.writeFileSync(join(dir,_id+'.json'),JSON.stringify(doc));
+  return doc;
+ });
+ const path='packs/books-'+hash(JSON.stringify(docs)).slice(0,12);
+ await compilePack(dir,join(out,path));
+ const packs=[{name:'books',label:'Witcher • Podręczniki',path,type:'JournalEntry',ownership:{PLAYER:'OBSERVER',ASSISTANT:'OWNER'}}];
+ return {packs,link:(title,n)=>'@UUID['+uuid(titles.indexOf(title))+']{'+title+'} · PDF '+n};
 }

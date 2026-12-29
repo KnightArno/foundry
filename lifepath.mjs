@@ -196,7 +196,7 @@ async function generateLife({mode,age,race,region,academy,training,risks,manual,
   await pick("Odkrycie magii","m20a");
   await pick("Reakcja otoczenia","m21a",[0,2,1][origin]);
   note("Akademia",lifeTables.academy[academy]);
-  for(let i=1;i<=2;i++){
+  for(let i=1;i<=2&&10*i<=age;i++){
    group("school"+i,"Akademia · dekada "+i,i*10);
    await pick("Nauka","m22a",academy);
    const text=section.rows.at(-1).text;

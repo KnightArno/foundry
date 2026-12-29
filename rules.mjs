@@ -78,6 +78,7 @@ items.trophies=JSON.parse(fs.readFileSync('trophies.json'));
 const codes={E:'equal',T:'tolerated',H:'hated',F:'hatedFeared',B:'toleratedFeared'};
 const standings={Witcher:'FFTTT',Elf:'HEEEE',Dwarf:'TEEEE',Human:'EEEHT',Halfling:'TEEEE',Gnome:'TEEEE',Vran:'FBFHT',Werebbub:'TTTTE'};
 for(const r of items.races){
+ if(r.name==="Dwarf")r.effects[0].changes.push({key:"system.coreStats.enc.totalModifiers",mode:2,value:"25",priority:20});
  r.system.socialStanding=Object.fromEntries(['north','nilfgaard','skellige','dolBlathanna','mahakam'].map((k,i)=>[k,codes[standings[r.name][i]]]));
 }
 export const groups={...items,professions,...magic};

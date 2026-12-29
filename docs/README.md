@@ -1,4 +1,4 @@
-# Witcher Expanded 0.12.0
+# Witcher Expanded 0.13.0
 
 ## Instalacja i aktualizacja
 
@@ -28,17 +28,26 @@ W świecie włącz moduł i przeładuj stronę. Przed aktualizacją zachowaj wł
 
 ## Podręczniki i bestiariusz
 
-W Kompendiach znajdziesz pięć dzienników z prefiksem „Witcher •”. Numery wpisów odpowiadają numerom stron w pliku PDF, łącznie z okładką. Każda strona ma podgląd układu i odsyłacze do sąsiednich stron. Pod obrazem widnieje tekst, jeśli był dostępny. W razie problemów z odczytem tabel w tekście korzystaj z obrazu. Do czytania wystarczy sam Witcher Expanded.
+Otwórz **Kompendia → Witcher • Podręczniki**. Każdy z pięciu dzienników zawiera jeden kompletny PDF. Nawiguj wewnątrz czytnika. Indeks wskazuje podręcznik i numer strony pliku. Zapisane wcześniej odnośniki do osobnych wpisów stron wymagają zmiany. Stary moduł Witcher Library można wyłączyć, jeśli nie jest potrzebny do wcześniejszych odnośników.
+
+## Walka i wyposażenie
+
+Integracja walki korzysta z metod TheWitcherTRPG 13.0.x. Sprawdzono strukturę 13.0.1. Przy innej wersji systemu moduł pomija rozszerzenia metod. Zwykłe właściwości zapisane na przedmiotach obsługuje system.
+
+1. Wykonaj atak z karty. Obrońca rozstrzyga obronę z wiadomości ataku. Przy trafieniu bronią Stun w głowę lub tułów moduł wykonuje test k10 poniżej STUN pomniejszonego o karę. Wymaga prawa do karty obrońcy. Sam rzut obrażeń pomija obronę.
+2. Użyj przycisku obrażeń i zastosuj wynik z czatu do obrońcy. Balanced zmienia rzut na krytyk, a właściwości amunicji trafiają do danych ataku. Krwawienie, trucizna i choroba broni z modułu wymagają przebicia. Trafienia w obszarze rozliczaj dla każdej ofiary osobno. Przy szarży wpisz dystans, przy Split podaj przewagę nad obroną. Czas trwania specjalnych stanów i zasięg kontroluje MG.
+3. Na karcie postaci pod nazwą przedmiotu widać opis lub jego początek. Przycisk Opis rozwija pełną treść. E, C, P, R odpowiadają Everywhere, Common, Poor i Rare. Gwiazdka oznacza propozycję modułu dla wpisu bez oznaczenia w tabeli. Relikty mają kategorię Rare. Broń naturalna nie jest towarem.
+4. Trustworthy dodaje +1 do Charisma, Persuasion i Seduction, kiedy gracz wskazał dokładnie jeden inny ludzki cel na mapie. Nie doliczaj premii ręcznie. Bez celu lub przy kilku celach premia nie wchodzi. Rasa pochodzi z przedmiotu na karcie. Krasnolud otrzymuje +25 udźwigu i 2 naturalnego SP, vran 4 SP. Osobny założony pancerz naturalny zastępuje SP rasy.
 
 W karcie broni rozwiń Description. W bestiariuszu pola wiedzy i progi zależą od konkretnego wpisu. Przykładowo Arachas ma Commoner Superstition 15 i Witcher Knowledge 16. System nazywa test Witcher Training z podstawki Monster Lore. Aby zobaczyć nowe dane, otwórz kartę z kompendium. Wcześniejsze kopie w świecie i w ekwipunku pozostają bez zmian.
 
 ## Karty i makra
 
-Opisy EN, dzienniki i odnośniki do stron są w tej samej paczce. Używaj kart w kompendiach, a po skopiowaniu do świata także na postaciach. Makra działają na zaznaczonym tokenie lub przypisanej postaci. W kompendium kreatora znajduje się osobne makro MG do odblokowania kompendiów. Makro rasy pozwala ustawić status społeczny w regionie. Makra wytwarzania korzystają z okna systemu. Dla specjalnych schematów rozliczenie materiałów wykonuje MG dopiero po udanym teście.
+Opisy EN, dzienniki i odnośniki do podręczników są w tej samej paczce. Używaj kart w kompendiach, a po skopiowaniu do świata także na postaciach. Makra działają na zaznaczonym tokenie lub przypisanej postaci. W kompendium kreatora znajduje się osobne makro MG do odblokowania kompendiów. Makro rasy pozwala ustawić status społeczny w regionie. Makra wytwarzania korzystają z okna systemu. Dla specjalnych schematów rozliczenie materiałów wykonuje MG dopiero po udanym teście.
 
 ## Testy
 
-Po npm ci uruchom node build.mjs. Użyj wypisanej ścieżki jako argumentu dla node verify-release.mjs oraz node verify-magic.mjs. Test `node tests/lifepath.mjs` sprawdza rzuty i odtwarzanie wyników z paczki. Test node tests/creator.cjs z tą samą ścieżką wymaga Playwright i Chromium. Test wykorzystuje dane z gotowej paczki i symuluje API Foundry.
+Po npm ci uruchom node build.mjs. Użyj wypisanej ścieżki jako argumentu dla node verify-release.mjs oraz node verify-magic.mjs. Test `node tests/mechanics.mjs` sprawdza mechanikę na symulowanych metodach systemu. Test `node tests/lifepath.mjs` sprawdza rzuty i odtwarzanie wyników z paczki. Test node tests/creator.cjs z tą samą ścieżką wymaga Playwright i Chromium. Test wykorzystuje dane z gotowej paczki i symuluje API Foundry.
 
 
-Do ponownego wygenerowania stron i pól wiedzy z własnych PDF-ów użyj Pythona z PyMuPDF 1.26.6. Skrypty `tools/render-books.py` i `tools/extract-lore.py` uruchamiaj z katalogu projektu. Każdemu przekaż pięć ścieżek w kolejności Lords and Lands, A Witcher’s Journal, A Book of Tales, A Tome of Chaos, The Witcher TRPG v1.3. Zwykła budowa korzysta z gotowych danych.
+Do ponownego wygenerowania stron i pól wiedzy z własnych PDF-ów użyj Pythona z PyMuPDF 1.26.6. Skrypty `tools/prepare-books.py` i `tools/extract-lore.py` uruchamiaj z katalogu projektu. Każdemu przekaż pięć ścieżek w kolejności Lords and Lands, A Witcher’s Journal, A Book of Tales, A Tome of Chaos, The Witcher TRPG v1.3. Zwykła budowa korzysta z gotowych danych.
