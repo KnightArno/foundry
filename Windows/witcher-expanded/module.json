@@ -1,7 +1,7 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "http://127.0.0.1:38764/witcher-expanded/module.json",
   "download": "http://127.0.0.1:38764/witcher-expanded/module.zip",
@@ -33,7 +33,7 @@
       "label": "Witcher Expanded • Broń",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/weapons-5ce340d6bdac",
+      "path": "packs/weapons-5bfd500d3e3f",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -44,7 +44,7 @@
       "label": "Witcher Expanded • Pancerze",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/armor-b8c3bcb15f2a",
+      "path": "packs/armor-56db1dd8ed0c",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -55,7 +55,7 @@
       "label": "Witcher Expanded • Profesje",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/professions-e8c243be1d7c",
+      "path": "packs/professions-429fa3040883",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -66,7 +66,7 @@
       "label": "Witcher Expanded • Zaklęcia",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/spells-f8a7bea27c87",
+      "path": "packs/spells-954702b322e6",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -77,7 +77,7 @@
       "label": "Witcher Expanded • Inwokacje",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/invocations-9cadb7ee48ef",
+      "path": "packs/invocations-e136a8144386",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -88,7 +88,7 @@
       "label": "Witcher Expanded • Znaki",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/signs-6a530211e139",
+      "path": "packs/signs-ae58e69dd5fb",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -99,7 +99,7 @@
       "label": "Witcher Expanded • Rytuały",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/rituals-a0e5a3c6cce7",
+      "path": "packs/rituals-2bcd1e68b3c5",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -110,7 +110,7 @@
       "label": "Witcher Expanded • Klątwy",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/hexes-d38d73d8c353",
+      "path": "packs/hexes-c6dd856b5474",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -121,7 +121,7 @@
       "label": "Witcher Expanded • Dary magiczne",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/gifts-aa33e05a938d",
+      "path": "packs/gifts-e7173ee8c083",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -132,7 +132,7 @@
       "label": "Witcher Expanded • Amunicja",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/ammo-bb3e08b22428",
+      "path": "packs/ammo-9910cafd9b23",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -143,7 +143,7 @@
       "label": "Witcher Expanded • Relikty",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/relics-aa9a89182b0e",
+      "path": "packs/relics-def31311f5d6",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -154,7 +154,7 @@
       "label": "Witcher Expanded • Ulepszenia i runy",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/enhancements-3dfc3fb9e146",
+      "path": "packs/enhancements-bcf04f39a574",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -165,7 +165,7 @@
       "label": "Witcher Expanded • Zaklinanie",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/enchantments-b0a64ed4d925",
+      "path": "packs/enchantments-efd933c2a6fc",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -176,7 +176,7 @@
       "label": "Witcher Expanded • Transport",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/transport-fb42383b5818",
+      "path": "packs/transport-2178c04a7bc3",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -187,7 +187,7 @@
       "label": "Witcher Expanded • Ekwipunek",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/gear-1fb24d1601c3",
+      "path": "packs/gear-90b89502f0a2",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -198,7 +198,7 @@
       "label": "Witcher Expanded • Artefakty",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/artifacts-75ca293c857f",
+      "path": "packs/artifacts-3010f84f0213",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -209,7 +209,7 @@
       "label": "Witcher Expanded • Trofea",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/trophies-15a98277b4fe",
+      "path": "packs/trophies-ada0f8af99c4",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -220,7 +220,7 @@
       "label": "Witcher Expanded • Składniki",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/components-05d4f2b6b510",
+      "path": "packs/components-a76906791c0f",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -231,7 +231,7 @@
       "label": "Witcher Expanded • Mutageny",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/mutagens-0bec40b365db",
+      "path": "packs/mutagens-90a21a2d86e1",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -242,7 +242,7 @@
       "label": "Witcher Expanded • Alchemia",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/alchemy-98aabac0475c",
+      "path": "packs/alchemy-e127c1e5f157",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -253,7 +253,7 @@
       "label": "Witcher Expanded • Bomby i pułapki",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/explosives-5df4b5418738",
+      "path": "packs/explosives-a4412dd78423",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -264,7 +264,7 @@
       "label": "Witcher Expanded • Schematy",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/diagrams-dfa85f9ebdf0",
+      "path": "packs/diagrams-e403158cfa18",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -275,7 +275,7 @@
       "label": "Witcher Expanded • Receptury",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/formulae-5483cea63d34",
+      "path": "packs/formulae-2de269fc1d7f",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -286,7 +286,7 @@
       "label": "Witcher Expanded • Usługi",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/services-83f13b882e91",
+      "path": "packs/services-3e68d60a0327",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -297,7 +297,7 @@
       "label": "Witcher Expanded • Rasy",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/races-c2e1216baaf2",
+      "path": "packs/races-e11f55346894",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -306,11 +306,61 @@
     {
       "name": "bestiary",
       "label": "Witcher Expanded • Bestiariusz",
-      "path": "packs/bestiary-0208badf3f86",
+      "path": "packs/bestiary-7c48a5128f4c",
       "type": "Actor",
       "system": "TheWitcherTRPG",
       "ownership": {
         "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "lands",
+      "label": "Witcher • Lords and Lands",
+      "path": "packs/lands-6ca12886abb3",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "journal",
+      "label": "Witcher • A Witcher’s Journal",
+      "path": "packs/journal-817d5a2c1d4c",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tales",
+      "label": "Witcher • A Book of Tales",
+      "path": "packs/tales-b5281b574c7f",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "chaos",
+      "label": "Witcher • A Tome of Chaos",
+      "path": "packs/chaos-17febe6390ce",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "core",
+      "label": "Witcher • The Witcher TRPG v1.3",
+      "path": "packs/core-ad749d53c0e1",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
     },
@@ -387,7 +437,7 @@
     {
       "name": "sources",
       "label": "Indeks źródeł",
-      "path": "packs/sources-fd807df2f149",
+      "path": "packs/sources-3651fbf00bb8",
       "type": "JournalEntry",
       "ownership": {
         "PLAYER": "OBSERVER",

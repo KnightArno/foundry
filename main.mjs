@@ -7,6 +7,43 @@ function element(parent, tag, text = "") {
   return node;
 }
 
+function sourceControls(parent,doc,close){
+  const sources=doc?.flags?.[id]?.sources;
+  if(!sources?.length||parent.querySelector(".witcher-expanded-sources"))return;
+  const box=document.createElement("details");
+  box.className="witcher-expanded-sources";
+  box.open=true;
+  box.style.cssText="flex:0 0 auto;max-height:14rem;overflow:auto;padding:6px";
+  element(box,"summary","Opis EN · źródła").style.cursor="pointer";
+  const text=doc.system.description;
+  if(text)element(box,"p",text);
+  for(const uuid of sources){
+    const match=/^Compendium\.witcher-expanded\.(lands|journal|tales|chaos|core)\.JournalEntry\.book\d(\d{11})$/.exec(uuid);
+    if(!match)continue;
+    const label=game.packs.get(id+"."+match[1])?.metadata?.label??match[1];
+    const b=element(box,"button",label+" · PDF "+Number(match[2]));
+    b.type="button";
+    b.style.cssText="width:100%;height:auto;white-space:normal";
+    b.onclick=async event=>{
+      event.stopPropagation();
+      try{
+        const entry=await fromUuid(uuid);
+        if(!entry)throw Error("Nie odnaleziono strony "+uuid);
+        close?.();
+        await entry.sheet.render(true);
+      }catch(e){ui.notifications.error(e.message)}
+    };
+  }
+  parent.prepend(box);
+  return box;
+}
+function sheetSources(app,html){
+  const root=html?.querySelector?html:html?.[0];
+  const parent=root?.querySelector(".window-content")??root;
+  if(parent)sourceControls(parent,app.document??app.item??app.object);
+}
+for(const hook of ["renderItemSheet","renderItemSheetV2","renderWitcherItemSheet"])Hooks.on?.(hook,sheetSources);
+
 Hooks.once("ready", () => {
   const mod = game.modules.get(id);
   const launch = element(document.body, "button", "⚔ Witcher Expanded");
@@ -171,7 +208,7 @@ Hooks.once("ready", () => {
     if (!confirm("Dodać "+doc.name+" do karty "+target.name+"?")) return;
     add.disabled=true;
     try {
-      const [created]=await target.createEmbeddedDocuments("Item",[{name:doc.name,type:doc.type,system:doc.toObject().system,effects:doc.toObject().effects??[]}]);
+      const [created]=await target.createEmbeddedDocuments("Item",[{name:doc.name,type:doc.type,system:doc.toObject().system,flags:doc.toObject().flags??{},effects:doc.toObject().effects??[]}]);
       if (!created) throw Error("System nie zapisał wpisu.");
       showDetails();
       if(isMagic(created)){
@@ -270,16 +307,20 @@ Hooks.once("ready", () => {
     }finally{settle.disabled=false;showDetails()}
   });
   panel.insertBefore(settle,preview);
+  const refs=element(panel,"div");
+  panel.insertBefore(refs,preview);
   let detailSeq=0;
   async function showDetails(){
     const seq=++detailSeq;
     detail.textContent="";
+    refs.replaceChildren();
     craft.hidden=true;
     settle.hidden=true;
     if(!choice.value)return;
     try{
       const doc=await currentPack().getDocument(choice.value);
       if(seq!==detailSeq)return;
+      sourceControls(refs,doc,()=>panel.close());
       const s=doc.system;
       if(doc.type==="diagrams"){
         const inventory=Array.from(actor()?.items??[]);
@@ -306,11 +347,11 @@ Hooks.once("ready", () => {
   category.onchange=()=>{search.value="";loadItems()};
   search.oninput=loadItems;
   actors.onchange=()=>{refreshSkills();showDetails();add.disabled=!choice.length || !actor()?.isOwner};
-  if (game.user?.isGM) {
-    const library=["lands","journal","tales","chaos","core"].map(key=>game.packs.get("witcher-library."+key)).filter(Boolean);
+  {
+    const library=["lands","journal","tales","chaos","core"].map(key=>game.packs.get(id+"."+key)).filter(Boolean);
     if(library.length){
       const section=element(panel,"details");
-      element(section,"summary","Biblioteka prywatna · szukaj w podręcznikach");
+      element(section,"summary","Dzienniki źródłowe · szukaj w podręcznikach");
       const query=element(section,"input");
       query.placeholder="Szukaj po angielsku, np. Armored Buffer";
       query.style.cssText="width:100%;background:white;color:black";
@@ -597,94 +638,10 @@ Hooks.once("ready", () => {
     }
     status.textContent="Odblokowano "+locked.length+" kompendiów modułu.";
   }
-  async function fromLibrary(){
-    const path="modules/"+id+"/english-index.json";
-    const response=await fetch(globalThis.foundry?.utils?.getRoute?.(path)??path);
-    if(!response.ok)throw Error("Brak indeksu opisów. Wczytaj plik EN.");
-    const {pages,records}=await response.json();
-    const cache={};
-    for(const [key,count] of Object.entries(pages)){
-      const [i,n]=key.split("-");
-      const pack=game.packs.get("witcher-library."+["lands","journal","tales","chaos","core"][i]);
-      if(!pack)throw Error("Włącz Witcher • Biblioteka prywatna lub wczytaj plik EN.");
-      const journal=await pack.getDocument("book"+i+n.padStart(11,"0"));
-      const html=journal?.pages.contents[0]?.text.content??"";
-      const tpl=document.createElement("template");tpl.innerHTML=html;
-      const words=tpl.content.querySelector("pre")?.textContent.trim().split(/\s+/);
-      if(words?.length!==count)throw Error("Niezgodna strona PDF "+key+". Użyj pliku EN.");
-      cache[key]=words;
-      status.textContent="Odczyt stron "+Object.keys(cache).length+" / "+Object.keys(pages).length;
-    }
-    for(const docs of Object.values(records))for(const record of Object.values(docs)){
-      const [key,fields]=record;
-      for(const [k,words] of Object.entries(fields))fields[k]=words.map(w=>typeof w==="number"?cache[key][w]:w).join(" ");
-      record.splice(0,1,...key.split("-").map(Number));
-    }
-    return records;
-  }
-  let importing=false;
-  async function english(file){
-    if(importing||!game.user.isGM)return;
-    importing=true;
-    let done=0;
-    try{
-      const data=file?JSON.parse(await file.text()):await fromLibrary();
-      const plan=[],backup={};
-      for(const pack of ownPacks()){
-        if(!["Actor","Item"].includes(pack.documentName))continue;
-        const key=pack.collection.split(".")[1],docs=data[key];
-        if(!docs)continue;
-        status.textContent="Porównuję "+pack.title;
-        const changes=[];
-        for(const doc of await pack.getDocuments()){
-          if(!Object.hasOwn(docs,doc.name))continue;
-          const fields=docs[doc.name][2],before={_id:doc.id},after={_id:doc.id};
-          for(const [k,text] of Object.entries(fields)){
-            if(!/^(description|effect|sideEffect|liftRequirement|monsterLore|perk[1-4]\.description|definingSkill\.definition|skillPath[1-3]\.skill[1-3]\.definition)$/.test(k)||typeof text!=="string"||text.length>30000||/[<>]/.test(text))throw Error("Nieprawidłowe dane "+doc.name);
-            const old=k.split(".").reduce((o,x)=>o?.[x],doc.system)??"";
-            const suffix=k==="description"?old.match(/@UUID\[Compendium\.witcher-library[^\]]+\]\{[^}]+\}/)?.[0]:"";
-            const value=k==="monsterLore"?old.split("<!--witcher-en-->")[0]+"<!--witcher-en--><p>"+escape(text)+"</p>":text+(suffix?" "+suffix:"");
-            if(value===old)continue;
-            before["system."+k]=old;
-            after["system."+k]=value;
-          }
-          if(Object.keys(after).length>1){
-            (backup[pack.collection]??=[]).push(before);
-            changes.push(after);
-          }
-        }
-        if(changes.length)plan.push({pack,changes});
-      }
-      const total=plan.reduce((n,x)=>n+x.changes.length,0);
-      if(!total){status.textContent="Brak różnic lub brak dopasowanych kart.";return}
-      if(!confirm("Zastąpić teksty na "+total+" kartach modułu angielskimi opisami? Nadpisze to również własne edycje opisów tych kart. Pobiorę kopię poprzednich pól. Postacie w świecie pozostaną bez zmian."))return;
-      const link=document.createElement("a");
-      link.download="Witcher-backup-"+Date.now()+".json";
-      link.href=URL.createObjectURL(new Blob([JSON.stringify(backup)],{type:"application/json"}));
-      link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-      for(const {pack,changes}of plan){
-        if(pack.locked)await pack.configure({locked:false});
-        for(let i=0;i<changes.length;i+=40){
-          const batch=changes.slice(i,i+40);
-          const saved=await pack.documentClass.updateDocuments(batch,{pack:pack.collection});
-          if(saved.length!==batch.length)throw Error("Sprawdź "+pack.collection);
-          done+=saved.length;
-          status.textContent="Zapisano "+done+" / "+total;
-        }
-      }
-      status.textContent="Angielskie opisy zapisane • "+done;
-    }catch(error){status.textContent="Zapisano "+done+". "+error.message;console.error(id,error)}
-    finally{importing=false}
-  }
   if(game.user?.isGM){
     const settings=element(panel,"details");
-    element(settings,"summary","MG • Kompendia i opisy EN");
+    element(settings,"summary","MG • Kompendia");
     button(settings,"Odblokuj kompendia modułu",unlock);
-    button(settings,"Wczytaj opisy z Biblioteki",()=>english());
-    const upload=element(settings,"input");
-    upload.type="file";upload.accept=".json";upload.hidden=true;
-    upload.onchange=async()=>{if(upload.files[0])await english(upload.files[0]);upload.value=""};
-    button(settings,"Wczytaj prywatny plik EN",()=>upload.click());
   }
   const regionButton=button(panel,"Ustaw region postaci",async()=>{
     const a=actor(),race=a?.items?.find(x=>x.type==="race");

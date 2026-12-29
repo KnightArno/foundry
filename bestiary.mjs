@@ -5,9 +5,8 @@ import {compilePack} from '@foundryvtt/foundryvtt-cli';
 import {ClassicLevel} from 'classic-level';
 import assert from 'node:assert/strict';
 
-export async function bestiary(tmp,out,system){
- const data=fs.readFileSync('monsters.json');
- const actors=JSON.parse(data);
+export async function bestiary(tmp,out,system,actors){
+ const data=JSON.stringify(actors);
  const dir=join(tmp,'bestiary');
  fs.mkdirSync(dir);
  const path='packs/bestiary-'+createHash('sha256').update(data).digest('hex').slice(0,12);
