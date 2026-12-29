@@ -1,10 +1,10 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "https://raw.githubusercontent.com/KnightArno/foundry/main/module.json",
-  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.13.0.zip",
+  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.13.1.zip",
   "compatibility": {
     "minimum": "11",
     "maximum": "14"
@@ -169,7 +169,7 @@
       "label": "Witcher Expanded • Transport",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/transport-ad694154db3c",
+      "path": "packs/transport-064e1db97965",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"

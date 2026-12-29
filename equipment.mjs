@@ -59,6 +59,7 @@ export function equipment(groups,actors){
  const catalog={};
  function prepare(group,item){
   const flags=(item.flags??={})["witcher-expanded"]??={};
+  if(item.type==="mount")item.system.isCarried=false;
   const result=availability(group,item);
   if(result){
    const [value,source]=result;

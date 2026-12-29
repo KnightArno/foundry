@@ -56,9 +56,92 @@ async function stunOnHit(actor,damage){
  await roll.toMessage({speaker:ChatMessage.getSpeaker({actor}),flavor:"STUN · k10 &lt; "+limit+" · "+(failed?"Ogłuszenie":"Sukces")});
  if(failed)await actor.toggleStatusEffect("stun",{active:true});
 }
+function itemSummary(item,preview){
+  const {description,weight,cost}=item.system;
+  const text=description?.trim()??"";
+  const g=weGear(item),av=g?.availability;
+  preview.replaceChildren();
+  preview.className="we-description";
+  preview.style.cssText="min-width:0;white-space:normal;overflow-wrap:anywhere;padding:3px 6px;font-size:13px;line-height:1.45";
+  const values={Common:"C",Everywhere:"E",Poor:"P",Rare:"R",WITCHER:"Wiedźmiński",Natural:"Naturalny"};
+  const value=item.system.avail||item.system.rarity||av?.value;
+  if(value){
+   const code=element(preview,"strong",(values[value]??value)+(av?.source==="estimate"?"*":"")+" ");
+   code.title=value+(av?.source==="estimate"?" · oszacowanie modułu":"");
+  }
+  for(const [key,amount,icon,title] of [
+   ["weight",weight,"fa-weight-hanging","Waga (kg)"],
+   ["cost",cost,"fa-coins","Cena (korony)"]
+  ]){
+   if(amount==null||String(amount).trim()===""||!Number.isFinite(Number(amount)))continue;
+   const tag=element(preview,"span");
+   tag.className="item-tag";tag.dataset.stat=key;tag.title=title;
+   tag.style.cssText="display:inline-flex;align-items:center;gap:4px;padding:1px 5px;margin:0 5px 2px 0;color:inherit;white-space:nowrap;vertical-align:middle";
+   tag.setAttribute("aria-label",title+" "+amount);
+   const glyph=element(tag,"i");glyph.className="fa-solid "+icon;glyph.setAttribute("aria-hidden","true");
+   element(tag,"span",String(amount));
+  }
+  if(g?.weapon?.text&&text!==g.weapon.text)element(preview,"strong",g.weapon.text+" · ");
+  if(text)element(preview,"span",text);
+  return {text,value};
+}
+function removeRepeatedText(container,text){
+   // Components and alchemy use this same class for location and effects. Keep those.
+   for(const desc of container.querySelectorAll(".list-item-description")){
+    const content=desc.cloneNode(true);
+    content.querySelector("h3,h4")?.remove();
+    if(content.textContent.trim()===text)desc.remove();
+   }
+}
+async function postItem(actor,item){
+ const wrapper=document.createElement("div");
+ try{
+  const render=foundry.applications.handlebars.renderTemplate;
+  wrapper.innerHTML=await render("systems/TheWitcherTRPG/templates/chat/item/item-description.hbs",{item,type:item.type,config:CONFIG.WITCHER});
+ }catch(error){console.warn(id,"Item template unavailable",error)}
+ let card=wrapper.querySelector(".chat-item-description");
+ if(!card){
+  card=element(wrapper,"section");card.className="chat-item-description";
+  const header=element(card,"header");header.className="chat-item-header";
+  if(item.img)element(header,"img").src=item.img;
+  element(header,"h4",item.name);
+ }
+ const preview=document.createElement("div");
+ const {text,value}=itemSummary(item,preview);
+ for(const tag of card.querySelectorAll(".item-tag")){
+  if(tag.querySelector(".fa-coins,.fa-weight-hanging")||(value&&tag.querySelector(".fa-magnifying-glass")))tag.remove();
+ }
+ removeRepeatedText(card,text);
+ if(item.type==="weapon"&&item.system.damage){
+  const damage=element(preview,"strong",item.system.damage+" · ");
+  damage.title="Obrażenia";preview.prepend(damage);
+ }
+ const header=card.querySelector(".chat-item-header");
+ if(header)header.after(preview);else card.prepend(preview);
+ const data={content:card.outerHTML,speaker:ChatMessage.getSpeaker({actor})};
+ const mode=game.settings.get("core","rollMode");
+ ChatMessage.applyRollMode(data,mode);
+ await ChatMessage.create(data);
+}
+const chatRoots=new WeakSet();
+function bindItemChat(root,actor){
+ if(chatRoots.has(root))return;
+ chatRoots.add(root);
+ root.addEventListener("click",event=>{
+  const button=event.target.closest(".item-chat");
+  const itemId=button?.closest("[data-item-id]")?.dataset.itemId;
+  if(!itemId)return;
+  const item=actor.items.get(itemId);
+  if(!item?.flags?.[id])return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  postItem(actor,item).catch(error=>ui.notifications.error(error.message));
+ },true);
+}
 function weSheet(app,html){
  const root=html?.[0]??html,actor=app.actor??app.document;
  if(!root?.querySelectorAll||!actor?.items)return;
+ bindItemChat(root,actor);
  if(actor.flags?.[id]&&actor.type==="character"){
   const events=actor.system.general.lifeEvents;
   // v13.0.1 falls back to all twenty fields for a zero counter.
@@ -77,29 +160,22 @@ function weSheet(app,html){
  }
  for(const row of root.querySelectorAll("li.item[data-item-id]")){
   const item=actor.items.get(row.dataset.itemId);
-  if(!item?.flags?.[id]||row.querySelector(":scope > .we-description"))continue;
-  const text=item.system.description?.trim();
-  if(!text)continue;
-  const g=weGear(item),av=g?.availability;
+  if(!item?.flags?.[id])continue;
   const info=row.querySelector(":scope > .item-info");
-  const desc=info?.querySelector(".list-item-description");
-  const preview=element(row,"div");preview.className="we-description";
-  preview.style.cssText="flex:1 0 100%;grid-column:1/-1;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:3px 6px;font-size:13px;line-height:1.35";
-  const values={Common:"C",Everywhere:"E",Poor:"P",Rare:"R",WITCHER:"Wiedźmiński",Natural:"Naturalny"};
-  const value=item.system.avail||item.system.rarity||av?.value;
-  if(value){
-   const code=element(preview,"strong",(values[value]??value)+(av?.source==="estimate"?"*":"")+" · ");
-   code.title=value+(av?.source==="estimate"?" · oszacowanie modułu":"");
-  }
-  if(g?.weapon?.text&&text!==g.weapon.text)element(preview,"strong",g.weapon.text+" · ");
-  if(desc){
-   const summary=element(preview,"span",text.length>145?text.slice(0,142)+"…":text);
-   summary.title=text;
-   const button=element(preview,"button","Opis");
-   button.type="button";button.style.cssText="display:inline-block;width:auto;height:auto;line-height:1.2;padding:1px 5px;margin-left:6px";
-   button.onclick=event=>{event.preventDefault();event.stopPropagation();info.classList.toggle("invisible")};
+  const preview=row.querySelector(":scope > .we-description")??element(row,"div");
+  const {text,value}=itemSummary(item,preview);
+  if(info){
    row.insertBefore(preview,info);
-  }else element(preview,"span",text);
+   removeRepeatedText(info,text);
+   for(const tags of info.querySelectorAll(":scope > .item-tags")){
+    for(const tag of tags.querySelectorAll(":scope > .item-tag")){
+     if(tag.querySelector(".fa-weight-hanging,.fa-coins")||(value&&tag.querySelector(".fa-magnifying-glass"))||(!tag.textContent.trim()&&tag.querySelector(".fa-eye-slash")))tag.remove();
+    }
+    if(!tags.childElementCount)tags.remove();
+   }
+   if(!info.childElementCount&&!info.textContent.trim())info.remove();
+  }
+  if(!preview.childElementCount)preview.remove();
  }
 }
 function installMechanics(){
@@ -127,6 +203,11 @@ function installMechanics(){
   return result;
  });
  extend(actor,"prepareDerivedData",base=>function(...args){
+  // Old embedded mounts defaulted to carried. Correct the prepared data before
+  // the system calculates encumbrance, preserving source weight and cargo.
+  if(this.type==="character")for(const entry of this.items){
+   if(entry.type==="mount"&&entry.flags?.[id])entry.system.isCarried=false;
+  }
   const result=base.apply(this,args);
   if(this.type!=="character")return result;
   // Supply equipped foci to the system's casting dialog without saving over a player's choices.

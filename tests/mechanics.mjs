@@ -30,7 +30,9 @@ class Actor{
  constructor(){this.items=[];this.isOwner=true;this.type="character";this.uuid="Actor.A";this.system={coreStats:{stun:{current:8}},focus1:{value:0,name:""}};this.statuses=new Set()}
  addSkillModifiers(){return "+2"}
  getLocationArmor(){return {totalSP:5,displaySP:"5",armorSet:{}}}
- prepareDerivedData(){}
+ prepareDerivedData(){
+  this.carried=this.items.reduce((sum,{system:s})=>sum+(s.isCarried&&!s.isStored?s.weight*s.quantity+(s.storedWeight??0):0),0);
+ }
  applySpDamage(){return 1}
  handleAttackLocation(){return "location"}
  handleDefenseResults(){}
@@ -62,6 +64,14 @@ for(const [race,sp]of [["Dwarf",2],["Vran",4],["Human",0]]){
  assert.equal(actor.getLocationArmor({},{}).totalSP,5+sp);
  assert.equal(actor.getLocationArmor({},{bypassesNaturalArmor:true}).totalSP,5);
 }
+const horse=structuredClone(get("Horse","transport"));
+assert.equal(horse.system.isCarried,false);
+assert.equal(horse.system.weight,100);
+horse.system.isCarried=true;
+actor.items=[horse,{type:"valuable",system:{weight:1.5,quantity:2,isCarried:true,storedWeight:0.5}}];
+actor.prepareDerivedData();
+assert.equal(actor.carried,3.5);
+assert.equal(horse.system.weight,100);
 const staff=structuredClone(get("Iron Staff"));staff.system.equipped=true;actor.items=[staff];actor.prepareDerivedData();
 assert.equal(actor.system.focus1.value,2);
 function attack(weapon,ammo){
