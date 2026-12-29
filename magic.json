@@ -1,0 +1,5820 @@
+{
+  "spells": [
+    {
+      "name": "Afan’s Mirror",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 3,
+        "effect": "Iluzje rzucającego (1k10).",
+        "description": "Iluzje rzucającego (1k10). @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (2 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Blinding Dust",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 3,
+        "effect": "Oślepiający pył.",
+        "description": "Oślepiający pył. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "4m",
+        "duration": "1d10 Rounds",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Dispel",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 0,
+        "effect": "Rozproszenie magii.",
+        "description": "Rozproszenie magii. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": true,
+        "range": "10m",
+        "duration": "Immediate",
+        "defence": "Spell Casting",
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Glamour",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 5,
+        "effect": "Iluzja poprawiająca prezencję.",
+        "description": "Iluzja poprawiająca prezencję. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "1d6 Hours",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Magic Compass",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 3,
+        "effect": "Ustalenie kierunku.",
+        "description": "Ustalenie kierunku. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "1d6 Hours",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Mind Manipulation",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 3,
+        "effect": "Wymuszenie emocji.",
+        "description": "Wymuszenie emocji. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "1d10 Rounds",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Summon Staff",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 2,
+        "effect": "Przywołanie kostura.",
+        "description": "Przywołanie kostura. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "N/A",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Telepathy",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 2,
+        "effect": "Rozmowa myślami.",
+        "description": "Rozmowa myślami. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (1 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Cenlly Graig",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 3,
+        "effect": "Kamienie, 1k6 za każdy punkt przewagi (maks. 10 osobnych trafień).",
+        "description": "Kamienie, 1k6 za każdy punkt przewagi (maks. 10 osobnych trafień). @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Codi Bywyd",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 2,
+        "effect": "Przyspieszenie wzrostu rośliny.",
+        "description": "Przyspieszenie wzrostu rośliny. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "4m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Diagnostic Spell",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 3,
+        "effect": "Rozpoznanie stanu pacjenta.",
+        "description": "Rozpoznanie stanu pacjenta. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Earthen Spike",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 5,
+        "effect": "Kamienny kolec, 5k6.",
+        "description": "Kamienny kolec, 5k6. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "6m",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth",
+        "causeDamages": true,
+        "damage": "5d6"
+      }
+    },
+    {
+      "name": "Korath’s Breath",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 2,
+        "effect": "Oślepiający stożek piasku.",
+        "description": "Oślepiający stożek piasku. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "3m Cone",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth",
+        "createTemplate": true,
+        "templateType": "cone",
+        "templateSize": 3
+      }
+    },
+    {
+      "name": "Luthien’s Quill",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 102",
+        "stamina": 2,
+        "effect": "Grawerowanie powierzchni.",
+        "description": "Grawerowanie powierzchni. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000103]{Core v1.3, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "1m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Magic Healing",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 5,
+        "effect": "Leczenie 3 PŻ na rundę lub leczenie rany krytycznej. Rozliczaj leczenie raz na rundę.",
+        "description": "Leczenie 3 PŻ na rundę lub leczenie rany krytycznej. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1d10 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth",
+        "doesHeal": true,
+        "heal": "3"
+      }
+    },
+    {
+      "name": "Talfryn’s Prison",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 3,
+        "effect": "Uwięzienie w kamieniu.",
+        "description": "Uwięzienie w kamieniu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Until Destroyed",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Adenydd",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 4,
+        "effect": "Spowolnienie upadku.",
+        "description": "Spowolnienie upadku. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "Active (2 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Air Pocket",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 3,
+        "effect": "Zapas powietrza.",
+        "description": "Zapas powietrza. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "12m",
+        "duration": "2d10 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Bronwyn’s Gust",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 2,
+        "effect": "Podmuch, 1k6 i możliwe zderzenie.",
+        "description": "Podmuch, 1k6 i możliwe zderzenie. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Immediate",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "causeDamages": true,
+        "damage": "1d6"
+      }
+    },
+    {
+      "name": "Freshen Air",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 2,
+        "effect": "Oczyszczenie powietrza.",
+        "description": "Oczyszczenie powietrza. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "4m Radius",
+        "duration": "Active (2 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 4
+      }
+    },
+    {
+      "name": "Urien’s Shelter",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 3,
+        "effect": "Ochrona przed pogodą.",
+        "description": "Ochrona przed pogodą. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m Radius",
+        "duration": "1d6 Hours",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 8
+      }
+    },
+    {
+      "name": "Static Storm",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 5,
+        "effect": "Wyładowania w obszarze, 2 obrażenia na rundę.",
+        "description": "Wyładowania w obszarze, 2 obrażenia na rundę. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "5m Radius",
+        "duration": "2d6 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 5
+      }
+    },
+    {
+      "name": "Telekinesis",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 3,
+        "effect": "Przemieszczanie obiektów.",
+        "description": "Przemieszczanie obiektów. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "Active (2 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Zephyr",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 5,
+        "effect": "Odrzut, 1k6 i możliwe zderzenie.",
+        "description": "Odrzut, 1k6 i możliwe zderzenie. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m Radius",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "causeDamages": true,
+        "damage": "1d6",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 2
+      }
+    },
+    {
+      "name": "Aenye",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 5,
+        "effect": "Kula ognia, 4k6 i 75% szans na podpalenie.",
+        "description": "Kula ognia, 4k6 i 75% szans na podpalenie. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "12m",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire",
+        "causeDamages": true,
+        "damage": "4d6",
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Podpalenie",
+              "statusEffect": "fire",
+              "percentage": 75,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Aine Verseos",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 1,
+        "effect": "Jasne światło.",
+        "description": "Jasne światło. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "4m Radius",
+        "duration": "Active (2 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 4
+      }
+    },
+    {
+      "name": "Brand of Fire",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 4,
+        "effect": "Wypalenie znamienia, 1k6.",
+        "description": "Wypalenie znamienia, 1k6. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire",
+        "causeDamages": true,
+        "damage": "1d6"
+      }
+    },
+    {
+      "name": "Cadfan’s Grasp",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 103",
+        "stamina": 4,
+        "effect": "Rozgrzanie metalu.",
+        "description": "Rozgrzanie metalu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000104]{Core v1.3, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "1d6 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Magic Flare",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 2,
+        "effect": "Błysk nad rzucającym.",
+        "description": "Błysk nad rzucającym. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m Radius",
+        "duration": "Immediate",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 8
+      }
+    },
+    {
+      "name": "Raise Flame",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 3,
+        "effect": "Zmiana wielkości ognia.",
+        "description": "Zmiana wielkości ognia. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (2 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Tanio Ilchar",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 3,
+        "effect": "Podpalenie w obszarze 2 × 2 m.",
+        "description": "Podpalenie w obszarze 2 × 2 m. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "Immediate",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Wave of Fire",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 4,
+        "effect": "Stożek ognia, 2k6.",
+        "description": "Stożek ognia, 2k6. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "3m Cone",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire",
+        "causeDamages": true,
+        "damage": "2d6",
+        "createTemplate": true,
+        "templateType": "cone",
+        "templateSize": 3,
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Podpalenie",
+              "statusEffect": "fire",
+              "percentage": 50,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Carys’ Hail",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 3,
+        "effect": "Grad lodowych pocisków, osobne trafienia.",
+        "description": "Grad lodowych pocisków, osobne trafienia. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Control Water",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 5,
+        "effect": "Sterowanie nurtem.",
+        "description": "Sterowanie nurtem. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (2 STA)",
+        "defence": "DC set by the GM",
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Curse of Sedna",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 5,
+        "effect": "Wir wodny.",
+        "description": "Wir wodny. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "12m",
+        "duration": "Active (2 STA)",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Dormyn’s Fog",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 3,
+        "effect": "Mgła.",
+        "description": "Mgła. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m Radius",
+        "duration": "Active (2 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 10
+      }
+    },
+    {
+      "name": "Downpour",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 2,
+        "effect": "Deszcz w promieniu 10 m.",
+        "description": "Deszcz w promieniu 10 m. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "Active (2 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Ice Slick",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 2,
+        "effect": "Śliska powierzchnia.",
+        "description": "Śliska powierzchnia. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "2d10 Rounds",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Puro Dwr",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 2,
+        "effect": "Oczyszczanie wody.",
+        "description": "Oczyszczanie wody. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "4m",
+        "duration": "1d10 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Rhewi",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 104",
+        "stamina": 2,
+        "effect": "Skucie lodem.",
+        "description": "Skucie lodem. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000105]{Core v1.3, p. 104}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "1d10 Rounds",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Eilhart’s Technique",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 105",
+        "stamina": 12,
+        "effect": "Wydobycie informacji z umysłu.",
+        "description": "Wydobycie informacji z umysłu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000106]{Core v1.3, p. 105}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "3m",
+        "duration": "Immediate",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Illusion",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 105",
+        "stamina": 8,
+        "effect": "Iluzja wzrokowa.",
+        "description": "Iluzja wzrokowa. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000106]{Core v1.3, p. 105}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "20m",
+        "duration": "Active (4 STA)",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Teleportation",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 105",
+        "stamina": 10,
+        "effect": "Teleportacja do znanego miejsca.",
+        "description": "Teleportacja do znanego miejsca. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000106]{Core v1.3, p. 105}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "N/A",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Elgan’s Theory",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 105",
+        "stamina": 10,
+        "effect": "Namagnesowanie metalu.",
+        "description": "Namagnesowanie metalu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000106]{Core v1.3, p. 105}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "2d10 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Rhwystr Graig",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 105",
+        "stamina": 15,
+        "effect": "Kamienna ściana.",
+        "description": "Kamienna ściana. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000106]{Core v1.3, p. 105}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "20m",
+        "duration": "Until Destroyed",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Stammelford’s Earthquake",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 105",
+        "stamina": 12,
+        "effect": "Wstrząsy ziemi.",
+        "description": "Wstrząsy ziemi. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000106]{Core v1.3, p. 105}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "30m",
+        "duration": "1d10 Rounds",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Alzur’s Thunder",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 106",
+        "stamina": 15,
+        "effect": "Błyskawica, 8k6 i 75% szans na podpalenie.",
+        "description": "Błyskawica, 8k6 i 75% szans na podpalenie. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000107]{Core v1.3, p. 106}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "25m",
+        "duration": "Immediate",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "causeDamages": true,
+        "damage": "8d6",
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Podpalenie",
+              "statusEffect": "fire",
+              "percentage": 75,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Gwynt Troelli",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 106",
+        "stamina": 12,
+        "effect": "Bariera wiatru.",
+        "description": "Bariera wiatru. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000107]{Core v1.3, p. 106}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m Radius",
+        "duration": "Active (4 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 10
+      }
+    },
+    {
+      "name": "Suffocate",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 106",
+        "stamina": 14,
+        "effect": "Duszenie, 1k10 na turę.",
+        "description": "Duszenie, 1k10 na turę. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000107]{Core v1.3, p. 106}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (4 STA)",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "causeDamages": true,
+        "damage": "1d10"
+      }
+    },
+    {
+      "name": "Demetia’s Crest Surge",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 106",
+        "stamina": 12,
+        "effect": "Osłona przeciw magii wody.",
+        "description": "Osłona przeciw magii wody. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000107]{Core v1.3, p. 106}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (4 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Flaming Vortex",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 106",
+        "stamina": 15,
+        "effect": "Wir ognia, 5k6.",
+        "description": "Wir ognia, 5k6. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000107]{Core v1.3, p. 106}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m Radius",
+        "duration": "Active (4 STA)",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire",
+        "causeDamages": true,
+        "damage": "5d6",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 10,
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Podpalenie",
+              "statusEffect": "fire",
+              "percentage": 50,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Seirff Haul",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 106",
+        "stamina": 10,
+        "effect": "Ogniste węże.",
+        "description": "Ogniste węże. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000107]{Core v1.3, p. 106}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "2d10",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Anialwch",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 106",
+        "stamina": 8,
+        "effect": "Odwodnienie, 4k6.",
+        "description": "Odwodnienie, 4k6. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000107]{Core v1.3, p. 106}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Immediate",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water",
+        "causeDamages": true,
+        "damage": "4d6"
+      }
+    },
+    {
+      "name": "Merigold’s Hailstorm",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 106",
+        "stamina": 15,
+        "effect": "Grad, 2k6 przy trafieniu.",
+        "description": "Grad, 2k6 przy trafieniu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000107]{Core v1.3, p. 106}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "30m Radius",
+        "duration": "Active (4 STA)",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water",
+        "causeDamages": true,
+        "damage": "2d6",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 30
+      }
+    },
+    {
+      "name": "Waves of the Naglfar",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 106",
+        "stamina": 10,
+        "effect": "Lodowa fala, 4k6.",
+        "description": "Lodowa fala, 4k6. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000107]{Core v1.3, p. 106}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "3m Radius",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water",
+        "causeDamages": true,
+        "damage": "4d6",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 3
+      }
+    },
+    {
+      "name": "Mental Command",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 107",
+        "stamina": 25,
+        "effect": "Zaszczepienie rozkazu.",
+        "description": "Zaszczepienie rozkazu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000108]{Core v1.3, p. 107}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Until Task is Done",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Standing Portal",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 107",
+        "stamina": 22,
+        "effect": "Stały portal na czas zaklęcia.",
+        "description": "Stały portal na czas zaklęcia. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000108]{Core v1.3, p. 107}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "N/A",
+        "duration": "Active (6 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Polymorphism",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 107",
+        "stamina": 22,
+        "effect": "Zmiana postaci.",
+        "description": "Zmiana postaci. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000108]{Core v1.3, p. 107}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "Until Re-Cast",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Transmutation",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 107",
+        "stamina": 25,
+        "effect": "Zmiana właściwości materii.",
+        "description": "Zmiana właściwości materii. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000108]{Core v1.3, p. 107}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Permanent",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Dervish",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 107",
+        "stamina": 22,
+        "effect": "Wir wokół rzucającego.",
+        "description": "Wir wokół rzucającego. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000108]{Core v1.3, p. 107}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "2m Radius",
+        "duration": "Active (6 STA)",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 2
+      }
+    },
+    {
+      "name": "Lightning Storm",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 107",
+        "stamina": 25,
+        "effect": "Burza, 8k6 przy trafieniu.",
+        "description": "Burza, 8k6 przy trafieniu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000108]{Core v1.3, p. 107}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "20m Radius",
+        "duration": "Active (6 STA)",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "causeDamages": true,
+        "damage": "8d6",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 20
+      }
+    },
+    {
+      "name": "Melgar’s Fire",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 108",
+        "stamina": 25,
+        "effect": "Ognisty ostrzał, 4k6 przy trafieniu. Najpierw rozstrzygnij 75% szans na trafienie kulą.",
+        "description": "Ognisty ostrzał, 4k6 przy trafieniu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000109]{Core v1.3, p. 108}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "40m Radius",
+        "duration": "2d6 Rounds",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire",
+        "causeDamages": true,
+        "damage": "4d6",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 40,
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Podpalenie",
+              "statusEffect": "fire",
+              "percentage": 75,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mirror Effect",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 108",
+        "stamina": 25,
+        "effect": "Promień światła, 10k6.",
+        "description": "Promień światła, 10k6. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000109]{Core v1.3, p. 108}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "20m",
+        "duration": "2d6 Rounds",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire",
+        "causeDamages": true,
+        "damage": "10d6"
+      }
+    },
+    {
+      "name": "Part Water",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 108",
+        "stamina": 25,
+        "effect": "Rozdzielenie wód.",
+        "description": "Rozdzielenie wód. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000109]{Core v1.3, p. 108}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m Radius",
+        "duration": "Active (6 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 10
+      }
+    },
+    {
+      "name": "Tryferi Gaeaf",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 108",
+        "stamina": 22,
+        "effect": "Lodowe harpuny, 5k6 przy trafieniu.",
+        "description": "Lodowe harpuny, 5k6 przy trafieniu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000109]{Core v1.3, p. 108}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "20m",
+        "duration": "1d10 Rounds",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water",
+        "causeDamages": true,
+        "damage": "5d6"
+      }
+    },
+    {
+      "name": "Alchemical Recovery",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 82",
+        "stamina": 3,
+        "effect": "Odzyskanie właściwości alchemicznych.",
+        "description": "Odzyskanie właściwości alchemicznych. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000083]{A Tome of Chaos, p. 82}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Blemish",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 82",
+        "stamina": 5,
+        "effect": "Skaza na ciele.",
+        "description": "Skaza na ciele. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000083]{A Tome of Chaos, p. 82}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "4m",
+        "duration": "1d6 Hours",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Detect Ley Line",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 82",
+        "stamina": 2,
+        "effect": "Wykrycie linii mocy.",
+        "description": "Wykrycie linii mocy. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000083]{A Tome of Chaos, p. 82}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "1 Mile",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Fergus’ Demise",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 82",
+        "stamina": 4,
+        "effect": "Tortura magicznymi igłami.",
+        "description": "Tortura magicznymi igłami. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000083]{A Tome of Chaos, p. 82}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1 Hour",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Hold Tongue",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 82",
+        "stamina": 5,
+        "effect": "Unieruchomienie języka.",
+        "description": "Unieruchomienie języka. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000083]{A Tome of Chaos, p. 82}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "10 Minute",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Magic Screen",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 82",
+        "stamina": 3,
+        "effect": "Iluzja maskująca przedmioty.",
+        "description": "Iluzja maskująca przedmioty. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000083]{A Tome of Chaos, p. 82}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "4m",
+        "duration": "Immediate",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Reopen Portal",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 83",
+        "stamina": 6,
+        "effect": "Odtworzenie portalu.",
+        "description": "Odtworzenie portalu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000084]{A Tome of Chaos, p. 83}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1 Round",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Savolla’s Method",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 83",
+        "stamina": 5,
+        "effect": "Ułatwienie wydobycia mutagenu.",
+        "description": "Ułatwienie wydobycia mutagenu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000084]{A Tome of Chaos, p. 83}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Cryfhau",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 83",
+        "stamina": 4,
+        "effect": "Wzmocnienie trwałości.",
+        "description": "Wzmocnienie trwałości. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000084]{A Tome of Chaos, p. 83}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Earthen Pillar",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 83",
+        "stamina": 4,
+        "effect": "Filar ziemi.",
+        "description": "Filar ziemi. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000084]{A Tome of Chaos, p. 83}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Sharpen Senses",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 83",
+        "stamina": 2,
+        "effect": "Wyostrzenie zmysłów.",
+        "description": "Wyostrzenie zmysłów. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000084]{A Tome of Chaos, p. 83}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "30 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Soften Earth",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 83",
+        "stamina": 2,
+        "effect": "Zmiękczenie gruntu.",
+        "description": "Zmiękczenie gruntu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000084]{A Tome of Chaos, p. 83}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "2d10 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Bronwyn’s Bow",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 83",
+        "stamina": 5,
+        "effect": "Miotanie z wiatrem.",
+        "description": "Miotanie z wiatrem. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000084]{A Tome of Chaos, p. 83}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "50m",
+        "duration": "Immediate",
+        "defence": "Dodge & Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Dust Coating",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 83",
+        "stamina": 3,
+        "effect": "Pokrycie pyłem.",
+        "description": "Pokrycie pyłem. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000084]{A Tome of Chaos, p. 83}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "20m",
+        "duration": "Active (2)",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Light Feet",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 83",
+        "stamina": 2,
+        "effect": "Przyspieszenie ruchu.",
+        "description": "Przyspieszenie ruchu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000084]{A Tome of Chaos, p. 83}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "Active (2)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Magnify Odor",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 84",
+        "stamina": 5,
+        "effect": "Wzmocnienie zapachu.",
+        "description": "Wzmocnienie zapachu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000085]{A Tome of Chaos, p. 84}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "1 Week",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Breath of Fire",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 84",
+        "stamina": 4,
+        "effect": "Ognisty oddech, 3k6.",
+        "description": "Ognisty oddech, 3k6. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000085]{A Tome of Chaos, p. 84}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "4m",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire",
+        "causeDamages": true,
+        "damage": "3d6",
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Podpalenie",
+              "statusEffect": "fire",
+              "percentage": 100,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Coating of Fire",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 84",
+        "stamina": 3,
+        "effect": "Ognista powłoka.",
+        "description": "Ognista powłoka. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000085]{A Tome of Chaos, p. 84}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1 Hour",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Harmless Fire",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 84",
+        "stamina": 3,
+        "effect": "Obniżenie temperatury ognia.",
+        "description": "Obniżenie temperatury ognia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000085]{A Tome of Chaos, p. 84}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Vahila’s Smoke",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 84",
+        "stamina": 3,
+        "effect": "Zasłona dymna.",
+        "description": "Zasłona dymna. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000085]{A Tome of Chaos, p. 84}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (2)",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Aurora’s Breath",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 84",
+        "stamina": 5,
+        "effect": "Oddychanie pod wodą.",
+        "description": "Oddychanie pod wodą. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000085]{A Tome of Chaos, p. 84}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "30 Minute",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Slip Stream",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 84",
+        "stamina": 5,
+        "effect": "Napęd w wodzie.",
+        "description": "Napęd w wodzie. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000085]{A Tome of Chaos, p. 84}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Water Jet",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 84",
+        "stamina": 5,
+        "effect": "Strumień wody, 4k6 i wybór rodzaju obrażeń.",
+        "description": "Strumień wody, 4k6 i wybór rodzaju obrażeń. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000085]{A Tome of Chaos, p. 84}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "Immediate",
+        "defence": "Dodge & Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Web of Ice",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 84",
+        "stamina": 2,
+        "effect": "Lodowa sieć.",
+        "description": "Lodowa sieć. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000085]{A Tome of Chaos, p. 84}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1 Day",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Cloak",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 85",
+        "stamina": 16,
+        "effect": "Niewidzialność.",
+        "description": "Niewidzialność. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000086]{A Tome of Chaos, p. 85}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "Active (2)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Disrupt Focus",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 85",
+        "stamina": 15,
+        "effect": "Zakłócenie koncentracji.",
+        "description": "Zakłócenie koncentracji. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000086]{A Tome of Chaos, p. 85}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Dormyn’s Chamber",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 85",
+        "stamina": 18,
+        "effect": "Uwięzienie celu.",
+        "description": "Uwięzienie celu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000086]{A Tome of Chaos, p. 85}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (8)",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Empower",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 85",
+        "stamina": 12,
+        "effect": "Wzmocnienie czaru.",
+        "description": "Wzmocnienie czaru. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000086]{A Tome of Chaos, p. 85}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "1 Minute",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Spectral Tether",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 85",
+        "stamina": 8,
+        "effect": "Widmowa więź.",
+        "description": "Widmowa więź. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000086]{A Tome of Chaos, p. 85}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (4)",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Elgan’s Bastion",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 86",
+        "stamina": 14,
+        "effect": "Kamienna osłona 30 SP.",
+        "description": "Kamienna osłona 30 SP. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000087]{A Tome of Chaos, p. 86}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "Active (4)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Javed’s Swarm",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 86",
+        "stamina": 10,
+        "effect": "Rój, 1k6 na trafienie.",
+        "description": "Rój, 1k6 na trafienie. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000087]{A Tome of Chaos, p. 86}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "6m",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Trap Portal",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 86",
+        "stamina": 12,
+        "effect": "Pułapka na portal.",
+        "description": "Pułapka na portal. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000087]{A Tome of Chaos, p. 86}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "4m",
+        "duration": "1 Month",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Bekker’s Rockslide",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 86",
+        "stamina": 13,
+        "effect": "Lawina kamieni, obrażenia zależne od celu.",
+        "description": "Lawina kamieni, obrażenia zależne od celu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000087]{A Tome of Chaos, p. 86}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Immediate",
+        "defence": "Dodge (Reposition)",
+        "defenseOptions": [
+          "dodge",
+          "reposition"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Ball Lightning",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 87",
+        "stamina": 14,
+        "effect": "Kulista błyskawica, 3k6.",
+        "description": "Kulista błyskawica, 3k6. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000088]{A Tome of Chaos, p. 87}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "20m",
+        "duration": "5 Rounds",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "causeDamages": true,
+        "damage": "3d6"
+      }
+    },
+    {
+      "name": "Invisible Ribbon",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 87",
+        "stamina": 15,
+        "effect": "Niewidzialna wstęga, 3k6.",
+        "description": "Niewidzialna wstęga, 3k6. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000088]{A Tome of Chaos, p. 87}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air",
+        "causeDamages": true,
+        "damage": "3d6"
+      }
+    },
+    {
+      "name": "Touch of Lightning",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 87",
+        "stamina": 8,
+        "effect": "Naładowanie obiektu.",
+        "description": "Naładowanie obiektu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000088]{A Tome of Chaos, p. 87}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Active (5)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Cinder Door",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 87",
+        "stamina": 12,
+        "effect": "Ablacja osłony 4k6.",
+        "description": "Ablacja osłony 4k6. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000088]{A Tome of Chaos, p. 87}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Active (3)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Mage’s Forge",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 87",
+        "stamina": 12,
+        "effect": "Magiczny piec.",
+        "description": "Magiczny piec. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000088]{A Tome of Chaos, p. 87}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1 Day",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Smith’s Touch",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 87",
+        "stamina": 10,
+        "effect": "Uszkodzenie metalu.",
+        "description": "Uszkodzenie metalu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000088]{A Tome of Chaos, p. 87}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Active (10)",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Invaerne",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 88",
+        "stamina": 14,
+        "effect": "Śnieżna wichura.",
+        "description": "Śnieżna wichura. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000089]{A Tome of Chaos, p. 88}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "50m",
+        "duration": "1 Hour",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Rusting",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 88",
+        "stamina": 14,
+        "effect": "Korozja.",
+        "description": "Korozja. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000089]{A Tome of Chaos, p. 88}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "4m",
+        "duration": "Permanent",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Essence of Potion",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 88",
+        "stamina": 12,
+        "effect": "Wykorzystanie eliksiru.",
+        "description": "Wykorzystanie eliksiru. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000089]{A Tome of Chaos, p. 88}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Permanent",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Bekker’s Dark Mirror",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 89",
+        "stamina": 25,
+        "effect": "Uwięzienie w lustrze.",
+        "description": "Uwięzienie w lustrze. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000090]{A Tome of Chaos, p. 89}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "1 Month",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Steal Spell",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 89",
+        "stamina": 20,
+        "effect": "Przejęcie czaru.",
+        "description": "Przejęcie czaru. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000090]{A Tome of Chaos, p. 89}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "mixedElements"
+      }
+    },
+    {
+      "name": "Crystal Stasis",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 89",
+        "stamina": 25,
+        "effect": "Krystaliczna staza.",
+        "description": "Krystaliczna staza. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000090]{A Tome of Chaos, p. 89}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "6m",
+        "duration": "Active (6)",
+        "defence": "Resist Magic or Dodge",
+        "defenseOptions": [
+          "dodge",
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Shape Earth",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 89",
+        "stamina": 25,
+        "effect": "Kształtowanie ziemi.",
+        "description": "Kształtowanie ziemi. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000090]{A Tome of Chaos, p. 89}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "6m",
+        "duration": "Permanent",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "earth"
+      }
+    },
+    {
+      "name": "Gwyntog",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 89",
+        "stamina": 24,
+        "effect": "Lokalna wichura.",
+        "description": "Lokalna wichura. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000090]{A Tome of Chaos, p. 89}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "100m",
+        "duration": "Active (6)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Hand of the Tempest",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 89",
+        "stamina": 25,
+        "effect": "Manipulacja podmuchami.",
+        "description": "Manipulacja podmuchami. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000090]{A Tome of Chaos, p. 89}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "20m",
+        "duration": "Immediate",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "air"
+      }
+    },
+    {
+      "name": "Blaze of the Korath",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 90",
+        "stamina": 24,
+        "effect": "Skrajny upał.",
+        "description": "Skrajny upał. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000091]{A Tome of Chaos, p. 90}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "100m",
+        "duration": "Active (4)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Living Fire",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 90",
+        "stamina": 25,
+        "effect": "Przywołanie żywego ognia.",
+        "description": "Przywołanie żywego ognia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000091]{A Tome of Chaos, p. 90}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "fire"
+      }
+    },
+    {
+      "name": "Ainfra’s Extraction",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 90",
+        "stamina": 22,
+        "effect": "Odwodnienie celu.",
+        "description": "Odwodnienie celu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000091]{A Tome of Chaos, p. 90}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "Immediate",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Deluge of Ys",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 90",
+        "stamina": 24,
+        "effect": "Powódź, 5k6.",
+        "description": "Powódź, 5k6. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000091]{A Tome of Chaos, p. 90}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "40m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "Water",
+        "causeDamages": true,
+        "damage": "5d6"
+      }
+    },
+    {
+      "name": "Corpse Restoration",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 132",
+        "stamina": 7,
+        "effect": "Odnowienie zwłok. Nekromancja.",
+        "description": "Odnowienie zwłok. Nekromancja. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000133]{A Tome of Chaos, p. 132}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "4m",
+        "duration": "1 Hour",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": ""
+      }
+    },
+    {
+      "name": "Storm of Souls",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 132",
+        "stamina": 22,
+        "effect": "Przywołanie 1k6+4 upiorów. Nekromancja.",
+        "description": "Przywołanie 1k6+4 upiorów. Nekromancja. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000133]{A Tome of Chaos, p. 132}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "2d6 rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Spells",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": ""
+      }
+    },
+    {
+      "name": "Akhan Daal",
+      "type": "spell",
+      "system": {
+        "class": "Spells",
+        "level": "journeyman",
+        "stamina": 12,
+        "range": "4m (2m Radius)",
+        "duration": "Immediate",
+        "defence": "Dodge",
+        "effect": "4k6 w tułów, przewrócenie i odrzut o 4 m. Zderzenie rozlicz oddzielnie.",
+        "sourcebook": "A Book of Tales, p. 149",
+        "description": "4k6 w tułów, przewrócenie i odrzut o 4 m. Zderzenie rozlicz oddzielnie. @UUID[Compendium.witcher-library.tales.JournalEntry.book200000000150]{A Book of Tales}",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "causeDamages": true,
+        "damage": "4d6",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 2,
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Przewrócenie",
+              "statusEffect": "prone",
+              "percentage": 100,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "De Claudine’s Substitution",
+      "type": "spell",
+      "system": {
+        "class": "Spells",
+        "level": "journeyman",
+        "stamina": 8,
+        "range": "2m",
+        "duration": "Permanent",
+        "defence": "None",
+        "effect": "Trwała zamiana substancji alchemicznej składnika.",
+        "sourcebook": "A Book of Tales, p. 19",
+        "description": "Trwała zamiana substancji alchemicznej składnika. @UUID[Compendium.witcher-library.tales.JournalEntry.book200000000020]{A Book of Tales}",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "defenseOptions": []
+      }
+    },
+    {
+      "name": "Preece’s Procedure",
+      "type": "spell",
+      "system": {
+        "class": "Spells",
+        "level": "journeyman",
+        "stamina": 10,
+        "range": "3m",
+        "duration": "8 Hours",
+        "defence": "Resist Magic",
+        "effect": "Blokada jednej emocji. Każde następne użycie na tym samym aktywnym celu podnosi koszt o 2 STA.",
+        "sourcebook": "A Book of Tales, p. 19",
+        "description": "Blokada jednej emocji. Każde następne użycie na tym samym aktywnym celu podnosi koszt o 2 STA. @UUID[Compendium.witcher-library.tales.JournalEntry.book200000000020]{A Book of Tales}",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "Van Adelaide’s Gale",
+      "type": "spell",
+      "system": {
+        "class": "Spells",
+        "level": "journeyman",
+        "stamina": 12,
+        "range": "Self",
+        "duration": "Immediate",
+        "defence": "None",
+        "effect": "Przemieszczenie rzucającego po łuku na odległość do 30 m.",
+        "sourcebook": "A Book of Tales, p. 19",
+        "description": "Przemieszczenie rzucającego po łuku na odległość do 30 m. @UUID[Compendium.witcher-library.tales.JournalEntry.book200000000020]{A Book of Tales}",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "defenseOptions": []
+      }
+    }
+  ],
+  "invocations": [
+    {
+      "name": "Boiling Blood",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 110",
+        "stamina": 3,
+        "effect": "Rozjuszenie zwierzęcia lub potwora.",
+        "description": "Rozjuszenie zwierzęcia lub potwora. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000111]{Core v1.3, p. 110}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "1d10 Rounds",
+        "defence": "Creature’s WILLx3",
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Cursed Illness",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 110",
+        "stamina": 0,
+        "effect": "Wywołanie choroby.",
+        "description": "Wywołanie choroby. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000111]{Core v1.3, p. 110}",
+        "level": "novice",
+        "staminaIsVar": true,
+        "range": "8m",
+        "duration": "Endurance Roll Ends",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Friend to Wild Kind",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 110",
+        "stamina": 1,
+        "effect": "Pomoc w kontakcie ze zwierzętami.",
+        "description": "Pomoc w kontakcie ze zwierzętami. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000111]{Core v1.3, p. 110}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self or 5m",
+        "duration": "1d6 Hours",
+        "defence": "Creature’s WILLx3",
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Nature’s Gift",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 110",
+        "stamina": 0,
+        "effect": "Jadalne rośliny.",
+        "description": "Jadalne rośliny. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000111]{Core v1.3, p. 110}",
+        "level": "novice",
+        "staminaIsVar": true,
+        "range": "2m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Nature’s Sight",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 110",
+        "stamina": 2,
+        "effect": "Wykrywanie istot.",
+        "description": "Wykrywanie istot. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000111]{Core v1.3, p. 110}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "Active (1 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Sigil of the Hidden",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 110",
+        "stamina": 2,
+        "effect": "Ukrycie obszaru.",
+        "description": "Ukrycie obszaru. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000111]{Core v1.3, p. 110}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "Until Dispelled",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Blessing of Healing",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 110",
+        "stamina": 5,
+        "effect": "Leczenie 3 PŻ na rundę.",
+        "description": "Leczenie 3 PŻ na rundę. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000111]{Core v1.3, p. 110}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Active (3 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid",
+        "doesHeal": true,
+        "heal": "3"
+      }
+    },
+    {
+      "name": "Primal Reservoir",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 110",
+        "stamina": 6,
+        "effect": "Wzmocnienie fizyczne.",
+        "description": "Wzmocnienie fizyczne. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000111]{Core v1.3, p. 110}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "2d6 Rounds",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Threads of Life",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 110",
+        "stamina": 4,
+        "effect": "Widzenie więzi życiowych.",
+        "description": "Widzenie więzi życiowych. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000111]{Core v1.3, p. 110}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (2 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Shape Nature",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 111",
+        "stamina": 12,
+        "effect": "Utworzenie golema.",
+        "description": "Utworzenie golema. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000112]{Core v1.3, p. 111}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "1d10 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Song of the Sky",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 111",
+        "stamina": 10,
+        "effect": "Zmiana pogody.",
+        "description": "Zmiana pogody. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000112]{Core v1.3, p. 111}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "50m",
+        "duration": "Active (5 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Blessing of Fortune",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 111",
+        "stamina": 1,
+        "effect": "Premia do szczęścia do 5 punktów.",
+        "description": "Premia do szczęścia do 5 punktów. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000112]{Core v1.3, p. 111}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Until Expended",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Blessing of Love",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 111",
+        "stamina": 2,
+        "effect": "Premia do kontaktów społecznych.",
+        "description": "Premia do kontaktów społecznych. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000112]{Core v1.3, p. 111}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "1d10 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Holy Light",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 111",
+        "stamina": 1,
+        "effect": "Oświetlenie.",
+        "description": "Oświetlenie. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000112]{Core v1.3, p. 111}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "3d10 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Vaults of Knowledge",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 111",
+        "stamina": 3,
+        "effect": "Dostęp do wiedzy.",
+        "description": "Dostęp do wiedzy. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000112]{Core v1.3, p. 111}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Waters of Clearance",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 111",
+        "stamina": 1,
+        "effect": "Natychmiastowe wytrzeźwienie.",
+        "description": "Natychmiastowe wytrzeźwienie. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000112]{Core v1.3, p. 111}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "Immediate",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Web of Lies",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 111",
+        "stamina": 3,
+        "effect": "Zaburzenie informacji.",
+        "description": "Zaburzenie informacji. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000112]{Core v1.3, p. 111}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "INT roll ends",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Cleansing Fire",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 112",
+        "stamina": 6,
+        "effect": "Podpalenie celu i 3k6.",
+        "description": "Podpalenie celu i 3k6. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000113]{Core v1.3, p. 112}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Until Put Out",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher",
+        "causeDamages": true,
+        "damage": "3d6",
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Podpalenie",
+              "statusEffect": "fire",
+              "percentage": 100,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Holy Fortification",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 112",
+        "stamina": 5,
+        "effect": "Wzmocnienie woli.",
+        "description": "Wzmocnienie woli. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000113]{Core v1.3, p. 112}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Light of Truth",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 112",
+        "stamina": 4,
+        "effect": "Światło prawdy.",
+        "description": "Światło prawdy. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000113]{Core v1.3, p. 112}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "Active (2 STA)",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Divine Portal",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 112",
+        "stamina": 12,
+        "effect": "Krótkotrwały portal.",
+        "description": "Krótkotrwały portal. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000113]{Core v1.3, p. 112}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "N/A",
+        "duration": "1 Round",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Divine Wisdom",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 112",
+        "stamina": 10,
+        "effect": "Wróżba.",
+        "description": "Wróżba. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000113]{Core v1.3, p. 112}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "50m",
+        "duration": "Active (5 STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Blessing of Death",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 113",
+        "stamina": 16,
+        "effect": "Groźba stanu agonii.",
+        "description": "Groźba stanu agonii. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000114]{Core v1.3, p. 113}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Immediate",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Eternal Judgement",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 113",
+        "stamina": 16,
+        "effect": "Osąd ogniem.",
+        "description": "Osąd ogniem. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000114]{Core v1.3, p. 113}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Until Put Out",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Freya’s Bravery",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 113",
+        "stamina": 16,
+        "effect": "Aura odwagi.",
+        "description": "Aura odwagi. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000114]{Core v1.3, p. 113}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "20m Radius",
+        "duration": "20 Rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 20
+      }
+    },
+    {
+      "name": "Healing Rest",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 113",
+        "stamina": 16,
+        "effect": "Uzdrawiający sen.",
+        "description": "Uzdrawiający sen. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000114]{Core v1.3, p. 113}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "5m",
+        "duration": "1 Day",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Luck of the Father",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 113",
+        "stamina": 16,
+        "effect": "Dodatkowe punkty szczęścia.",
+        "description": "Dodatkowe punkty szczęścia. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000114]{Core v1.3, p. 113}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "Self//10m",
+        "duration": "1 Hour",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "White Flame",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 113",
+        "stamina": 16,
+        "effect": "Aura białego ognia.",
+        "description": "Aura białego ognia. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000114]{Core v1.3, p. 113}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m Radius",
+        "duration": "1 Hour",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 10
+      }
+    },
+    {
+      "name": "Blessed Weapon",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 92",
+        "stamina": 2,
+        "effect": "Błogosławieństwo broni.",
+        "description": "Błogosławieństwo broni. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000093]{A Tome of Chaos, p. 92}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1⁄2 Hour",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Divine Inspiration",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 92",
+        "stamina": 2,
+        "effect": "Natchnienie.",
+        "description": "Natchnienie. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000093]{A Tome of Chaos, p. 92}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Duplicitous Darkness",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 92",
+        "stamina": 2,
+        "effect": "Fałszywe myśli.",
+        "description": "Fałszywe myśli. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000093]{A Tome of Chaos, p. 92}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1 Hour",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Light of Penance",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 92",
+        "stamina": 3,
+        "effect": "Utrata 2k6 STA.",
+        "description": "Utrata 2k6 STA. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000093]{A Tome of Chaos, p. 92}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "6m",
+        "duration": "Immediate",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Presence of the Divine",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 92",
+        "stamina": 3,
+        "effect": "Boski majestat.",
+        "description": "Boski majestat. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000093]{A Tome of Chaos, p. 92}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Blessing of Abundance",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 93",
+        "stamina": 6,
+        "effect": "Szczęście przy poszukiwaniu dóbr.",
+        "description": "Szczęście przy poszukiwaniu dóbr. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000094]{A Tome of Chaos, p. 93}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "1 Day",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Brand of Withering",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 93",
+        "stamina": 6,
+        "effect": "Zahamowanie regeneracji.",
+        "description": "Zahamowanie regeneracji. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000094]{A Tome of Chaos, p. 93}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "8m",
+        "duration": "1 Week",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Seek the Seekers",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 93",
+        "stamina": 6,
+        "effect": "Ostrzeżenie przed wróżeniem.",
+        "description": "Ostrzeżenie przed wróżeniem. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000094]{A Tome of Chaos, p. 93}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "1 Day",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Quill of the Divine",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 93",
+        "stamina": 0,
+        "effect": "Manipulacja pamięcią.",
+        "description": "Manipulacja pamięcią. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000094]{A Tome of Chaos, p. 93}",
+        "level": "master",
+        "staminaIsVar": true,
+        "range": "2m",
+        "duration": "Permanent",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher"
+      }
+    },
+    {
+      "name": "Sagitta Aurea",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 93",
+        "stamina": 14,
+        "effect": "Złota włócznia, 7k6.",
+        "description": "Złota włócznia, 7k6. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000094]{A Tome of Chaos, p. 93}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "20m",
+        "duration": "Immediate",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "preacher",
+        "causeDamages": true,
+        "damage": "7d6"
+      }
+    },
+    {
+      "name": "Blessed Herd (Epona)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 94",
+        "stamina": 16,
+        "effect": "Przywołanie stada koni.",
+        "description": "Przywołanie stada koni. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000095]{A Tome of Chaos, p. 94}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "N/A",
+        "duration": "1 Week",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Blood of the Berserker (Svalblod)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 94",
+        "stamina": 16,
+        "effect": "Przemiana w niedźwiedzia.",
+        "description": "Przemiana w niedźwiedzia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000095]{A Tome of Chaos, p. 94}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "1 Day",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Champion of The River (Veyopatis)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 94",
+        "stamina": 16,
+        "effect": "Wzmocnienie wybrańca.",
+        "description": "Wzmocnienie wybrańca. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000095]{A Tome of Chaos, p. 94}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (5)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Feast of Plenty (Dana Meadbh)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 94",
+        "stamina": 16,
+        "effect": "Błogosławieństwo uczty.",
+        "description": "Błogosławieństwo uczty. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000095]{A Tome of Chaos, p. 94}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Miracle of Lebioda (Lebioda)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 95",
+        "stamina": 16,
+        "effect": "Uleczenie rany krytycznej lub jej następstwa.",
+        "description": "Uleczenie rany krytycznej lub jej następstwa. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000096]{A Tome of Chaos, p. 95}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Omens of the Future (Nehaleni)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 95",
+        "stamina": 16,
+        "effect": "Wizje przyszłości.",
+        "description": "Wizje przyszłości. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000096]{A Tome of Chaos, p. 95}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "Self",
+        "duration": "1 Day",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Retribution of the Raven (Morrigan)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 95",
+        "stamina": 16,
+        "effect": "Strefa tłumienia magii.",
+        "description": "Strefa tłumienia magii. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000096]{A Tome of Chaos, p. 95}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "20m",
+        "duration": "Active (5)",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Silverlight (Lilvani)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 95",
+        "stamina": 16,
+        "effect": "Ochrona światłem księżyca.",
+        "description": "Ochrona światłem księżyca. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000096]{A Tome of Chaos, p. 95}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Until the next Sunrise",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "arch priest"
+      }
+    },
+    {
+      "name": "Herbalism",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 97",
+        "stamina": 2,
+        "effect": "Zielarstwo druidyczne.",
+        "description": "Zielarstwo druidyczne. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000098]{A Tome of Chaos, p. 97}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Sigil of Bounty",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 97",
+        "stamina": 1,
+        "effect": "Wzmocnienie natury.",
+        "description": "Wzmocnienie natury. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000098]{A Tome of Chaos, p. 97}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1 Year",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Voice of the Counselor",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 97",
+        "stamina": 3,
+        "effect": "Natchniona mowa.",
+        "description": "Natchniona mowa. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000098]{A Tome of Chaos, p. 97}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Web of Roots",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 97",
+        "stamina": 2,
+        "effect": "Krępujące korzenie.",
+        "description": "Krępujące korzenie. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000098]{A Tome of Chaos, p. 97}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "10m",
+        "duration": "Active (1)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Word of Summoning",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 97",
+        "stamina": 0,
+        "effect": "Wezwanie zwierzęcia.",
+        "description": "Wezwanie zwierzęcia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000098]{A Tome of Chaos, p. 97}",
+        "level": "novice",
+        "staminaIsVar": true,
+        "range": "N/A",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Bigelow’s Befoulment",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 97",
+        "stamina": 0,
+        "effect": "Skażenie bakteriami.",
+        "description": "Skażenie bakteriami. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000098]{A Tome of Chaos, p. 97}",
+        "level": "journeyman",
+        "staminaIsVar": true,
+        "range": "4m",
+        "duration": "Permanent",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Blood of the Mountain",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 98",
+        "stamina": 6,
+        "effect": "Wzmocnienie siły.",
+        "description": "Wzmocnienie siły. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000099]{A Tome of Chaos, p. 98}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "6m",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Sigil of the Hunt",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 98",
+        "stamina": 5,
+        "effect": "Zmiana reakcji bestii.",
+        "description": "Zmiana reakcji bestii. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000099]{A Tome of Chaos, p. 98}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1 Day",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Druidic Totem",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 98",
+        "stamina": 14,
+        "effect": "Totem zależny od terenu.",
+        "description": "Totem zależny od terenu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000099]{A Tome of Chaos, p. 98}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Wrath of Nature",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 99",
+        "stamina": 14,
+        "effect": "Efekt zależny od terenu.",
+        "description": "Efekt zależny od terenu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000100]{A Tome of Chaos, p. 99}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "60m",
+        "duration": "Active (6)",
+        "defence": "Variable",
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Shade of Bleobheris (Bleobheris)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 100",
+        "stamina": 16,
+        "effect": "Ukojenie ludzi i zwierząt. Hierophant / Flaminika.",
+        "description": "Ukojenie ludzi i zwierząt. Hierophant / Flaminika. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000101]{A Tome of Chaos, p. 100}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "50m Radius",
+        "duration": "1 Day",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 50
+      }
+    },
+    {
+      "name": "Winds of the Taiga (Gwyn Carn)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 100",
+        "stamina": 16,
+        "effect": "Ochronna zamieć. Hierophant / Flaminika.",
+        "description": "Ochronna zamieć. Hierophant / Flaminika. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000101]{A Tome of Chaos, p. 100}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "1 Mile Radius",
+        "duration": "1 Hour",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Sanctuary of the Black Grove (Caed Myrkvid)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 100",
+        "stamina": 16,
+        "effect": "Więź z drzewami. Hierophant / Flaminika.",
+        "description": "Więź z drzewami. Hierophant / Flaminika. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000101]{A Tome of Chaos, p. 100}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "1 Mile Radius",
+        "duration": "1 Hour",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Conspiracy of the Mother (Crow Clan)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 100",
+        "stamina": 16,
+        "effect": "Telepatyczna więź z krukami. Hierophant / Flaminika.",
+        "description": "Telepatyczna więź z krukami. Hierophant / Flaminika. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000101]{A Tome of Chaos, p. 100}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "1⁄2 Mile",
+        "duration": "Immediate",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    },
+    {
+      "name": "Well of Knowledge (Gedyneith)",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 100",
+        "stamina": 16,
+        "effect": "Źródło magicznej wody. Hierophant / Flaminika.",
+        "description": "Źródło magicznej wody. Hierophant / Flaminika. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000101]{A Tome of Chaos, p. 100}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "2m",
+        "duration": "1 Day",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Invocations",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "source": "druid"
+      }
+    }
+  ],
+  "signs": [
+    {
+      "name": "Yrden",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 114",
+        "stamina": 0,
+        "effect": "Krąg obniża SPD i REF o wydaną STA.",
+        "description": "Krąg obniża SPD i REF o wydaną STA. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000115]{Core v1.3, p. 114}",
+        "level": "novice",
+        "staminaIsVar": true,
+        "range": "3m Radius",
+        "duration": "5 rounds",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "basic",
+        "source": "mixedElements",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 3
+      }
+    },
+    {
+      "name": "Quen",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 114",
+        "stamina": 0,
+        "effect": "Tarcza 5 PŻ za STA.",
+        "description": "Tarcza 5 PŻ za STA. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000115]{Core v1.3, p. 114}",
+        "level": "novice",
+        "staminaIsVar": true,
+        "range": "Self",
+        "duration": "10 rounds or until exhausted",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "basic",
+        "source": "earth",
+        "createsShield": true,
+        "shield": "5/STA"
+      }
+    },
+    {
+      "name": "Aard",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 114",
+        "stamina": 0,
+        "effect": "Fala uderzeniowa, 10% szans na przewrócenie za STA.",
+        "description": "Fala uderzeniowa, 10% szans na przewrócenie za STA. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000115]{Core v1.3, p. 114}",
+        "level": "novice",
+        "staminaIsVar": true,
+        "range": "2m Cone",
+        "duration": "Immediate",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "basic",
+        "source": "air",
+        "createTemplate": true,
+        "templateType": "cone",
+        "templateSize": 2
+      }
+    },
+    {
+      "name": "Igni",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 114",
+        "stamina": 0,
+        "effect": "1k6 za STA, 50% szans na podpalenie. Poza bezpośrednią bliskością wybierz tułów.",
+        "description": "1k6 za STA, 50% szans na podpalenie. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000115]{Core v1.3, p. 114}",
+        "level": "novice",
+        "staminaIsVar": true,
+        "range": "2m Cone",
+        "duration": "Immediate",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "basic",
+        "source": "fire",
+        "causeDamages": true,
+        "damage": "1d6/STA",
+        "createTemplate": true,
+        "templateType": "cone",
+        "templateSize": 2,
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Podpalenie",
+              "statusEffect": "fire",
+              "percentage": 50,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Axii",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 114",
+        "stamina": 0,
+        "effect": "Test ogłuszenia z karą.",
+        "description": "Test ogłuszenia z karą. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000115]{Core v1.3, p. 114}",
+        "level": "novice",
+        "staminaIsVar": true,
+        "range": "8m",
+        "duration": "Until Shaken Off",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "basic",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Magic Trap",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 115",
+        "stamina": 0,
+        "effect": "Pułapka, 3k6 po aktywacji. Forma alternatywna.",
+        "description": "Pułapka, 3k6 po aktywacji. Forma alternatywna. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000116]{Core v1.3, p. 115}",
+        "level": "journeyman",
+        "staminaIsVar": true,
+        "range": "3m Radius",
+        "duration": "1 Round per STA point",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "alternate",
+        "source": "mixedElements",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 3
+      }
+    },
+    {
+      "name": "Active Shield",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 115",
+        "stamina": 0,
+        "effect": "Tarcza 10 PŻ za STA, wymaga podtrzymywania. Forma alternatywna.",
+        "description": "Tarcza 10 PŻ za STA, wymaga podtrzymywania. Forma alternatywna. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000116]{Core v1.3, p. 115}",
+        "level": "journeyman",
+        "staminaIsVar": true,
+        "range": "Self",
+        "duration": "Active (Initial STA)",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "alternate",
+        "source": "earth",
+        "createsShield": true,
+        "shield": "10/STA"
+      }
+    },
+    {
+      "name": "Aard Sweep",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 115",
+        "stamina": 0,
+        "effect": "Odepchnięcie dookoła rzucającego. Forma alternatywna.",
+        "description": "Odepchnięcie dookoła rzucającego. Forma alternatywna. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000116]{Core v1.3, p. 115}",
+        "level": "journeyman",
+        "staminaIsVar": true,
+        "range": "4m Radius",
+        "duration": "Immediate",
+        "defence": "Dodge",
+        "defenseOptions": [
+          "dodge"
+        ],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "alternate",
+        "source": "air",
+        "createTemplate": true,
+        "templateType": "circle",
+        "templateSize": 4
+      }
+    },
+    {
+      "name": "Fire Stream",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 115",
+        "stamina": 0,
+        "effect": "Strumień ognia, 1k6 za STA i 75% szans na podpalenie. Forma alternatywna.",
+        "description": "Strumień ognia, 1k6 za STA i 75% szans na podpalenie. Forma alternatywna. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000116]{Core v1.3, p. 115}",
+        "level": "journeyman",
+        "staminaIsVar": true,
+        "range": "3m",
+        "duration": "Active (1/2 Initial STA)",
+        "defence": "Dodge or Block",
+        "defenseOptions": [
+          "dodge",
+          "block"
+        ],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "alternate",
+        "source": "fire",
+        "causeDamages": true,
+        "damage": "1d6/STA",
+        "damageProperties": {
+          "effects": [
+            {
+              "name": "Podpalenie",
+              "statusEffect": "fire",
+              "percentage": 75,
+              "varEffect": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Puppet",
+      "type": "spell",
+      "system": {
+        "sourcebook": "Core v1.3, p. 115",
+        "stamina": 0,
+        "effect": "Przejęcie kontroli na liczbę rund równą STA. Forma alternatywna.",
+        "description": "Przejęcie kontroli na liczbę rund równą STA. Forma alternatywna. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000116]{Core v1.3, p. 115}",
+        "level": "journeyman",
+        "staminaIsVar": true,
+        "range": "8m",
+        "duration": "Until Shaken Off or STA",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": "alternate",
+        "source": "Water"
+      }
+    },
+    {
+      "name": "Somne",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 101",
+        "stamina": 0,
+        "effect": "Uśpienie celu. Znak zaawansowany.",
+        "description": "Uśpienie celu. Znak zaawansowany. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000102]{A Tome of Chaos, p. 101}",
+        "level": "journeyman",
+        "staminaIsVar": true,
+        "range": "8m",
+        "duration": "8 Hours",
+        "defence": "Resist Magic",
+        "defenseOptions": [
+          "magicResist"
+        ],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": ""
+      }
+    },
+    {
+      "name": "Supirre",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 101",
+        "stamina": 0,
+        "effect": "Podsłuch na odległość. Znak zaawansowany.",
+        "description": "Podsłuch na odległość. Znak zaawansowany. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000102]{A Tome of Chaos, p. 101}",
+        "level": "journeyman",
+        "staminaIsVar": true,
+        "range": "Variable",
+        "duration": "10 Minutes",
+        "defence": "None",
+        "defenseOptions": [],
+        "class": "Witcher",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "domain": ""
+      }
+    }
+  ],
+  "rituals": [
+    {
+      "name": "Cleansing Ritual",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 117",
+        "stamina": 3,
+        "effect": "Oczyszczenie z trucizn lub chorób.",
+        "description": "Oczyszczenie z trucizn lub chorób. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000118]{Core v1.3, p. 117}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Immediate",
+        "defence": "",
+        "components": "Chalk (x2), Spirits (x1), Mistletoe (x2), Crow’s Eye (x1), Balisse Leaves (x1)",
+        "difficultyCheck": "Variable",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Hydromancy",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 117",
+        "stamina": 5,
+        "effect": "Wizja w wodzie.",
+        "description": "Wizja w wodzie. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000118]{Core v1.3, p. 117}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Active (2 STA)",
+        "defence": "",
+        "components": "A Small Body of Water or a Bowl of Water, Fifth Essence (x2), White Myrtle Petals (x2), Pearl (x2), Lunar Shards (x1), Berbercane Fruit (x1)",
+        "difficultyCheck": "15 (18)",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Magical Message",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 117",
+        "stamina": 3,
+        "effect": "Zapis wiadomości do 5 minut.",
+        "description": "Zapis wiadomości do 5 minut. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000118]{Core v1.3, p. 117}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Permanent",
+        "defence": "",
+        "components": "Glass (x1), Fifth Essence (x1), Quicksilver Solution (x1)",
+        "difficultyCheck": "12",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Pyromancy",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 117",
+        "stamina": 5,
+        "effect": "Wizja w ogniu.",
+        "description": "Wizja w ogniu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000118]{Core v1.3, p. 117}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Active (4 STA)",
+        "defence": "",
+        "components": "A Small Fire, Fifth Essence (x2), Ashes (x2), Calcium Equum (x5), Crow’s Eye (x2), Wax (x2)",
+        "difficultyCheck": "15",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Ritual of Life",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 117",
+        "stamina": 5,
+        "effect": "Krąg życia.",
+        "description": "Krąg życia. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000118]{Core v1.3, p. 117}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "One Use",
+        "defence": "",
+        "components": "Chalk (x2), Ashes (x2), Wax (x2), Mandrake Root (x2)",
+        "difficultyCheck": "15",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Ritual of Magic",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 117",
+        "stamina": 3,
+        "effect": "Krąg wzmacniający magię.",
+        "description": "Krąg wzmacniający magię. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000118]{Core v1.3, p. 117}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "One Use",
+        "defence": "",
+        "components": "Chalk (x2), Glass (x2), Sulfur (x2), Infused Dust (x1)",
+        "difficultyCheck": "15",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Spell Jar",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 118",
+        "stamina": 5,
+        "effect": "Naczynie na magię.",
+        "description": "Naczynie na magię. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000119]{Core v1.3, p. 118}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "1d6 Days",
+        "defence": "",
+        "components": "River Clay (x5), Fifth Essence (x1), Thread (x2), Chalk (x1), Wax (x1), Han Fiber (x2), Infused Dust (x1)",
+        "difficultyCheck": "15",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Spirit Seance",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 118",
+        "stamina": 5,
+        "effect": "Kontakt z duchem.",
+        "description": "Kontakt z duchem. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000119]{Core v1.3, p. 118}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Permanent",
+        "defence": "",
+        "components": "Some Blood of the Deceased or a Relative, Mandrake Root (x1), Sewant Mushrooms (x2), Wolfsbane (x2), Sulfur (x2)",
+        "difficultyCheck": "12",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Telecommunication",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 118",
+        "stamina": 3,
+        "effect": "Łączność na odległość.",
+        "description": "Łączność na odległość. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000119]{Core v1.3, p. 118}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "1 Hour",
+        "defence": "",
+        "components": "A Telecommunicator",
+        "difficultyCheck": "None",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Consecrate",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 118",
+        "stamina": 12,
+        "effect": "Krąg odstraszający potwory.",
+        "description": "Krąg odstraszający potwory. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000119]{Core v1.3, p. 118}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Until Dispelled",
+        "defence": "",
+        "components": "Fifth Essence (x5), Infused Dust (x2), Chalk (x4), Silver or Meteorite (x5)",
+        "difficultyCheck": "18",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Magic Barrier",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 118",
+        "stamina": 10,
+        "effect": "Bariera ochronna.",
+        "description": "Bariera ochronna. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000119]{Core v1.3, p. 118}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Active (2 STA)",
+        "defence": "",
+        "components": "Fifth Essence (x5), Infused Dust (x2), Chalk (x4)",
+        "difficultyCheck": "18",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Oneiromancy",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 118",
+        "stamina": 8,
+        "effect": "Wróżba ze snu.",
+        "description": "Wróżba ze snu. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000119]{Core v1.3, p. 118}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "1d10 Rounds",
+        "defence": "",
+        "components": "A Place to Sleep",
+        "difficultyCheck": "15 (18)",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Artifact Compression",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 119",
+        "stamina": 16,
+        "effect": "Kompresja istoty w figurkę.",
+        "description": "Kompresja istoty w figurkę. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000120]{Core v1.3, p. 119}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Until Reversed",
+        "defence": "",
+        "components": "Perfect Gemstone (x1), Fifth Essence (x5), Infused Dust (x2), River Clay (x4)",
+        "difficultyCheck": "18",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Golem Crafting",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 119",
+        "stamina": 15,
+        "effect": "Budowa golema.",
+        "description": "Budowa golema. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000120]{Core v1.3, p. 119}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Permanent",
+        "defence": "",
+        "components": "Chalk (x2), A Perfect Gemstone (x1), Hardened Timber (x10), Stone (x10), Infused Dust (x5), Fifth Essence (x2)",
+        "difficultyCheck": "20",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Interactive Illusion",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "Core v1.3, p. 119",
+        "stamina": 12,
+        "effect": "Wielozmysłowa iluzja.",
+        "description": "Wielozmysłowa iluzja. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000120]{Core v1.3, p. 119}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Until Dispelled",
+        "defence": "",
+        "components": "Perfect Gemstone (x1), Fifth Essence (x5), Infused Shard (x1), Glass, (x2), Ducal Water (x3)",
+        "difficultyCheck": "18",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Imbue Trophy",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 102",
+        "stamina": 3,
+        "effect": "Nadanie trofeum właściwości magicznych.",
+        "description": "Nadanie trofeum właściwości magicznych. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000103]{A Tome of Chaos, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Immediate",
+        "defence": "",
+        "components": "Monster Trophy, Fifth Essence (x1), Infused Dust (x1), Tanning Herbs (x10), Ogre Wax (x1), Ester Grease (x2)",
+        "difficultyCheck": "12",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Create Crystal Skull",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 102",
+        "stamina": 5,
+        "effect": "Stworzenie kryształowej czaszki.",
+        "description": "Stworzenie kryształowej czaszki. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000103]{A Tome of Chaos, p. 102}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Immediate",
+        "defence": "",
+        "components": "Animal Skull, Fifth Essence (x5)",
+        "difficultyCheck": "14",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Tyromancy",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 103",
+        "stamina": 2,
+        "effect": "Wróżba z sera.",
+        "description": "Wróżba z sera. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000104]{A Tome of Chaos, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Immediate",
+        "defence": "",
+        "components": "Cheese (x2)",
+        "difficultyCheck": "13 +/- 1d6",
+        "preparationTime": "5 Rounds"
+      }
+    },
+    {
+      "name": "Animate Armor",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 103",
+        "stamina": 14,
+        "effect": "Ożywienie pancerza.",
+        "description": "Ożywienie pancerza. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000104]{A Tome of Chaos, p. 103}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Permanent",
+        "defence": "",
+        "components": "Head Armor (x1), Torso Armor (x1), Leg Armor (x1), Fifth Essence (x3), Infused Dust (x3), Golem Heart (x1)",
+        "difficultyCheck": "18",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Wagerer’s Pendant",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 103",
+        "stamina": 6,
+        "effect": "Zaklęty wisior.",
+        "description": "Zaklęty wisior. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000104]{A Tome of Chaos, p. 103}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "1 Week",
+        "defence": "",
+        "components": "Glass (x2), Beast Bones (x1), Wolfsbane (x2), Leather (x2), Chalk (x2), Etching Acid (x5), Ashes (x2)",
+        "difficultyCheck": "14",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Beacon of the Unnatural",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 103",
+        "stamina": 12,
+        "effect": "Przynęta na potwory.",
+        "description": "Przynęta na potwory. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000104]{A Tome of Chaos, p. 103}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Until Destroyed",
+        "defence": "",
+        "components": "Hardened Timber (x4), A Mutagen, Rope, Beast Bones (x5), Fifth Essence (x1)",
+        "difficultyCheck": "18",
+        "preparationTime": "15 Rounds"
+      }
+    },
+    {
+      "name": "Fog of the Past",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 104",
+        "stamina": 10,
+        "effect": "Wizja przeszłości.",
+        "description": "Wizja przeszłości. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000105]{A Tome of Chaos, p. 104}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "20 Minutes",
+        "defence": "",
+        "components": "Glass (x5), Lunar Shard (x1), Candles (x5), Essence of Wraith (x2)",
+        "difficultyCheck": "18",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Magical Guestbook",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 104",
+        "stamina": 8,
+        "effect": "Rejestr wejść.",
+        "description": "Rejestr wejść. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000105]{A Tome of Chaos, p. 104}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "1 Day",
+        "defence": "",
+        "components": "Chalk (x2), Coal (x2), River Clay (x1), Fifth Essence (x1)",
+        "difficultyCheck": "16",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Create Place of Power",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 104",
+        "stamina": 18,
+        "effect": "Stworzenie miejsca mocy.",
+        "description": "Stworzenie miejsca mocy. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000105]{A Tome of Chaos, p. 104}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Permanent",
+        "defence": "",
+        "components": "Stone (x40), Runewright’s Tools",
+        "difficultyCheck": "20",
+        "preparationTime": "20 Rounds"
+      }
+    },
+    {
+      "name": "Enchant Amulet",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 104",
+        "stamina": 0,
+        "effect": "Zaklinanie amuletu.",
+        "description": "Zaklinanie amuletu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000105]{A Tome of Chaos, p. 104}",
+        "level": "master",
+        "staminaIsVar": true,
+        "range": "",
+        "duration": "Permanent",
+        "defence": "",
+        "components": "Simple Amulet (x1), Perfect Gemstone (1 Per Spell/Invocation), Fifth Essence (x2), Runewright’s Tools",
+        "difficultyCheck": "18",
+        "preparationTime": "15 Rounds"
+      }
+    },
+    {
+      "name": "Cadfan’s Synthesis",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 132",
+        "stamina": 16,
+        "effect": "Połączenie zwłok w jedną istotę. Nekromancja.",
+        "description": "Połączenie zwłok w jedną istotę. Nekromancja. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000133]{A Tome of Chaos, p. 132}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Permanent",
+        "defence": "",
+        "components": "10 Corpses (from creatures killed within the last 24 hours), Chalk (x5), Tanning Herbs (x10), Lunar Shards (x1), Hellebore Petals (x2), Ducal Water (x3), Fifth Essence (x10), Candles (x10), Crow’s Eye (x5), Specter Dust (x5), Essence of Wraith (x5)",
+        "difficultyCheck": "22",
+        "preparationTime": "15 Rounds"
+      }
+    },
+    {
+      "name": "Create Soul Beacon",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 132",
+        "stamina": 10,
+        "effect": "Wzmocnienie nekromancji. Nekromancja.",
+        "description": "Wzmocnienie nekromancji. Nekromancja. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000133]{A Tome of Chaos, p. 132}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "1 Day",
+        "defence": "",
+        "components": "A Skull (from a creature killed within the last 24 hours), Ashes (x10), Fifth Essence (x2), Infused Dust (x3), Timber (x5), Stone (x2), Leather (x3), Specter Dust (x2)",
+        "difficultyCheck": "16",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Hanmarvyn’s Blue Dream",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 133",
+        "stamina": 16,
+        "effect": "Odczyt doznań zmarłego. Nekromancja.",
+        "description": "Odczyt doznań zmarłego. Nekromancja. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000134]{A Tome of Chaos, p. 133}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "10 Minutes",
+        "defence": "",
+        "components": "A Corpse, Fifth Essence (x10), Lunar Shards (x2), Essence of Wraith (x3), Ginatia Petals (x2), Quicksilver Solution (x1), Green Mold (x2), Mandrake Root (x1), Phosphorus (x3), Specter Dust (x2)",
+        "difficultyCheck": "18",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Reanimate Corpse",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 133",
+        "stamina": 10,
+        "effect": "Ożywienie zwłok. Nekromancja.",
+        "description": "Ożywienie zwłok. Nekromancja. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000134]{A Tome of Chaos, p. 133}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Active (3 STA per Minute)",
+        "defence": "",
+        "components": "A corpse (with working vocal cords, lungs, brain, and a mouth), Chalk (x4), Fifth Essence (x5), Candles (x5), Crow’s Eye (x2), Specter Dust (x5), Essence of Wraith (x2)",
+        "difficultyCheck": "18",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Uncontrolled Summoning",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 142",
+        "stamina": 0,
+        "effect": "Niekontrolowane przywołanie. Goetia. Koszt 0 STA. Rozlicz ręcznie, system wymusza minimum 1 STA.",
+        "description": "Niekontrolowane przywołanie. Goetia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000143]{A Tome of Chaos, p. 142}",
+        "level": "novice",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Instant",
+        "defence": "",
+        "components": "Chalk x1",
+        "difficultyCheck": "10",
+        "preparationTime": "10 Rounds"
+      }
+    },
+    {
+      "name": "Controlled Summoning",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 142",
+        "stamina": 0,
+        "effect": "Kontrolowane przywołanie. Goetia. Koszt 0 STA. Rozlicz ręcznie, system wymusza minimum 1 STA.",
+        "description": "Kontrolowane przywołanie. Goetia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000143]{A Tome of Chaos, p. 142}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Instant",
+        "defence": "",
+        "components": "Candle (x5), Essence of Wraith (x2), Infused Dust (x3), Oil (x2)",
+        "difficultyCheck": "16",
+        "preparationTime": "15 Rounds"
+      }
+    },
+    {
+      "name": "Ritual of Naming",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 143",
+        "stamina": 0,
+        "effect": "Poznanie imienia demona. Goetia. Koszt 0 STA. Rozlicz ręcznie, system wymusza minimum 1 STA.",
+        "description": "Poznanie imienia demona. Goetia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000144]{A Tome of Chaos, p. 143}",
+        "level": "journeyman",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Instant",
+        "defence": "",
+        "components": "Coal (x10), Hardened Timber (x20), Beast Bones (x10), Infused Dust (x3), Your Own Blood",
+        "difficultyCheck": "18 (DC: 24 for Greater Demons)",
+        "preparationTime": "20 Rounds"
+      }
+    },
+    {
+      "name": "Ritual of Binding",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 144",
+        "stamina": 0,
+        "effect": "Związanie demona. Goetia. Koszt 0 STA. Rozlicz ręcznie, system wymusza minimum 1 STA.",
+        "description": "Związanie demona. Goetia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000145]{A Tome of Chaos, p. 144}",
+        "level": "master",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "24 Hours",
+        "defence": "",
+        "components": "Candle (x5), Essence of Wraith (x2), Infused Dust (x3), Oil (x1), Coal (x10), Silver (x6), A Jug of Your Own Blood, True Staff of Binding",
+        "difficultyCheck": "20 (DC: 27 for Greater Demons)",
+        "preparationTime": "30 Rounds"
+      }
+    },
+    {
+      "name": "Ritual of the Goat Skin",
+      "type": "ritual",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 146",
+        "stamina": 0,
+        "effect": "Stworzenie płaszcza z koziej skóry. Goetia. Koszt 0 STA. Rozlicz ręcznie, system wymusza minimum 1 STA.",
+        "description": "Stworzenie płaszcza z koziej skóry. Goetia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000147]{A Tome of Chaos, p. 146}",
+        "level": "",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "Permanent",
+        "defence": "",
+        "components": "Goat (x1), Oil (x5), Coal (x1), Bloodstone Dagger, Ginitia Petals (x2), Hellebore Petals (x3), Tanning Herbs (x3), Verbena (x4), Timber (x10), Beast Bones (x3), Silk (x1)",
+        "difficultyCheck": "16",
+        "preparationTime": "30 Rounds"
+      }
+    }
+  ],
+  "hexes": [
+    {
+      "name": "The Hex of Shadows",
+      "type": "hex",
+      "system": {
+        "sourcebook": "Core v1.3, p. 121",
+        "stamina": 4,
+        "effect": "Szepty w cieniach.",
+        "description": "Szepty w cieniach. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000122]{Core v1.3, p. 121}",
+        "danger": "Low",
+        "liftRequirement": "Obrzęd na polanie pod sierpem księżyca. Woda, biały mirt i atrament. Szczegóły: Core v1.3, p. 121",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "The Eternal Itch",
+      "type": "hex",
+      "system": {
+        "sourcebook": "Core v1.3, p. 121",
+        "stamina": 4,
+        "effect": "Nieznośny świąd.",
+        "description": "Nieznośny świąd. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000122]{Core v1.3, p. 121}",
+        "danger": "Low",
+        "liftRequirement": "Obrzęd przy ognisku. Scleroderm, Fool’s Parsley i Bryonia po 1 jednostce. Szczegóły: Core v1.3, p. 121",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "The Devil’s Luck",
+      "type": "hex",
+      "system": {
+        "sourcebook": "Core v1.3, p. 121",
+        "stamina": 8,
+        "effect": "Napady pecha.",
+        "description": "Napady pecha. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000122]{Core v1.3, p. 121}",
+        "danger": "Medium",
+        "liftRequirement": "Rytuał na progu domu. Srebrny gwóźdź, 2 jednostki tojadu i kosmyk włosów. Szczegóły: Core v1.3, p. 121",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "The Nightmare",
+      "type": "hex",
+      "system": {
+        "sourcebook": "Core v1.3, p. 121",
+        "stamina": 8,
+        "effect": "Powracający koszmar.",
+        "description": "Powracający koszmar. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000122]{Core v1.3, p. 121}",
+        "danger": "Medium",
+        "liftRequirement": "Przespać noc w kręgu 5 świec i 5 jednostek kości z 1 jednostką świecącej rudy pod głową. Szczegóły: Core v1.3, p. 121",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "The Pesta’s Kiss",
+      "type": "hex",
+      "system": {
+        "sourcebook": "Core v1.3, p. 121",
+        "stamina": 12,
+        "effect": "Osłabienie odporności.",
+        "description": "Osłabienie odporności. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000122]{Core v1.3, p. 121}",
+        "danger": "High",
+        "liftRequirement": "Totem z gliny rzecznej, żywicy, węgla i pyłu. Fine Arts DC 14 i obrzęd zniszczenia totemu. Szczegóły: Core v1.3, p. 121",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "The Hex of the Beast",
+      "type": "hex",
+      "system": {
+        "sourcebook": "Core v1.3, p. 121",
+        "stamina": 12,
+        "effect": "Wrogość zwierząt.",
+        "description": "Wrogość zwierząt. @UUID[Compendium.witcher-library.core.JournalEntry.book400000000122]{Core v1.3, p. 121}",
+        "danger": "High",
+        "liftRequirement": "Obrzęd pełni księżyca z ofiarą zwierzęcą i noszenie kości przez dobę. Szczegóły: Core v1.3, p. 121",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "Curse of Temperance",
+      "type": "hex",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 105",
+        "stamina": 4,
+        "effect": "Nadwrażliwość na alkohol.",
+        "description": "Nadwrażliwość na alkohol. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000106]{A Tome of Chaos, p. 105}",
+        "danger": "Low",
+        "liftRequirement": "Obrzęd z alkoholem wartym 40 koron. Warunek mechaniczny to efekt Suffocation. Szczegóły: A Tome of Chaos, p. 105",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "The Odious Hex",
+      "type": "hex",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 105",
+        "stamina": 4,
+        "effect": "Pogorszenie pozycji społecznej.",
+        "description": "Pogorszenie pozycji społecznej. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000106]{A Tome of Chaos, p. 105}",
+        "danger": "Low",
+        "liftRequirement": "Kukła z Han Fiber, Barley i Fool’s Parsley. Wyczerpać obelgi i spalić kukłę. Szczegóły: A Tome of Chaos, p. 105",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "The Evil Eye",
+      "type": "hex",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 106",
+        "stamina": 8,
+        "effect": "Pech.",
+        "description": "Pech. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000107]{A Tome of Chaos, p. 106}",
+        "danger": "Medium",
+        "liftRequirement": "Amulet z koralu za 50 koron, Fine Arts DC 14. Nosić przez pełnię do wschodu słońca. Szczegóły: A Tome of Chaos, p. 106",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "Unending Need",
+      "type": "hex",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 106",
+        "stamina": 8,
+        "effect": "Zwiększone potrzeby snu i pożywienia.",
+        "description": "Zwiększone potrzeby snu i pożywienia. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000107]{A Tome of Chaos, p. 106}",
+        "danger": "Medium",
+        "liftRequirement": "Próba postu przez trzy dni i noce. Nie dotykać słodyczy pod poduszką. Rozstrzygnięcie czwartego ranka. Szczegóły: A Tome of Chaos, p. 106",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "Bones of Glass",
+      "type": "hex",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 106",
+        "stamina": 12,
+        "effect": "Kruchość kości.",
+        "description": "Kruchość kości. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000107]{A Tome of Chaos, p. 106}",
+        "danger": "High",
+        "liftRequirement": "Obrzęd z koniem bojowym, wątrobą trolla, wilczym mięsem, liśćmi Balisse i alkoholem. Przygotowanie 3 h, próba 1 h. Szczegóły: A Tome of Chaos, p. 106",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    },
+    {
+      "name": "Hex of Forgetfulness",
+      "type": "hex",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 106",
+        "stamina": 12,
+        "effect": "Zaburzenia pamięci.",
+        "description": "Zaburzenia pamięci. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000107]{A Tome of Chaos, p. 106}",
+        "danger": "High",
+        "liftRequirement": "Rytuał milczenia przez dzień i noc z gliną i optima matter. Przywraca wspomnienia. Pozostaje ograniczony Focus (2). Szczegóły: A Tome of Chaos, p. 106",
+        "defenseOptions": [
+          "magicResist"
+        ]
+      }
+    }
+  ],
+  "gifts": [
+    {
+      "name": "Calm Animals",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 74",
+        "stamina": 1,
+        "effect": "Uspokajanie słabszych bestii. DC N/A.",
+        "description": "Uspokajanie słabszych bestii. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000075]{A Tome of Chaos, p. 74}",
+        "level": "minor gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Bestie średniego i wysokiego zagrożenia atakują cię w pierwszej kolejności, jeśli mogą."
+      }
+    },
+    {
+      "name": "Fear Aura",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 74",
+        "stamina": 1,
+        "effect": "Aura strachu. DC N/A.",
+        "description": "Aura strachu. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000075]{A Tome of Chaos, p. 74}",
+        "level": "minor gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Pozycja społeczna o stopień niższa, minimum Hated. Własna rasa traktuje cię jako Tolerated."
+      }
+    },
+    {
+      "name": "Fleet of Foot",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 74",
+        "stamina": 1,
+        "effect": "Podwojenie zasięgu skoku. DC N/A.",
+        "description": "Podwojenie zasięgu skoku. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000075]{A Tome of Chaos, p. 74}",
+        "level": "minor gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Odrzut jest dłuższy o 4 m. Uwzględnij to przy zderzeniu."
+      }
+    },
+    {
+      "name": "Green Thumb",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 1,
+        "effect": "Wzrost rośliny. DC N/A.",
+        "description": "Wzrost rośliny. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "minor gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Własny preparat ze składnikiem roślinnym przy użyciu na sobie wywołuje też zatrucie."
+      }
+    },
+    {
+      "name": "Minuscule Illusion",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 1,
+        "effect": "Mała iluzja. DC N/A.",
+        "description": "Mała iluzja. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "minor gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "−3 do rozpoznawania iluzji."
+      }
+    },
+    {
+      "name": "Pigment",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 1,
+        "effect": "Znak pozostawiony dłonią. DC N/A.",
+        "description": "Znak pozostawiony dłonią. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "minor gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Dzielisz skutki cudzych pechowych rzutów magii w promieniu 10 m. Własny pech nie działa podwójnie."
+      }
+    },
+    {
+      "name": "Aerokinesis",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 2,
+        "effect": "Przesuwanie do 5 ENC w zasięgu 8 m. DC 9.",
+        "description": "Przesuwanie do 5 ENC w zasięgu 8 m. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "major gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Przewrócenie lub odrzut zmniejsza bieżącą STA do 10, jeśli była wyższa."
+      }
+    },
+    {
+      "name": "Cryokinesis",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 2,
+        "effect": "Zamrażanie. DC 9.",
+        "description": "Zamrażanie. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "major gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Każda szansa zamrożenia oznacza zamrożenie. Zamiast zwykłych kar SPD −6 i REF −4."
+      }
+    },
+    {
+      "name": "Detect Poison",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 2,
+        "effect": "Wykrywanie trucizn węchem. DC 9.",
+        "description": "Wykrywanie trucizn węchem. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "major gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Upiciu i zatruciu towarzyszą nudności przez taki sam czas."
+      }
+    },
+    {
+      "name": "Fortify",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 2,
+        "effect": "Wzmocnienie trwałości. DC 9.",
+        "description": "Wzmocnienie trwałości. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "major gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Dwimeryt w zasięgu 4 m zeruje próg Wigoru. Test Endurance z −3 według tabeli dwimerytu."
+      }
+    },
+    {
+      "name": "Geokinesis",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 2,
+        "effect": "Wstrząs ziemi. DC 9.",
+        "description": "Wstrząs ziemi. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "major gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Zamiast Staggered otrzymujesz Stunned na 1 rundę."
+      }
+    },
+    {
+      "name": "Pyrokinesis",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 2,
+        "effect": "Rozpalanie lub gaszenie. DC 9.",
+        "description": "Rozpalanie lub gaszenie. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "major gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Każda szansa podpalenia oznacza podpalenie."
+      }
+    },
+    {
+      "name": "See Aura",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 2,
+        "effect": "Widzenie aur. DC 9.",
+        "description": "Widzenie aur. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "major gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Dotyk zdradza magiczne zdolności. Pozycja społeczna jak u maga."
+      }
+    },
+    {
+      "name": "Weapon Honing",
+      "type": "spell",
+      "system": {
+        "sourcebook": "A Tome of Chaos, p. 75",
+        "stamina": 2,
+        "effect": "Ostrzenie, 25% szans na krwawienie. DC 9.",
+        "description": "Ostrzenie, 25% szans na krwawienie. @UUID[Compendium.witcher-library.chaos.JournalEntry.book300000000076]{A Tome of Chaos, p. 75}",
+        "level": "major gift",
+        "staminaIsVar": false,
+        "range": "",
+        "duration": "",
+        "defence": "",
+        "class": "MagicalGift",
+        "attackOptions": [
+          "spell"
+        ],
+        "spellAttackSkill": "spellcast",
+        "sideEffect": "Każda szansa krwawienia oznacza krwawienie."
+      }
+    }
+  ]
+}

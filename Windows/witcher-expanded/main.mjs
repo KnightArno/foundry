@@ -296,7 +296,7 @@ Hooks.once("ready", () => {
         return;
       }
       if(!["spells","invocations","signs","rituals","hexes","gifts"].includes(category.value)){
-        detail.textContent=[s.perk1?.name,s.perk2?.name,s.perk3?.name,s.perk4?.name,s.damage,s.range,s.effect,s.time,s.toxicity,s.substanceType,s.forage&&"Zbieranie "+s.forage,s.weight&&s.weight+" kg",s.cost&&s.cost+" kr",s.sourcebook].filter(Boolean).join(" · ");
+        detail.textContent=[doc.type==="race"&&Object.entries(regions).map(([k,v])=>v+" — "+standings[s.socialStanding[k]]).join(" · "),s.perk1?.name,s.perk2?.name,s.perk3?.name,s.perk4?.name,s.damage,s.range,s.effect,s.time,s.toxicity,s.substanceType,s.forage&&"Zbieranie "+s.forage,s.weight&&s.weight+" kg",s.cost&&s.cost+" kr",s.sourcebook].filter(Boolean).join(" · ");
         return;
       }
       detail.textContent=[s.level||s.danger,"STA "+(s.staminaIsVar?"zmienna":s.stamina),s.range,s.duration,s.defence,s.difficultyCheck&&"DC "+s.difficultyCheck,s.preparationTime,s.effect,s.sideEffect,s.liftRequirement,s.sourcebook].filter(Boolean).join(" · ");
@@ -372,5 +372,328 @@ Hooks.once("ready", () => {
     if (!panel.open) panel.showModal();
   }
   launch.onclick = open;
-  mod.api = {open};
+  const regions={north:"The North",nilfgaard:"Nilfgaard",skellige:"Skellige",dolBlathanna:"Dol Blathanna",mahakam:"Mahakam"};
+  const standings={equal:"Equal",tolerated:"Tolerated",hated:"Hated",feared:"Feared",hatedFeared:"Hated & Feared",toleratedFeared:"Tolerated & Feared"};
+  function choose(title,options){
+    if(!options.length)throw Error("Brak dostępnych opcji.");
+    const input=prompt(title+"\n"+options.map((x,i)=>(i+1)+". "+x).join("\n"),"1");
+    if(input===null)return -1;
+    const i=Number(input)-1;
+    if(!Number.isInteger(i)||i<0||i>=options.length)throw Error("Wybierz numer z listy.");
+    return i;
+  }
+  async function standing(a,doc){
+    const keys=Object.keys(regions);
+    const i=choose("Region · "+doc.name,keys.map(k=>regions[k]+" — "+standings[doc.system.socialStanding[k]]));
+    if(i<0)return;
+    const k=keys[i];
+    let code=doc.system.socialStanding[k];
+    const job=a.items.find(x=>x.type==="profession")?.name;
+    if(job==="Mage"&&confirm("Zastosować status maga zamiast rasy?"))code=["hatedFeared","tolerated","tolerated","equal","tolerated"][i];
+    if(job==="Priest"||job==="Druid"){
+      const j=choose("Status społeczny",["Według rasy",job==="Priest"?"Szacunek dla bóstwa":"Skellige lub wieś","Pozostałe społeczności","Wrogość wobec magii i wiary"]);
+      if(j<0)return;
+      code=[code,"equal","tolerated","hatedFeared"][j];
+    }
+    if(!standings[code])throw Error("Nieznany status społeczny.");
+    if(confirm(a.name+" • "+regions[k]+" → "+standings[code]+"\nZapisać na karcie i uwzględniać w testach?")){
+      await a.update({"system.general.socialStanding":code,["flags."+id+".region"]:k});
+      ui.notifications.info(a.name+" • "+standings[code]);
+    }
+  }
+  const escape=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+  const speaker=a=>ChatMessage.getSpeaker({actor:a});
+  const say=(a,name,text)=>ChatMessage.create({speaker:speaker(a),content:"<b>"+escape(name)+"</b><p>"+escape(text)+"</p>"});
+  async function auxiliary(a,title,text,formulas=[]){
+    const dice=[...new Set([...formulas,...(text.match(/\b\d{1,2}[dk]\d{1,3}(?:[+-]\d{1,3})?\b/gi)??[])].map(x=>x.toLowerCase().replace("k","d")).filter(x=>/^\d{1,2}d\d{1,3}([+-]\d{1,3})?$/.test(x)))];
+    if(!dice.length)return say(a,title,text);
+    const j=choose(title+"\n"+text.slice(0,600),[...dice,"Wyślij opis na czat"]);
+    if(j<0)return;
+    if(j===dice.length)return say(a,title,text);
+    return new Roll(dice[j]).toMessage({speaker:speaker(a),flavor:escape(title)});
+  }
+  async function buffer(a,skill){
+    const locations={head:"Głowa",torso:"Tułów",leftArm:"Lewa ręka",rightArm:"Prawa ręka",leftLeg:"Lewa noga",rightLeg:"Prawa noga"};
+    const parts=[];
+    for(const x of a.items)if(x.type==="armor"&&x.system.equipped&&x.system.type!=="Natural"){
+      for(const [part,label]of Object.entries(locations)){
+        const key=part+"Stopping";
+        if(x.system[key]>0)parts.push({x,key,label:x.name+" • "+label+" SP "+x.system[key]});
+      }
+    }
+    const idx=choose("Armored Buffer · trafiona lokacja",parts.map(p=>p.label));
+    if(idx<0)return;
+    const dc=Number(prompt("Wynik ataku przeciwnika (DC)"));
+    if(!Number.isSafeInteger(dc)||dc<1)return;
+    const level=choose("Poziom rany krytycznej",["Simple","Complex","Difficult","Deadly"])+1;
+    if(!level)return;
+    await a.doProfessionSkillRoll(skill);
+    // The native exploding roll has no return value. Verify success in chat before applying ablation.
+    ui.notifications.info("Sprawdź wynik na czacie. Po sukcesie rozlicz ablację przyciskiem Armored Buffer.");
+    panel.close();
+    const modal=element(document.body,"dialog");
+    modal.style.cssText="position:fixed;inset:auto 10px 12px auto;width:320px;background:#241d19;color:white;padding:12px;z-index:9999";
+    element(modal,"p",a.name+" · DC "+dc+" · "+parts[idx].label);
+    button(modal,"Sukces · rzuć "+level+"d10",async()=>{
+      modal.remove();
+      const {x,key}=parts[idx];
+      if(!a.isOwner||!a.items.get(x.id)?.system.equipped)return;
+      const roll=await new Roll(level+"d10").evaluate();
+      await roll.toMessage({speaker:speaker(a),flavor:"Armored Buffer • DC "+dc});
+      const before=x.system[key],after=Math.max(0,before-roll.total);
+      if(confirm(parts[idx].label+" • "+before+" → "+after+" SP. Zastosować ablację zamiast rany?"))await x.update({["system."+key]:after});
+    });
+    button(modal,"Porażka lub anuluj",()=>modal.remove());
+    modal.show();
+  }
+  async function applyOil(a,item){
+    const type={"Cursed Oil":"CursedOne","Hanged Man’s Venom":"Humanoid"}[item.name]??item.name.split(" ")[0];
+    const weapons=a.items.filter(x=>x.type==="weapon"&&!x.system.isAmmo&&!x.system.isStored&&!x.system.damageProperties?.oilEffect);
+    const idx=choose(item.name+" · wybierz broń bez oleju",weapons.map(w=>w.name));
+    if(idx<0)return;
+    const w=weapons[idx],q=Number(item.system.quantity);
+    if(!(q>=1)||!confirm("Zużyć 1 × "+item.name+" na "+w.name+"? +5 przeciw "+type+" przez 30 minut gry."))return;
+    const [effect]=await w.createEmbeddedDocuments("ActiveEffect",[{
+      name:item.name,transfer:false,type:"temporaryItemImprovement",system:{isTransferred:true},
+      origin:item.uuid,duration:{seconds:1800,startTime:game.time.worldTime},
+      changes:[{key:"system.damageProperties.oilEffect",mode:5,value:type,priority:20}]
+    }]);
+    if(!effect)throw Error("Nie utworzono efektu oleju.");
+    try{
+      if(!await item.update({"system.quantity":String(q-1)}))throw Error("Nie pobrano dawki.");
+    }catch(error){await effect.delete();throw error}
+    ui.notifications.info(w.name+" • "+item.name+" · sprawdź wygaśnięcie po 30 minutach gry.");
+  }
+  async function mutation(a,item){
+    const active=a.effects.find(e=>e.origin===item.uuid);
+    if(active){
+      if(confirm("Usunąć premię "+active.name+"?"))await active.delete();
+      return;
+    }
+    const s=item.system;
+    if(a.type!=="character")throw Error("Wybierz postać.");
+    if(Number(s.quantity)<=0)throw Error("Brak mutagenu.");
+    const selection=choose(item.name+" · DC "+s.alchemyDC,["Test alchemii","Zastosuj po udanej mutacji"]);
+    if(selection<0)return;
+    if(!selection)return a.rollSkill("alchemy",s.alchemyDC);
+    const match=s.effect.match(/^\+(\d+) (melee|hp|ref|will|body|vigor)/i);
+    if(!match)throw Error("Sprawdź efekt na karcie.");
+    const key={melee:"attackStats.meleeBonus",hp:"derivedStats.hp.totalModifiers",ref:"stats.ref.totalModifiers",body:"stats.body.totalModifiers",will:"stats.will.totalModifiers",vigor:"derivedStats.vigor.totalModifiers"}[match[2].toLowerCase()];
+    if(!confirm("Po sprawdzeniu warunków mutacji dodaj "+s.effect+" do "+a.name+"? Drobna mutacja: "+s.minorMutation+". Rozlicz zużycie i skutki uboczne na karcie."))return;
+    return a.createEmbeddedDocuments("ActiveEffect",[{name:item.name,type:"base",origin:item.uuid,transfer:false,changes:[{key:"system."+key,mode:2,value:match[1],priority:20}]}]);
+  }
+  async function passive(a,item,skill,description){
+    const l=Number(skill.level),n=skill.skillName;
+    const existing=a.effects.find(x=>x.origin===item.uuid&&x.flags?.[id]?.skill===n);
+    if(!l&&!existing)throw Error("Ustaw poziom zdolności na karcie profesji.");
+    const vigor="derivedStats.vigor.totalModifiers";
+    const specs={
+      "In Touch":{[vigor]:l*2},
+      "Nature Attunement":{[vigor]:l},
+      "Divine Power":{[vigor]:l},
+      "Magical Source":{[vigor]:Math.floor(l/2)},
+      "Iron Stomach":{"stats.toxicity.totalModifiers":l===10?50:Math.floor(l/2)*5},
+      "Resolute":{"skills.will.courage.activeEffectModifiers":l,"skills.will.resistcoerc.activeEffectModifiers":l},
+      "Frenzy":{"attackStats.meleeBonus":l}
+    };
+    if(n==="Frenzy"&&!a.statuses.has("poison")&&!existing)throw Error("Frenzy wymaga stanu Poison.");
+    if(!specs[n]){
+      const summary={Servants:"Servants: "+Math.max(1,Math.floor(l/2)),Dabble:"Skill points: "+2*l,Meditation:"Range: "+l+" m"}[n];
+      return auxiliary(a,n,(summary??("Level "+l))+" • "+description);
+    }
+    const changes=Object.entries(specs[n]).map(([key,v])=>({key:"system."+key,mode:2,value:String(v),priority:20}));
+    const remove=existing&&(!l||existing.changes[0]?.value===changes[0].value||n==="Frenzy"&&!a.statuses.has("poison"));
+    const msg=remove?"Usuń premię":(existing?"Zaktualizuj premię":"Dodaj premię")+" +"+changes[0].value;
+    if(!confirm(a.name+" • "+n+" • "+msg+"?\n"+description+"\nSprawdź, czy nie ma już ręcznej premii."+(n==="Frenzy"?" Po wygaśnięciu trucizny ponownie użyj makra.":"")))return;
+    if(remove)return existing.delete();
+    if(existing)return existing.update({changes});
+    return a.createEmbeddedDocuments("ActiveEffect",[{name:n,type:"base",origin:item.uuid,transfer:false,changes,flags:{[id]:{skill:n}}}]);
+  }
+  async function execute([g,name,path],candidate){
+    const controlled=globalThis.canvas?.tokens?.controlled??[];
+    if(controlled.length>1)throw Error("Zaznacz jeden token.");
+    const a=controlled[0]?.actor??candidate??game.user.character;
+    if(!a?.isOwner)throw Error("Zaznacz token swojej postaci.");
+    if(g==="attack"||g==="ability"){
+      if(a.type!=="monster")throw Error("Zaznacz token potwora.");
+      if(g==="attack"){
+        const w=a.items.find(x=>x.type==="weapon"&&x.name===path);
+        if(!w)throw Error("Brak ataku na karcie.");
+        return a.useItem(w.id);
+      }
+      const entry=a.flags?.[id]?.actions?.[path];
+      if(!entry||!game.user.isGM)throw Error("Wybierz potwora z bestiariusza jako MG.");
+      if(a.name!==name&&!confirm("Użyć "+entry.name+" z karty "+a.name+"?"))return;
+      return auxiliary(a,entry.name,[...entry.dc,...entry.rolls].join(" · ")||a.name,entry.rolls);
+    }
+    const pack=game.packs.get(id+"."+g);
+    const row=(await pack.getIndex()).find(x=>x.name===name);
+    if(!row)throw Error("Brak wpisu "+name);
+    const doc=await pack.getDocument(row._id);
+    const item=a.items.find(x=>x.name===name&&x.type===doc.type&&!x.system.isStored);
+    if(g==="races"){
+      if(!item||a.type!=="character")throw Error("Dodaj rasę do postaci.");
+      return standing(a,doc);
+    }
+    if(g==="professions"){
+      if(!item)throw Error("Brak profesji na karcie.");
+      const read=obj=>path.split(".").reduce((o,k)=>o[k],obj.system);
+      const skill=read(item),ref=read(doc);
+      if(skill.skillName!==ref.skillName)throw Error("Zmodyfikowane drzewko. Użyj karty profesji.");
+      const description=skill.definition||ref.definition||skill.skillName;
+      if(skill.stat==="none"||!a.system.stats[skill.stat])return passive(a,item,skill,description);
+      if(skill.skillName==="Armored Buffer")return buffer(a,skill);
+      if(skill.skillAttack?.isAttack)return a.doProfessionAttackRoll(skill);
+      return a.doProfessionSkillRoll({...skill.toObject?.()??skill,skillName:skill.skillName,definition:description,stat:skill.stat,level:skill.level});
+    }
+    if(doc.type==="component"&&doc.system.forage&&/^\d+$/.test(doc.system.forage)){
+      if(confirm(name+" • Wilderness Survival DC "+doc.system.forage+" • "+doc.system.quantityObtainable+"\nWykonać test zbierania?"))return a.rollSkill("wilderness",Number(doc.system.forage));
+      return doc.sheet.render(true);
+    }
+    if(!item){
+      ui.notifications.info("Brak na karcie. Otwieram wpis z kompendium.");
+      return doc.sheet.render(true);
+    }
+    if(item.type==="diagrams"){
+      if(needsGM(item)){
+        open();
+        actors.value=a.id;actors.onchange();
+        category.value=g;search.value="";await loadItems();choice.value=row._id;await showDetails();
+        return;
+      }
+      const handler=item.system.isFormulae?"_alchemyCraft":"_craftingCraft";
+      if(!a.sheet[handler])return a.sheet.render(true);
+      const el=document.createElement("div");el.className="item";el.dataset.itemId=item.id;
+      return a.sheet[handler]({currentTarget:el});
+    }
+    if(isMagic(item)){
+      if(!item.system.stamina&&!item.system.staminaIsVar){
+        if(item.type==="ritual")return a.rollSkill("ritcraft");
+        return item.sheet.render(true);
+      }
+      return a.useItem(item.id);
+    }
+    if(item.type==="mutagen")return mutation(a,item);
+    if(Number(item.system.quantity)<=0)throw Error("Brak zapasu.");
+    if(item.type==="alchemical"&&item.system.type==="oil")return applyOil(a,item);
+    if(item.type==="weapon"&&!item.system.isAmmo)return a.useItem(item.id);
+    if(item.type==="armor"&&confirm(name+" • "+(item.system.equipped?"Zdjąć?":"Założyć?")))return item.update({"system.equipped":!item.system.equipped});
+    if(item.system.isConsumable&&confirm("Zużyć 1 × "+name+"?"))return a.useItem(item.id);
+    const info=item.system.effect||item.system.description?.split("@UUID")[0];
+    return info?auxiliary(a,name,info):item.sheet.render(true);
+  }
+  async function run(args,candidate){
+    try{return await execute(args,candidate)}catch(e){console.error(id,e);ui.notifications.error(e.message)}
+  }
+  const ownPacks=()=>Array.from(game.packs.values()).filter(p=>p.collection?.startsWith(id+"."));
+  async function unlock(){
+    if(!game.user.isGM)throw Error("Tylko MG.");
+    const locked=ownPacks().filter(p=>p.locked);
+    if(!locked.length){status.textContent="Kompendia modułu są odblokowane.";return}
+    if(!confirm("Odblokować "+locked.length+" kompendiów Witcher Expanded dla MG? Aktualizacja modułu może zastąpić lokalne edycje. Zachowaj własne kopie w świecie."))return;
+    for(const p of locked){
+      await p.configure({locked:false});
+      if(p.locked)throw Error("Nie udało się odblokować "+p.collection);
+    }
+    status.textContent="Odblokowano "+locked.length+" kompendiów modułu.";
+  }
+  async function fromLibrary(){
+    const path="modules/"+id+"/english-index.json";
+    const response=await fetch(globalThis.foundry?.utils?.getRoute?.(path)??path);
+    if(!response.ok)throw Error("Brak indeksu opisów. Wczytaj plik EN.");
+    const {pages,records}=await response.json();
+    const cache={};
+    for(const [key,count] of Object.entries(pages)){
+      const [i,n]=key.split("-");
+      const pack=game.packs.get("witcher-library."+["lands","journal","tales","chaos","core"][i]);
+      if(!pack)throw Error("Włącz Witcher • Biblioteka prywatna lub wczytaj plik EN.");
+      const journal=await pack.getDocument("book"+i+n.padStart(11,"0"));
+      const html=journal?.pages.contents[0]?.text.content??"";
+      const tpl=document.createElement("template");tpl.innerHTML=html;
+      const words=tpl.content.querySelector("pre")?.textContent.trim().split(/\s+/);
+      if(words?.length!==count)throw Error("Niezgodna strona PDF "+key+". Użyj pliku EN.");
+      cache[key]=words;
+      status.textContent="Odczyt stron "+Object.keys(cache).length+" / "+Object.keys(pages).length;
+    }
+    for(const docs of Object.values(records))for(const record of Object.values(docs)){
+      const [key,fields]=record;
+      for(const [k,words] of Object.entries(fields))fields[k]=words.map(w=>typeof w==="number"?cache[key][w]:w).join(" ");
+      record.splice(0,1,...key.split("-").map(Number));
+    }
+    return records;
+  }
+  let importing=false;
+  async function english(file){
+    if(importing||!game.user.isGM)return;
+    importing=true;
+    let done=0;
+    try{
+      const data=file?JSON.parse(await file.text()):await fromLibrary();
+      const plan=[],backup={};
+      for(const pack of ownPacks()){
+        if(!["Actor","Item"].includes(pack.documentName))continue;
+        const key=pack.collection.split(".")[1],docs=data[key];
+        if(!docs)continue;
+        status.textContent="Porównuję "+pack.title;
+        const changes=[];
+        for(const doc of await pack.getDocuments()){
+          if(!Object.hasOwn(docs,doc.name))continue;
+          const fields=docs[doc.name][2],before={_id:doc.id},after={_id:doc.id};
+          for(const [k,text] of Object.entries(fields)){
+            if(!/^(description|effect|sideEffect|liftRequirement|monsterLore|perk[1-4]\.description|definingSkill\.definition|skillPath[1-3]\.skill[1-3]\.definition)$/.test(k)||typeof text!=="string"||text.length>30000||/[<>]/.test(text))throw Error("Nieprawidłowe dane "+doc.name);
+            const old=k.split(".").reduce((o,x)=>o?.[x],doc.system)??"";
+            const suffix=k==="description"?old.match(/@UUID\[Compendium\.witcher-library[^\]]+\]\{[^}]+\}/)?.[0]:"";
+            const value=k==="monsterLore"?old.split("<!--witcher-en-->")[0]+"<!--witcher-en--><p>"+escape(text)+"</p>":text+(suffix?" "+suffix:"");
+            if(value===old)continue;
+            before["system."+k]=old;
+            after["system."+k]=value;
+          }
+          if(Object.keys(after).length>1){
+            (backup[pack.collection]??=[]).push(before);
+            changes.push(after);
+          }
+        }
+        if(changes.length)plan.push({pack,changes});
+      }
+      const total=plan.reduce((n,x)=>n+x.changes.length,0);
+      if(!total){status.textContent="Brak różnic lub brak dopasowanych kart.";return}
+      if(!confirm("Zastąpić teksty na "+total+" kartach modułu angielskimi opisami? Nadpisze to również własne edycje opisów tych kart. Pobiorę kopię poprzednich pól. Postacie w świecie pozostaną bez zmian."))return;
+      const link=document.createElement("a");
+      link.download="Witcher-backup-"+Date.now()+".json";
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(backup)],{type:"application/json"}));
+      link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      for(const {pack,changes}of plan){
+        if(pack.locked)await pack.configure({locked:false});
+        for(let i=0;i<changes.length;i+=40){
+          const batch=changes.slice(i,i+40);
+          const saved=await pack.documentClass.updateDocuments(batch,{pack:pack.collection});
+          if(saved.length!==batch.length)throw Error("Sprawdź "+pack.collection);
+          done+=saved.length;
+          status.textContent="Zapisano "+done+" / "+total;
+        }
+      }
+      status.textContent="Angielskie opisy zapisane • "+done;
+    }catch(error){status.textContent="Zapisano "+done+". "+error.message;console.error(id,error)}
+    finally{importing=false}
+  }
+  if(game.user?.isGM){
+    const settings=element(panel,"details");
+    element(settings,"summary","MG • Kompendia i opisy EN");
+    button(settings,"Odblokuj kompendia modułu",unlock);
+    button(settings,"Wczytaj opisy z Biblioteki",()=>english());
+    const upload=element(settings,"input");
+    upload.type="file";upload.accept=".json";upload.hidden=true;
+    upload.onchange=async()=>{if(upload.files[0])await english(upload.files[0]);upload.value=""};
+    button(settings,"Wczytaj prywatny plik EN",()=>upload.click());
+  }
+  const regionButton=button(panel,"Ustaw region postaci",async()=>{
+    const a=actor(),race=a?.items?.find(x=>x.type==="race");
+    if(!a?.isOwner||a.type!=="character"||!race)throw Error("Wybierz postać z przypisaną rasą.");
+    const pack=game.packs.get(id+".races");
+    const row=(await pack.getIndex()).find(x=>x.name===race.name);
+    if(!row)throw Error("Brak tabeli dla tej rasy.");
+    return standing(a,await pack.getDocument(row._id));
+  });
+  panel.insertBefore(regionButton,sheet);
+  mod.api = {open,run};
 });

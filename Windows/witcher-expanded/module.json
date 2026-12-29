@@ -1,7 +1,7 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "http://127.0.0.1:38764/witcher-expanded/module.json",
   "download": "http://127.0.0.1:38764/witcher-expanded/module.zip",
@@ -209,7 +209,7 @@
       "label": "Witcher Expanded • Trofea",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/trophies-a1e1e7455df9",
+      "path": "packs/trophies-15a98277b4fe",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -297,7 +297,7 @@
       "label": "Witcher Expanded • Rasy",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/races-1ba809dfa2d8",
+      "path": "packs/races-c2e1216baaf2",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -309,6 +309,76 @@
       "path": "packs/bestiary-0208badf3f86",
       "type": "Actor",
       "system": "TheWitcherTRPG",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipment",
+      "path": "packs/equipment-c6096b8a9eb1",
+      "label": "Witcher • Makra • Przedmioty i rasy",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gathering",
+      "path": "packs/gathering-61c609e63fb7",
+      "label": "Witcher • Makra • Składniki",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "production",
+      "path": "packs/production-6be3a1544614",
+      "label": "Witcher • Makra • Wytwarzanie",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "careers",
+      "path": "packs/careers-2186e3ca76b4",
+      "label": "Witcher • Makra • Profesje",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "casting",
+      "path": "packs/casting-681bb6d9b73f",
+      "label": "Witcher • Makra • Magia",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "attacks",
+      "path": "packs/attacks-4e9f45c84fd5",
+      "label": "Witcher • Makra • Ataki MG",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "abilities",
+      "path": "packs/abilities-2ac9cc75a37a",
+      "label": "Witcher • Makra • Zdolności MG",
+      "type": "Macro",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"

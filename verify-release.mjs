@@ -51,7 +51,7 @@ for(const [uuid,d] of items){
  }
 }
 console.log({items:items.size,effects,recipes,links});
-assert.equal(items.size,1171);
+assert.equal(items.size,1186);
 assert.equal(recipes,239);
 assert.equal(effects,12);
 const bestiary=manifest.packs.find(p=>p.name==="bestiary");
@@ -81,3 +81,29 @@ try{
  assert.equal(weapons,130);
  assert.equal(count+weapons,rows.size);
 }finally{await actors.close()}
+const index=JSON.parse(readFileSync(dir+'/english-index.json'));
+for(const [uuid,d]of items){
+ const group=uuid.split('.')[2];
+ assert(index.records[group][d.name],d.name);
+ if(d.type==='race'){
+  const values=Object.values(d.system.socialStanding);
+  assert(values.length===5&&values.every(x=>['equal','hated','tolerated','hatedFeared','toleratedFeared'].includes(x)));
+ }
+}
+let macros=0;
+for(const pack of manifest.packs.filter(p=>p.type==="Macro")){
+ const db=new ClassicLevel(dir+"/"+pack.path,{valueEncoding:"json",createIfMissing:false});
+ try{
+  for(const [key,d]of await db.iterator().all()){
+   assert.equal(key,"!macros!"+d._id);
+   assert.equal(d.type,"script");
+   const args=JSON.parse(d.command.split('.api.run(')[1].split(',typeof actor')[0]);
+   assert(args.length>=2);
+   if(!['ability','attack'].includes(args[0]))assert(index.records[args[0]][args[1]]);
+   new Function('game','actor',d.command);
+   macros++;
+  }
+ }finally{await db.close()}
+}
+console.log({macros});
+assert.equal(macros,1648);
