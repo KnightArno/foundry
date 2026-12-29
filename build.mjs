@@ -42,10 +42,10 @@ try {
 
 fs.copyFileSync('main.mjs',join(out,'main.mjs'));
 fs.writeFileSync(join(out,'module.json'),JSON.stringify({
-  id:'witcher-expanded',title:'Witcher Expanded',version:'0.10.0',
+  id:'witcher-expanded',title:'Witcher Expanded',version:'0.11.0',
   url:'https://github.com/KnightArno/foundry',
   manifest:'https://raw.githubusercontent.com/KnightArno/foundry/main/module.json',
-  download:'https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.10.0.zip',
+  download:'https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.11.0.zip',
   compatibility:{minimum:'11',maximum:'14'},
   relationships:{systems:[{id:process.argv[2] || 'TheWitcherTRPG',type:'system'}]},
   esmodules:['main.mjs'],packs:[...await rules(tmp,out,process.argv[2] || 'TheWitcherTRPG'),await bestiary(tmp,out,process.argv[2] || 'TheWitcherTRPG',actors),...books.packs,...await macros(tmp,out),{name:'sources',label:'Indeks źródeł',path,type:'JournalEntry',ownership:{PLAYER:'OBSERVER',ASSISTANT:'OWNER'}}]

@@ -1,4 +1,4 @@
-# Witcher Expanded 0.10.0
+# Witcher Expanded 0.11.0
 
 ## Instalacja i aktualizacja
 
@@ -19,6 +19,12 @@ W świecie włącz moduł i przeładuj stronę. Przed aktualizacją zachowaj wł
 
 Podstawa zasad obejmuje podręcznik główny s. 21–25, 37–49, 71 i 238–239, Lords and Lands s. 9–11, A Book of Tales s. 167–170 i A Tome of Chaos s. 49–50 oraz 67–68. To kreator startowych kart, bez pełnego generatora wszystkich tabel życia i wariantów kampanijnych.
 
+## Podręczniki i bestiariusz
+
+W Kompendiach znajdziesz pięć dzienników z prefiksem „Witcher •”. Numery wpisów odpowiadają numerom stron w pliku PDF, łącznie z okładką. Każda strona ma podgląd układu i odsyłacze do sąsiednich stron. Pod obrazem widnieje tekst, jeśli był dostępny. W razie problemów z odczytem tabel w tekście korzystaj z obrazu. Do czytania wystarczy sam Witcher Expanded.
+
+W karcie broni rozwiń Description. W bestiariuszu pola wiedzy i progi zależą od konkretnego wpisu. Przykładowo Arachas ma Commoner Superstition 15 i Witcher Knowledge 16. System nazywa test Witcher Training z podstawki Monster Lore. Aby zobaczyć nowe dane, otwórz kartę z kompendium. Wcześniejsze kopie w świecie i w ekwipunku pozostają bez zmian.
+
 ## Karty i makra
 
 Opisy EN, dzienniki i odnośniki do stron są w tej samej paczce. Używaj kart w kompendiach, a po skopiowaniu do świata także na postaciach. Makra działają na zaznaczonym tokenie lub przypisanej postaci. W kompendium kreatora znajduje się osobne makro MG do odblokowania kompendiów. Makro rasy pozwala ustawić status społeczny w regionie. Makra wytwarzania korzystają z okna systemu. Dla specjalnych schematów rozliczenie materiałów wykonuje MG dopiero po udanym teście.
@@ -26,3 +32,6 @@ Opisy EN, dzienniki i odnośniki do stron są w tej samej paczce. Używaj kart w
 ## Testy
 
 Po npm ci uruchom node build.mjs. Użyj wypisanej ścieżki jako argumentu dla node verify-release.mjs oraz node verify-magic.mjs. Test node tests/creator.cjs z tą samą ścieżką wymaga Playwright i Chromium. Test wykorzystuje dane z gotowej paczki i symuluje API Foundry.
+
+
+Do ponownego wygenerowania stron i pól wiedzy z własnych PDF-ów użyj Pythona z PyMuPDF 1.26.6. Skrypty `tools/render-books.py` i `tools/extract-lore.py` uruchamiaj z katalogu projektu. Każdemu przekaż pięć ścieżek w kolejności Lords and Lands, A Witcher’s Journal, A Book of Tales, A Tome of Chaos, The Witcher TRPG v1.3. Zwykła budowa korzysta z gotowych danych.

@@ -82,7 +82,29 @@ try{
  assert.equal(weapons,130);
  assert.equal(count+weapons,rows.size);
 }finally{await actors.close()}
+for(const [field,show,count] of [['common','showCommonerSuperstition',66],['academicKnowledge','showAcademicKnowledge',7],['monsterLore','showMonsterLore',57]]){
+ let populated=0;
+ for(const {system:s,name} of monsters){
+  assert.equal(s[show],Boolean(s[field]),name);
+  assert(!/@UUID|PDF \d/.test(s[field]),name);
+  const dc=s[field+'SkillValue'];
+  if(s[show]){
+   assert(s[field].length>150 && /^\d+$/.test(dc),name);
+   populated++;
+  }else assert.equal(dc,'',name);
+ }
+ assert.equal(populated,count,field);
+}
+const arachas=monsters.find(a=>a.name==='Arachas').system;
+assert.equal(arachas.commonSkillValue,'15');
+assert.match(arachas.common,/Wanderin/);
+assert.equal(arachas.monsterLoreSkillValue,'16');
+assert.match(arachas.monsterLore,/Arachas are indeed/);
+assert.equal(arachas.showAcademicKnowledge,false);
+assert.equal(monsters.find(a=>a.name==='Bandit').system.academicKnowledgeSkillValue,'10');
+assert.match([...items.values()].find(d=>d.name==='Arming Sword').system.description,/Redanian arming sword/i);
 const pages=new Set(), targets=[];
+const volumes=['lands','journal','tales','chaos','core'];
 for(const pack of manifest.packs.filter(p=>p.type==='JournalEntry')){
  const db=new ClassicLevel(dir+'/'+pack.path,{valueEncoding:'json',createIfMissing:false});
  try{
@@ -90,10 +112,22 @@ for(const pack of manifest.packs.filter(p=>p.type==='JournalEntry')){
    const content=(await db.get('!journal.pages!'+d._id+'.'+d.pages[0])).text.content;
    assert(content && !content.includes('witcher-library'));
    pages.add('Compendium.'+manifest.id+'.'+pack.name+'.JournalEntry.'+d._id);
-   if(pack.name==='sources')targets.push(...Array.from(content.matchAll(/@UUID\[([^\]]+)\]/g),m=>m[1]));
+   if(pack.name!=='sources'){
+    const i=volumes.indexOf(pack.name),n=Number(d._id.slice(5));
+    const file='pages/'+i+'/'+n+'.jpg';
+    assert(content.includes('src="modules/witcher-expanded/'+file+'"'),file);
+    assert.equal(readFileSync(dir+'/'+file).readUInt16BE(),0xffd8,file);
+   }
+   targets.push(...Array.from(content.matchAll(/@UUID\[([^\]]+)\]/g),m=>m[1]));
   }
  }finally{await db.close()}
 }
+for(const [i,count] of [16,160,178,218,337].entries()){
+ for(let n=1;n<=count;n++){
+  assert(pages.has('Compendium.'+manifest.id+'.'+volumes[i]+'.JournalEntry.book'+i+String(n).padStart(11,'0')));
+ }
+}
+assert.equal(pages.size,914);
 const names=new Set();
 for(const d of [...items.values(),...monsters]){
  assert(!JSON.stringify(d).includes('witcher-library'),d.name);
@@ -106,6 +140,7 @@ console.log({journals:pages.size,targets:targets.length});
 for(const [uuid,d]of items){
  const group=uuid.split('.')[2];
  names.add(group+"/"+d.name);assert(d.system.description?.trim(),d.name);
+ assert(!/@UUID|PDF \d/.test(d.system.description),d.name);
  if(d.type==='race'){
   const values=Object.values(d.system.socialStanding);
   assert(values.length===5&&values.every(x=>['equal','hated','tolerated','hatedFeared','toleratedFeared'].includes(x)));

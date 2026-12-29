@@ -7,43 +7,6 @@ function element(parent, tag, text = "") {
   return node;
 }
 
-function sourceControls(parent,doc,close){
-  const sources=doc?.flags?.[id]?.sources;
-  if(!sources?.length||parent.querySelector(".witcher-expanded-sources"))return;
-  const box=document.createElement("details");
-  box.className="witcher-expanded-sources";
-  box.open=true;
-  box.style.cssText="flex:0 0 auto;max-height:14rem;overflow:auto;padding:6px";
-  element(box,"summary","Opis EN · źródła").style.cursor="pointer";
-  const text=doc.system.description;
-  if(text)element(box,"p",text);
-  for(const uuid of sources){
-    const match=/^Compendium\.witcher-expanded\.(lands|journal|tales|chaos|core)\.JournalEntry\.book\d(\d{11})$/.exec(uuid);
-    if(!match)continue;
-    const label=game.packs.get(id+"."+match[1])?.metadata?.label??match[1];
-    const b=element(box,"button",label+" · PDF "+Number(match[2]));
-    b.type="button";
-    b.style.cssText="width:100%;height:auto;white-space:normal";
-    b.onclick=async event=>{
-      event.stopPropagation();
-      try{
-        const entry=await fromUuid(uuid);
-        if(!entry)throw Error("Nie odnaleziono strony "+uuid);
-        close?.();
-        await entry.sheet.render(true);
-      }catch(e){ui.notifications.error(e.message)}
-    };
-  }
-  parent.prepend(box);
-  return box;
-}
-function sheetSources(app,html){
-  const root=html?.querySelector?html:html?.[0];
-  const parent=root?.querySelector(".window-content")??root;
-  if(parent)sourceControls(parent,app.document??app.item??app.object);
-}
-for(const hook of ["renderItemSheet","renderItemSheetV2","renderWitcherItemSheet"])Hooks.on?.(hook,sheetSources);
-
 Hooks.once("ready", () => {
   const mod = game.modules.get(id);
   const button=(parent,title,action)=>{

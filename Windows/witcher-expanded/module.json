@@ -1,7 +1,7 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "http://127.0.0.1:38764/witcher-expanded/module.json",
   "download": "http://127.0.0.1:38764/witcher-expanded/module.zip",
@@ -306,7 +306,7 @@
     {
       "name": "bestiary",
       "label": "Witcher Expanded • Bestiariusz",
-      "path": "packs/bestiary-7c48a5128f4c",
+      "path": "packs/bestiary-d1828bf1e8be",
       "type": "Actor",
       "system": "TheWitcherTRPG",
       "ownership": {
@@ -317,7 +317,7 @@
     {
       "name": "lands",
       "label": "Witcher • Lords and Lands",
-      "path": "packs/lands-6ca12886abb3",
+      "path": "packs/lands-fd5a11f14a9a",
       "type": "JournalEntry",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -327,7 +327,7 @@
     {
       "name": "journal",
       "label": "Witcher • A Witcher’s Journal",
-      "path": "packs/journal-817d5a2c1d4c",
+      "path": "packs/journal-66c3e1beb276",
       "type": "JournalEntry",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -337,7 +337,7 @@
     {
       "name": "tales",
       "label": "Witcher • A Book of Tales",
-      "path": "packs/tales-b5281b574c7f",
+      "path": "packs/tales-eadadfc8abe2",
       "type": "JournalEntry",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -347,7 +347,7 @@
     {
       "name": "chaos",
       "label": "Witcher • A Tome of Chaos",
-      "path": "packs/chaos-0ce411b32546",
+      "path": "packs/chaos-b4b9415656ba",
       "type": "JournalEntry",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -357,7 +357,7 @@
     {
       "name": "core",
       "label": "Witcher • The Witcher TRPG v1.3",
-      "path": "packs/core-ad749d53c0e1",
+      "path": "packs/core-72de4480e3b8",
       "type": "JournalEntry",
       "ownership": {
         "PLAYER": "OBSERVER",
