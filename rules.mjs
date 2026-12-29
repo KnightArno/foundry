@@ -71,6 +71,7 @@ const professions=trees.map(([name,def,...paths],i)=>{
  });
  return {name,type:'profession',system};
 });
+professions.push(...JSON.parse(fs.readFileSync('extra-professions.json')));
 const magic=JSON.parse(fs.readFileSync('magic.json','utf8'));
 const items=JSON.parse(fs.readFileSync('items.json'));
 items.trophies=JSON.parse(fs.readFileSync('trophies.json'));

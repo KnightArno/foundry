@@ -1,10 +1,10 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "https://raw.githubusercontent.com/KnightArno/foundry/main/module.json",
-  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.9.0.zip",
+  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.10.0.zip",
   "compatibility": {
     "minimum": "11",
     "maximum": "14"
@@ -48,7 +48,7 @@
       "label": "Witcher Expanded • Profesje",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/professions-429fa3040883",
+      "path": "packs/professions-f2dc6e193b50",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -340,7 +340,7 @@
     {
       "name": "chaos",
       "label": "Witcher • A Tome of Chaos",
-      "path": "packs/chaos-17febe6390ce",
+      "path": "packs/chaos-0ce411b32546",
       "type": "JournalEntry",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -352,6 +352,16 @@
       "label": "Witcher • The Witcher TRPG v1.3",
       "path": "packs/core-ad749d53c0e1",
       "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "creator",
+      "path": "packs/creator-106556518d47",
+      "label": "Witcher • Makra • Kreator postaci",
+      "type": "Macro",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -389,7 +399,7 @@
     },
     {
       "name": "careers",
-      "path": "packs/careers-2186e3ca76b4",
+      "path": "packs/careers-2443ee0afdb4",
       "label": "Witcher • Makra • Profesje",
       "type": "Macro",
       "ownership": {

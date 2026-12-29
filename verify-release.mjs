@@ -51,7 +51,7 @@ for(const [uuid,d] of items){
  }
 }
 console.log({items:items.size,effects,recipes,links});
-assert.equal(items.size,1186);
+assert.equal(items.size,1188);
 assert.equal(recipes,239);
 assert.equal(effects,12);
 const monsters=[];
@@ -120,11 +120,11 @@ for(const pack of manifest.packs.filter(p=>p.type==="Macro")){
    assert.equal(d.type,"script");
    const args=JSON.parse(d.command.split('.api.run(')[1].split(',typeof actor')[0]);
    assert(args.length>=2);
-   if(!['ability','attack'].includes(args[0]))assert(names.has(args[0]+"/"+args[1]));
+   if(!['ability','attack','creator','unlock'].includes(args[0]))assert(names.has(args[0]+"/"+args[1]));
    new Function('game','actor',d.command);
    macros++;
   }
  }finally{await db.close()}
 }
 console.log({macros});
-assert.equal(macros,1648);
+assert.equal(macros,1670);

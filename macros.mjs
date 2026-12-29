@@ -12,6 +12,8 @@ export async function macros(tmp,out){
   const command='return game.modules.get("witcher-expanded").api.run('+JSON.stringify(args)+',typeof actor==="undefined"?null:actor);';
   (sets[group]??=[]).push({_id,_key:'!macros!'+_id,name:title,command,type:'script',scope:'global',img:'icons/svg/book.svg'});
  }
+ add('creator','Kreator postaci','creator','start');
+ add('creator','MG • Odblokuj kompendia','unlock','packs');
  for(const [g,list] of Object.entries(groups))for(const x of list){
   if(g==='professions'){
    for(const path of ['definingSkill',...['1','2','3'].flatMap(i=>['1','2','3'].map(j=>'skillPath'+i+'.skill'+j))]){
@@ -33,7 +35,7 @@ export async function macros(tmp,out){
   const path='packs/'+name+'-'+hash(JSON.stringify(docs)).slice(0,12);
   for(const d of docs)fs.writeFileSync(join(dir,d._id+'.json'),JSON.stringify(d));
   await compilePack(dir,join(out,path));
-  packs.push({name,path,label:'Witcher • Makra • '+({careers:'Profesje',casting:'Magia',production:'Wytwarzanie',equipment:'Przedmioty i rasy',gathering:'Składniki',attacks:'Ataki MG',abilities:'Zdolności MG'})[name],type:'Macro',ownership:{PLAYER:['abilities','attacks'].includes(name)?'NONE':'OBSERVER',ASSISTANT:'OWNER'}});
+  packs.push({name,path,label:'Witcher • Makra • '+({creator:'Kreator postaci',careers:'Profesje',casting:'Magia',production:'Wytwarzanie',equipment:'Przedmioty i rasy',gathering:'Składniki',attacks:'Ataki MG',abilities:'Zdolności MG'})[name],type:'Macro',ownership:{PLAYER:['abilities','attacks'].includes(name)?'NONE':'OBSERVER',ASSISTANT:'OWNER'}});
  }
  return packs;
 }

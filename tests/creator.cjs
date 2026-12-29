@@ -1,0 +1,73 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {ClassicLevel}=require(process.cwd()+'/node_modules/classic-level');
+const fs=require('fs');
+(async()=>{
+ const dir=process.argv[2],m=JSON.parse(fs.readFileSync(dir+'/module.json'));
+ const groups={};let command;
+ for(const pack of m.packs.filter(x=>x.type==='Item'||x.name==='creator')){
+ const db=new ClassicLevel(dir+'/'+pack.path,{valueEncoding:'json',createIfMissing:false});
+ const docs=await db.iterator().all();await db.close();
+ if(pack.name==='creator')command=docs.map(x=>x[1]).find(x=>x.name==='Kreator postaci').command;
+ else groups[pack.name]=docs.filter(([k])=>k.startsWith('!items!')).map(x=>x[1]);
+ }
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium'});
+ try{
+ const p=await browser.newPage();p.on('pageerror',console.log);p.on('console',m=>{if(m.type()==='error'&&!/Podaj imię|Rozdziel/u.test(m.text()))console.log(m.text().slice(0,200))});
+ await p.evaluate(([groups,map])=>{
+ window.Hooks={once:(_,cb)=>window.ready=cb};
+ window.mod={};window.confirm=()=>true;
+ window.ui={notifications:{info:()=>{},error:console.error}};
+ window.CONFIG={WITCHER:{skillMap:map}};window.Actor={create:async d=>{window.created=d;return {name:d.name,sheet:{render:()=>{}}}}};
+ window.game={modules:{get:()=>mod},packs:new Map(Object.entries(groups).map(([k,v])=>['witcher-expanded.'+k,{getIndex:async()=>v,getDocument:async id=>({toObject:()=>structuredClone(v.find(x=>x._id===id))})}])),user:{isGM:true,id:'abc'}};
+ },[groups,require('./skill-map.json')]);
+ await p.addScriptTag({path:dir+'/main.mjs'});
+ await p.evaluate(()=>ready());
+ assert.equal(await p.locator('dialog,button').count(),0);
+ for(const job of Object.keys(await p.evaluate(()=>profiles))){
+ const result=await p.evaluate(async([command,job])=>{
+  window.created=null;
+  await new Function(command)();
+  const el=q=>document.querySelector('#we-creator '+q);
+  const fields=()=>[...document.querySelectorAll('#we-creator fieldset')];
+  function fill(node,val){node.value=val;node.oninput()}
+  const next=()=>el('footer button:last-child').onclick();
+  await next();
+  if(!el('header').textContent.includes('Pochodzenie'))throw Error("Empty name accepted");
+  const select=el('select');select.value=job;select.onchange();
+  if(job==="Witcher"){
+   for(const [name,value] of [["Szkoła","Gryphon"],["Szkolenie","1"],["Próba Traw","3"]]){
+    const node=[...document.querySelectorAll('#we-creator select')].find(x=>x.parentNode.textContent.startsWith(name));
+    node.value=value;node.onchange()
+   }
+  }
+  for(const inp of document.querySelectorAll('#we-creator input[type=text]'))fill(inp,'Test');
+  function checks(){for(const f of fields()){
+    const n=Number(f.querySelector("legend").innerText.split('wybierz ')[1]);
+    if(n)for(let k=0;k<n;k++){
+     const now=fields().find(x=>x.querySelector("legend").innerText===f.querySelector("legend").innerText||x.querySelector("legend").textContent===f.querySelector("legend").textContent);
+     const items=[...now.querySelectorAll('input[type=checkbox]')].filter(x=>!x.parentNode.innerText.startsWith('Składniki'));
+     items[k].click();
+    }
+  }}
+  checks();await next();await next();
+  await next();
+  if(!el('header').textContent.includes('Umiejętności'))throw Error("Missing pickup points accepted");
+  fields()[1].querySelector('input').oninput();let left=Number(el('output').innerText.split('/').pop());
+  for(const i of fields()[1].querySelectorAll('input'))if(left>0&&!i.parentNode.innerText.includes('×2')){
+    fill(i,Math.min(6,left));left-=Number(i.value)
+  }
+  await next();checks();
+  if(job==='Merchant')el('fieldset:last-child button').click();
+  await next();await next();
+  if(!created)throw Error(job+': '+el('output').innerText);
+  await new Promise(r=>setTimeout(r,40));
+  if(job==="Witcher"&&(created.system.derivedStats.vigor.value!==4||created.items.filter(i=>i.type==='diagrams').length!==6||created.items.filter(i=>i.type==='spell').length!==5))throw Error("Witcher choices");
+  if(job==="Mage"&&created.items.filter(i=>i.type==='spell').length!==5)throw Error("Mage choices");
+  if(job==="Merchant"&&!created.items.find(i=>i.name==="Cart"))throw Error("Merchant cart");
+  if(!created.system.skills.int.commonsp.value||!created.items[1].system.definingSkill.level)throw Error("Skills");
+  return [created.items[1].name,created.items.length,created.system.currency.crown,created.system.derivedStats.vigor.value];
+ },[command,job]);
+ assert.equal(result[0],job);console.log(result.join(' '));
+ }
+ }finally{await browser.close()}
+})()

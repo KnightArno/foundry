@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Druid",
+    "type": "profession",
+    "system": {
+      "definingSkill": {
+        "skillName": "Rite of Oak and Mistletoe",
+        "stat": "int",
+        "level": 0
+      },
+      "sourcebook": "A Tome of Chaos, p. 68",
+      "skillPath1": {
+        "pathName": "Druid",
+        "skill1": {
+          "skillName": "Nature Attunement",
+          "stat": "none",
+          "level": 0
+        },
+        "skill2": {
+          "skillName": "Read Nature",
+          "stat": "int",
+          "level": 0
+        },
+        "skill3": {
+          "skillName": "Animal Compact",
+          "stat": "will",
+          "level": 0
+        }
+      },
+      "skillPath2": {
+        "pathName": "Keeper",
+        "skill1": {
+          "skillName": "Lore Keeper",
+          "stat": "none",
+          "level": 0
+        },
+        "skill2": {
+          "skillName": "Blood and Bones",
+          "stat": "will",
+          "level": 0
+        },
+        "skill3": {
+          "skillName": "Bestial Form",
+          "stat": "none",
+          "level": 0
+        }
+      },
+      "skillPath3": {
+        "pathName": "Protector",
+        "skill1": {
+          "skillName": "Beast Healer",
+          "stat": "cra",
+          "level": 0
+        },
+        "skill2": {
+          "skillName": "Sacred Grove",
+          "stat": "will",
+          "level": 0
+        },
+        "skill3": {
+          "skillName": "Grove Guardian",
+          "stat": "will",
+          "level": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "Priest (A Tome of Chaos)",
+    "type": "profession",
+    "system": {
+      "definingSkill": {
+        "skillName": "Initiate of the Gods",
+        "stat": "emp",
+        "level": 0
+      },
+      "sourcebook": "A Tome of Chaos, p. 50",
+      "skillPath1": {
+        "pathName": "Cultist",
+        "skill1": {
+          "skillName": "Mystagogue",
+          "stat": "emp",
+          "level": 0
+        },
+        "skill2": {
+          "skillName": "Cult Mystery",
+          "stat": "will",
+          "level": 0
+        },
+        "skill3": {
+          "skillName": "Blessings",
+          "stat": "will",
+          "level": 0
+        }
+      },
+      "skillPath2": {
+        "pathName": "Preacher",
+        "skill1": {
+          "skillName": "Divine Power",
+          "stat": "none",
+          "level": 0
+        },
+        "skill2": {
+          "skillName": "Divine Authority",
+          "stat": "emp",
+          "level": 0
+        },
+        "skill3": {
+          "skillName": "Precognition",
+          "stat": "will",
+          "level": 0
+        }
+      },
+      "skillPath3": {
+        "pathName": "Fanatic",
+        "skill1": {
+          "skillName": "Blood Rituals",
+          "stat": "will",
+          "level": 0
+        },
+        "skill2": {
+          "skillName": "Fervor",
+          "stat": "emp",
+          "level": 0
+        },
+        "skill3": {
+          "skillName": "Word of God",
+          "stat": "emp",
+          "level": 0
+        }
+      }
+    }
+  }
+]

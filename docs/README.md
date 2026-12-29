@@ -1,48 +1,28 @@
-# Witcher Expanded 0.9.0
+# Witcher Expanded 0.10.0
 
 ## Instalacja i aktualizacja
 
-W Setup → Add-on Modules zaktualizuj Witcher Expanded lub wklej manifest w Install Module.
+W Setup → Add-on Modules zaktualizuj Witcher Expanded. Przy pierwszej instalacji wklej manifest w Install Module.
 
 https://raw.githubusercontent.com/KnightArno/foundry/main/module.json
 
-W świecie włącz Witcher Expanded. Wersja 0.9.0 zawiera teksty EN i dzienniki. Nie wymaga drugiego modułu ani importu pliku. Przed aktualizacją zachowaj własne zmiany w kompendiach świata. Istniejące kopie na postaciach pozostają w dotychczasowej wersji.
+W świecie włącz moduł i przeładuj stronę. Przed aktualizacją zachowaj własne zmiany w kompendiach świata. Istniejące postacie pozostają bez zmian.
 
-## Opisy i źródła
+## Kreator postaci
 
-Otwórz kompendium Broń i wybierz Iron Long Sword. Na karcie oraz w panelu ⚔ Witcher Expanded sekcja Opis EN · źródła pokazuje opis i przyciski prowadzące do dzienników z tekstem źródłowym. W tym przykładzie strona PDF 76 zawiera opis, a PDF 74 tabelę. Numery PDF mogą różnić się od numerów drukowanych.
+1. Otwórz Kompendia → Witcher • Makra • Kreator postaci. Przeciągnij makro Kreator postaci na pasek i kliknij je. Gracz potrzebuje uprawnień do makr skryptowych i tworzenia postaci.
+2. Podaj imię, wybierz profesję, rasę i ojczyznę. Rozwiń opis zdolności definiującej. Wybierz opcje profesji. Podstawka i A Tome of Chaos oferują dwa różne drzewka kapłana. Druid ma własną profesję. Przy wyborze wiedźmina ustal z MG szkołę i przebieg szkolenia lub wylosuj szkolenie i Próbę Traw.
+3. Wybierz pulę cech albo rzut dziewięcioma kośćmi. Rozdziel wartości przed premiami. Wskaż, czy stosujesz średnią gotówkę czy rzut. Dla druida przyjęto stawkę kapłana.
+4. Dopasuj wstępny podział 44 punktów i rozdziel punkty dodatkowe. Trudne umiejętności kosztują podwójnie. Język ojczysty otrzymuje bezpłatnie poziom 8. Premie rasowe działają poprzez efekty i modyfikatory.
+5. Zaznacz sprzęt, ewentualne towary, składniki, magię lub receptury. Niewykorzystany limit zakupów nie przechodzi na gotówkę.
+6. Sprawdź podsumowanie i potwierdź utworzenie nowej karty. Wyposażenie załóż na karcie. Szczegóły linii życia, relacje z przyjaciółmi i wrogami oraz warunkowe efekty szkół rozlicz z MG. Opcjonalne wpisy historii trafiają do notatek. Premia Gryfa zwiększa Vigor.
 
-Pięć kompendiów JournalEntry zawiera 297 stron powiązanych z kartami i indeksem, bez skanów. Gracze mogą czytać te dzienniki. W panelu można szukać angielskich nazw i treści w sekcji Dzienniki źródłowe. MG może odblokować edycję z sekcji MG • Kompendia.
+Podstawa zasad obejmuje podręcznik główny s. 21–25, 37–49, 71 i 238–239, Lords and Lands s. 9–11, A Book of Tales s. 167–170 i A Tome of Chaos s. 49–50 oraz 67–68. To kreator startowych kart, bez pełnego generatora wszystkich tabel życia i wariantów kampanijnych.
 
-Angielskie teksty pochodzą z warstwy tekstowej PDF. Wpisy tabelaryczne zawierają parametry lub właściwości, schematy także opisy produktów, a bestiariusz wybrane fragmenty. Mogą występować błędy odczytu kolumn i ligatur. Oddzielny moduł Biblioteki pozostaje opcjonalny dla starych wpisów i obrazów stron.
+## Karty i makra
 
-## Makra i regiony
+Opisy EN, dzienniki i odnośniki do stron są w tej samej paczce. Używaj kart w kompendiach, a po skopiowaniu do świata także na postaciach. Makra działają na zaznaczonym tokenie lub przypisanej postaci. W kompendium kreatora znajduje się osobne makro MG do odblokowania kompendiów. Makro rasy pozwala ustawić status społeczny w regionie. Makra wytwarzania korzystają z okna systemu. Dla specjalnych schematów rozliczenie materiałów wykonuje MG dopiero po udanym teście.
 
-Siedem kompendiów makr zawiera 1648 wpisów. Przeciągnij makro na pasek i zaznacz jeden token z właściwą kartą. Przy braku tokenu makro korzysta z postaci przypisanej do użytkownika. Wymagane są odpowiednie uprawnienia do wykonywania makr skryptowych. Wpisy z makrami MG dotyczą bestiariusza.
+## Testy
 
-- **Rasy** — wybierz postać z przypisaną rasą i kliknij Ustaw region postaci. Status można też ustawić makrem rasy. Aktualizacja pola socialStanding wpływa na testy społeczne systemu. Potwierdź zmianę przy podróży. Dla maga lub kapłana dostępne są wyjątki profesji.
-- **Profesje** — ustaw poziom na karcie. Makra wykonują test profesji, pokazują zasady lub pozwalają zastosować wybrane premie. Po zmianie poziomu uruchom makro ponownie. Przy Armored Buffer sprawdź wynik testu na czacie przed potwierdzeniem ablacji. Nie usuwaj rany, jeśli nie udało się obronić.
-- **Magia, broń, wytwarzanie** — makra korzystają z funkcji systemu. Przedmiot musi być na karcie. Brakujący przedmiot otwiera wpis kompendium. Nie wszystkie zdolności mają samodzielny test lub automatycznie przypisują skutek. Rzuty pomocnicze nie obsługują całej sekwencji walki.
-- **Oleje i mutageny** — po potwierdzeniu olej zużywa dawkę i dodaje czasowy efekt do broni. Po 30 minutach czasu gry sprawdź wygaśnięcie. Dla mutagenu sprawdź wymagania i wykonaj test przed dodaniem premii. Zużycie mutagenu, skutki uboczne i limity kontroluje MG. Powtórne uruchomienie umożliwia usunięcie premii.
-
-## Bestiariusz i dodatkowe rzuty w 0.7.0
-
-Jako MG otwórz Kompendia → Witcher Expanded • Bestiariusz. Przeciągnij aktora do katalogu aktorów świata. W panelu wybierz jego kartę i rozwiń Zdolności i dodatkowe rzuty. W kompendium jest 78 aktorów, 130 ataków i 242 wpisy zdolności, w tym 42 z pomocniczymi rzutami. To zestaw z podręcznika podstawowego, A Witcher’s Journal, A Book of Tales i A Tome of Chaos. Warianty Warg i Nekker Chieftain używają tabel ataków wspólnych ze swoimi grupami. W przypadku The Maiden Surrounded by Butterflies osobno rozlicz 8 pasm po 15 HP i 12 SP. Karta przedstawia 1 HP pozostające po ich zniszczeniu. Przy Living Armor ustaw ochronę według wybranej zbroi.
-
-Przy magii wybierz znaną zdolność. Jeśli jej opis podaje kości, w sekcji dodatkowych rzutów znajdziesz przyciski. Nie powtarzaj rzutu wykonanego przez system. Przycisk dla Cenlly Graig pozwala podać przewagę i rzuca osobno za trafienia do limitu 10. Pomocnicze rzuty nie modyfikują celu i nie rozliczają kosztu użycia. MG ocenia warunki i skutki. Nazwa zdolności bez rzutu służy za przypomnienie. Źródła tekstowe otworzysz w dziennikach modułu.
-
-## Karty i automatyzacja
-
-25 kompendiów Item zawiera 1186 kart, w tym 77 broni i naturalnych ataków, 44 pancerze i tarcze, 17 reliktów, 192 składniki, 66 preparatów, 30 mutagenów, 8 ras i 10 profesji. Nazwy wyszukuj po angielsku w obrębie wybranej kategorii. Stałe premie rasowe są efektami na karcie rasy. Przed dodaniem sprawdź, czy dana premia nie była już wpisana ręcznie. Zmiana wersji modułu nie aktualizuje kopii na kartach postaci.
-
-Wybierz postać i otwórz Receptury → Swallow albo Schematy → Steel. Panel pokazuje ilość posiadaną, wymaganą i braki. Dodaj wpis do postaci i kliknij Otwórz test wytwarzania. W oknie systemu wybierz rzeczywiste wytwarzanie tylko gdy chcesz zużyć składniki. Bez tej opcji to sam test. Przycisk wykorzystuje metody karty TheWitcherTRPG 13.0.1. Na innej wersji użyj zakładki wytwarzania na karcie.
-
-173 schematy i 66 receptur mają powiązane produkty. 17 schematów wymaga gotowych przedmiotów innych niż składniki, a medalion wymaga dodatkowych warunków. Po udanym teście dla tych 17 schematów MG może użyć przycisku rozliczenia. Sprawdź listę przed potwierdzeniem. Zużyte karty pozostają z ilością 0. Medalion rozlicz oddzielnie. Cerebral Elixir wymaga testu alchemii DC 22 z konkretnych materiałów. Centerpiece jest indywidualną pracą artystyczną. Dodawanie miejsc na ulepszenia to usługa. Ceny i masa niepodane w tabelach mogą wyświetlać się jako zero. Efekty warunkowe, toksyczność, część premii, rozliczanie czasu i szczególne właściwości nadal wymagają kontroli MG. Konwersja nie obejmuje pełnego bestiariusza ani wszystkich reguł przygód.
-
-Tylko do użytku prywatnego. Nie upubliczniaj repozytorium ani serwera z tymi plikami. Obrazy w Data/modules mogą być dostępne przez bezpośredni adres niezależnie od uprawnień kompendium. Prywatny GitHub wymaga logowania, więc do aktualizacji użyj ponownie ZIP i instalatora.
-
-## Magia w wersji 0.5.0
-
-Sześć kompendiów dodaje 123 zaklęcia, 61 inwokacji, 12 znaków, 34 rytuały, 12 klątw i 14 darów magicznych. Źródła to Core v1.3, A Tome of Chaos i A Book of Tales. Wybierz na panelu posiadaną postać, kategorię i wpis. Kliknij Dodaj do wybranej postaci. Wybierz zdolność z listy Magia na karcie i kliknij Użyj magii z karty. Wywołanie trafia do useItem systemu TheWitcherTRPG. Biblioteka jest opcjonalna i służy do sprawdzania pełnych opisów.
-
-Nie wszystkie reguły są automatyczne. MG rozlicza wymagania, koszty dodatkowe, podtrzymywanie, skutki zależne od warunków, przywołania, zdejmowanie klątw i działania wieloetapowe. Dla 5 rytuałów o stałym koszcie zero przycisk wywołuje test umiejętności tworzenia rytuałów bez obciążania STA. MG porównuje wynik z DC. Biblioteka pozostaje w oddzielnym module. Nie ma potrzeby ponownej instalacji biblioteki.
+Po npm ci uruchom node build.mjs. Użyj wypisanej ścieżki jako argumentu dla node verify-release.mjs oraz node verify-magic.mjs. Test node tests/creator.cjs z tą samą ścieżką wymaga Playwright i Chromium. Test wykorzystuje dane z gotowej paczki i symuluje API Foundry.
