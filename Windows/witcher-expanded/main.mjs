@@ -84,7 +84,11 @@ Hooks.once("ready", () => {
     if(!known.length)known.add(new Option("Brak magii na karcie",""));
   }
   const category=select("Kompendium");
-  for (const [key,label] of [["weapons","Broń"],["armor","Pancerze"],["professions","Profesje"],["spells","Zaklęcia"],["invocations","Inwokacje"],["signs","Znaki"],["rituals","Rytuały"],["hexes","Klątwy"],["gifts","Dary magiczne"]]) category.add(new Option(label,key));
+  for (const [key,label] of [["weapons","Broń"],["armor","Pancerze"],["professions","Profesje"],["spells","Zaklęcia"],["invocations","Inwokacje"],["signs","Znaki"],["rituals","Rytuały"],["hexes","Klątwy"],["gifts","Dary magiczne"],["ammo", "Amunicja"], ["relics", "Relikty"], ["enhancements", "Ulepszenia i runy"], ["enchantments", "Zaklinanie"], ["transport", "Transport"], ["gear", "Ekwipunek"], ["artifacts", "Artefakty"], ["trophies", "Trofea"], ["components", "Składniki"], ["mutagens", "Mutageny"], ["alchemy", "Alchemia"], ["explosives", "Bomby i pułapki"], ["diagrams", "Schematy"], ["formulae", "Receptury"], ["services", "Usługi"],["races","Rasy"]]) category.add(new Option(label,key));
+  const search=element(panel,"input");
+  search.type="search";
+  search.placeholder="Filtruj wpisy w kompendium";
+  search.style.cssText="width:100%;background:white;color:#222";
   const choice=select("Wpis z podręcznika");
   const info=element(panel,"p");
   const currentPack=()=>game.packs.get(id+"."+category.value);
@@ -97,23 +101,24 @@ Hooks.once("ready", () => {
     const target=actor();
     if (!target?.isOwner) throw Error("Wybierz własną postać.");
     const doc=await currentPack().getDocument(choice.value);
-    if (!["weapon","armor","profession","spell","ritual","hex"].includes(doc?.type)) throw Error("Nieprawidłowy typ wpisu.");
-    if (doc.type==="profession" && target.type!=="character") throw Error("Wybierz postać typu character.");
-    if (target.items.some(i=>i.type===doc.type && (doc.type==="profession" || i.name===doc.name))) {
-      throw Error("Na karcie jest już ten przedmiot lub przypisana profesja. Niczego nie zmieniono.");
+    if (!["weapon","armor","profession","spell","ritual","hex","component","mutagen","valuable","diagrams","alchemical","mount","enhancement","race"].includes(doc?.type)) throw Error("Nieprawidłowy typ wpisu.");
+    if (["profession","race"].includes(doc.type) && target.type!=="character") throw Error("Wybierz postać typu character.");
+    if (target.items.some(i=>i.type===doc.type && (["profession","race"].includes(doc.type) || i.name===doc.name))) {
+      throw Error("Na karcie jest już ten przedmiot lub przypisana rasa bądź profesja. Niczego nie zmieniono.");
     }
     if (!confirm("Dodać "+doc.name+" do karty "+target.name+"?")) return;
     add.disabled=true;
     try {
-      const [created]=await target.createEmbeddedDocuments("Item",[{name:doc.name,type:doc.type,system:doc.toObject().system}]);
+      const [created]=await target.createEmbeddedDocuments("Item",[{name:doc.name,type:doc.type,system:doc.toObject().system,effects:doc.toObject().effects??[]}]);
       if (!created) throw Error("System nie zapisał wpisu.");
+      showDetails();
       if(isMagic(created)){
         refreshMagic();
         known.value=created.id;
         info.textContent="Dodano "+created.name+" · "+target.name;
         return;
       }
-      info.textContent="Dodano "+created.name+" · "+target.name+(doc.type==="profession"?" · Ustaw poziomy na karcie.":" · Załóż na karcie.");
+      info.textContent="Dodano "+created.name+" · "+target.name+(doc.type==="profession"?" · Ustaw poziomy na karcie.":"");
     } finally {add.disabled=false}
   });
   async function loadItems(){
@@ -126,7 +131,7 @@ Hooks.once("ready", () => {
       if(!pack) throw Error("Brak kompendium "+category.value);
       const rows=await pack.getIndex();
       if(pack!==currentPack())return;
-      for(const row of rows.contents??rows)choice.add(new Option(row.name,row._id));
+      for(const row of rows.contents??rows)if(row.name.toLowerCase().includes(search.value.trim().toLowerCase()))choice.add(new Option(row.name,row._id));
       preview.disabled=!choice.length;
       add.disabled=!choice.length || !actor()?.isOwner;
       info.textContent="Wpisów: "+choice.length;
@@ -135,21 +140,59 @@ Hooks.once("ready", () => {
   }
   const detail=element(panel,"p");
   panel.insertBefore(detail,preview);
+  const craft=button(panel,"Otwórz test wytwarzania",async()=>{
+    const a=actor();
+    if(!a?.isOwner || a.type!=="character")throw Error("Wybierz postać.");
+    const doc=await currentPack().getDocument(choice.value);
+    const owned=a.items.find(x=>x.type==="diagrams" && x.name===doc.name && x.system.associatedItemUuid===doc.system.associatedItemUuid);
+    if(!owned)throw Error("Najpierw dodaj schemat lub recepturę do karty.");
+    if(needsGM(owned))throw Error("Ten wpis wymaga rozliczenia z MG.");
+    const handler=owned.system.isFormulae?"_alchemyCraft":"_craftingCraft";
+    const sheet=a.sheet;
+    if(typeof sheet?.[handler]!=="function")throw Error("Użyj zakładki wytwarzania na karcie.");
+    // TheWitcherTRPG 13.0.1 resolves the owned Item from the nearest .item row.
+    const row=document.createElement("div");
+    row.className="item";
+    row.dataset.itemId=owned.id;
+    panel.close();
+    return sheet[handler]({currentTarget:row});
+  });
+  const needsGM=doc=>doc.name==="Witcher’s Medallion" || doc.system.craftingComponents?.some(c=>!c.uuid?.includes(".components."));
+  panel.insertBefore(craft,preview);
   let detailSeq=0;
   async function showDetails(){
     const seq=++detailSeq;
     detail.textContent="";
-    if(!choice.value || !["spells","invocations","signs","rituals","hexes","gifts"].includes(category.value))return;
+    craft.hidden=true;
+    if(!choice.value)return;
     try{
       const doc=await currentPack().getDocument(choice.value);
       if(seq!==detailSeq)return;
       const s=doc.system;
+      if(doc.type==="diagrams"){
+        const inventory=Array.from(actor()?.items??[]);
+        const parts=s.isFormulae?Object.entries(s.alchemyComponents).filter(([,q])=>q>0).map(([name,quantity])=>({name,quantity})):s.craftingComponents;
+        const stock=parts.map(c=>{
+          const matches=inventory.filter(x=>!x.system.isStored && !x.system.applied && (s.isFormulae?x.type==="component" && x.system.substanceType===c.name:x.name===c.name && x.type=== ({"enhancements":"enhancement","enchantments":"enhancement","weapons":"weapon","alchemy":"alchemical"}[c.uuid?.split(".")[2]]??"component")));
+          const count=matches.reduce((v,x)=>v+Number(x.system.quantity??1),0);
+          return c.name+" "+count+"/"+c.quantity+(count<c.quantity?" (brak "+(c.quantity-count)+")":"");
+        });
+        const manual=needsGM(doc);
+        craft.hidden=!!manual || actor()?.type!=="character";
+        detail.textContent=[doc.name==="Cerebral Elixir"?"Alchemia":s.isFormulae?"Alchemia":"Rzemiosło","DC "+(s.alchemyDC||s.craftingDC),s.craftingTime,"Wynik ×"+s.resultQuantity,"Masz / potrzeba",...stock,manual?"Wymagane rozliczenie z MG.":"Po dodaniu wykonaj test z karty postaci.",s.sourcebook].join(" · ");
+        return;
+      }
+      if(!["spells","invocations","signs","rituals","hexes","gifts"].includes(category.value)){
+        detail.textContent=[s.perk1?.name,s.perk2?.name,s.perk3?.name,s.perk4?.name,s.damage,s.range,s.effect,s.time,s.toxicity,s.substanceType,s.forage&&"Zbieranie "+s.forage,s.weight&&s.weight+" kg",s.cost&&s.cost+" kr",s.sourcebook].filter(Boolean).join(" · ");
+        return;
+      }
       detail.textContent=[s.level||s.danger,"STA "+(s.staminaIsVar?"zmienna":s.stamina),s.range,s.duration,s.defence,s.difficultyCheck&&"DC "+s.difficultyCheck,s.preparationTime,s.effect,s.sideEffect,s.liftRequirement,s.sourcebook].filter(Boolean).join(" · ");
     }catch(error){if(seq===detailSeq)detail.textContent=error.message}
   }
   choice.onchange=showDetails;
-  category.onchange=loadItems;
-  actors.onchange=()=>{refreshSkills();add.disabled=!choice.length || !actor()?.isOwner};
+  category.onchange=()=>{search.value="";loadItems()};
+  search.oninput=loadItems;
+  actors.onchange=()=>{refreshSkills();showDetails();add.disabled=!choice.length || !actor()?.isOwner};
   if (game.user?.isGM) {
     const library=["lands","journal","tales","chaos","core"].map(key=>game.packs.get("witcher-library."+key)).filter(Boolean);
     if(library.length){
