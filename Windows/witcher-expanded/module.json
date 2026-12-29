@@ -1,7 +1,7 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "http://127.0.0.1:38764/witcher-expanded/module.json",
   "download": "http://127.0.0.1:38764/witcher-expanded/module.zip",
@@ -300,6 +300,17 @@
       "path": "packs/races-1ba809dfa2d8",
       "ownership": {
         "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bestiary",
+      "label": "Witcher Expanded • Bestiariusz",
+      "path": "packs/bestiary-0208badf3f86",
+      "type": "Actor",
+      "system": "TheWitcherTRPG",
+      "ownership": {
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       }
     },

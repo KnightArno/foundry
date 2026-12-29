@@ -54,3 +54,30 @@ console.log({items:items.size,effects,recipes,links});
 assert.equal(items.size,1171);
 assert.equal(recipes,239);
 assert.equal(effects,12);
+const bestiary=manifest.packs.find(p=>p.name==="bestiary");
+assert.equal(bestiary.type,"Actor");
+const actors=new ClassicLevel(dir+"/"+bestiary.path,{valueEncoding:"json",createIfMissing:false});
+try{
+ const rows=new Map(await actors.iterator().all());
+ let count=0,weapons=0,abilities=0;
+ for(const [key,a] of rows){
+  if(!key.startsWith("!actors!"))continue;
+  count++;
+  assert.equal(a.type,"monster");
+  assert(a.system.derivedStats.hp.value>0 && a.items.length && a.system.stats.ref.max>0,a.name);
+  for(const id of a.items){
+   const item=rows.get("!actors.items!"+a._id+"."+id);
+   assert.equal(item.type,"weapon");
+   assert(/^\d+d\d+([+/-]\d+)?$/.test(item.system.damage));
+   weapons++;
+  }
+  for(const action of a.flags[manifest.id].actions){
+   assert(action.rolls.every(f=>/^\d{1,2}d\d{1,3}([+-]\d{1,3})?$/.test(f)));
+   abilities++;
+  }
+ }
+ console.log({count,weapons,abilities});
+ assert.equal(count,78);
+ assert.equal(weapons,130);
+ assert.equal(count+weapons,rows.size);
+}finally{await actors.close()}

@@ -70,7 +70,13 @@ Hooks.once("ready", () => {
     const a=actor();
     const item=a?.items.get(known.value);
     if(!a?.isOwner || !item || !isMagic(item)) throw Error("Odśwież kartę postaci.");
-    if(!item.system.stamina && !item.system.staminaIsVar) throw Error("Koszt wynosi 0 STA. System wymusza 1 STA, rozlicz tę zdolność ręcznie.");
+    if(!item.system.stamina && !item.system.staminaIsVar){
+      const skill=globalThis.CONFIG?.WITCHER?.skillMap?.ritcraft;
+      if(item.type!=="ritual" || !skill || typeof a.rollSkillCheck!=="function")throw Error("Koszt wynosi 0 STA. Rozlicz tę zdolność ręcznie.");
+      if(!confirm(item.name+" · DC "+item.system.difficultyCheck+" · 0 STA. Wykonać test rytuału bez pobierania STA? Warunki i skutki rozlicza MG."))return;
+      panel.close();
+      return a.rollSkillCheck(skill);
+    }
     if(typeof a.useItem!=="function") throw Error("System nie udostępnia useItem.");
     panel.close();
     return a.useItem(item.id);
@@ -82,6 +88,62 @@ Hooks.once("ready", () => {
     }
     cast.disabled=!known.length;
     if(!known.length)known.add(new Option("Brak magii na karcie",""));
+    refreshExtras();
+  }
+  // Additional dice use only validated formulas, never arbitrary document text.
+  const extra=element(panel,"details");
+  element(extra,"summary","Zdolności i dodatkowe rzuty");
+  const extraBody=element(extra,"div");
+  function refreshExtras(){
+    extraBody.replaceChildren();
+    const a=actor();
+    extra.hidden=true;
+    if(!a?.isOwner)return;
+    const action=(title,formulas)=>{
+      const valid=[...new Set(formulas.filter(s=>/^\d{1,2}d\d{1,3}([+-]\d{1,3})?$/.test(s)))];
+      element(extraBody,"p",title);
+      for(const f of valid)button(extraBody,f,async()=>{
+        if(actor()!==a||!a.isOwner)throw Error("Odśwież listę postaci.");
+        await new Roll(f).evaluate().then(r=>r.toMessage({speaker:ChatMessage.getSpeaker({actor:a}),flavor:String(title).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}));
+      });
+    };
+    for(const entry of a.flags?.[id]?.actions??[])action([entry.name,...entry.dc].join(" · "),entry.rolls);
+    const spell=a.items?.get?.(known.value);
+    if(spell&&isMagic(spell)){
+      const s=spell.system;
+      for(const description of [s.effect,s.sideEffect,s.duration,s.liftRequirement]){
+        const formulas=String(description??"").match(/\b\d{1,2}[dk]\d{1,3}(?:[+-]\d+)?\b/gi);
+        if(formulas)action(spell.name+" · "+description,formulas.map(f=>f.replace(/[kD]/gi,"d")));
+      }
+      if(spell.name==="Cenlly Graig")button(extraBody,"Rzuć za przewagę",async()=>{
+        const v=Number(prompt("O ile punktów atak przekroczył obronę?"));
+        if(!Number.isSafeInteger(v)||v<1)return;
+        for(let i=0;i<Math.min(v,10);i++)await new Roll("1d6").evaluate().then(r=>r.toMessage({speaker:ChatMessage.getSpeaker({actor:a}),flavor:"Cenlly Graig · "+(i+1)}));
+      });
+    }
+    extra.hidden=!extraBody.childElementCount;
+    if(!extra.hidden)element(extraBody,"p","Rzuty pomocnicze. Nie pobierają STA i nie zmieniają celu. Użyj tylko po spełnieniu warunku, jeśli system nie wykonał już rzutu.");
+  }
+  known.onchange=refreshExtras;
+  if(game.user?.isGM && game.packs.get(id+".bestiary")){
+    const list=element(panel,"details");
+    element(list,"summary","Bestiariusz MG");
+    const results=element(list,"div");
+    list.ontoggle=async()=>{
+      if(!list.open)return;
+      const pack=game.packs.get(id+".bestiary");
+      try{
+        const index=await pack.getIndex();
+        results.replaceChildren();
+        for(const row of Array.from(index.contents??index).sort((a,b)=>a.name.localeCompare(b.name))){
+          button(results,row.name,async()=>{
+            const entry=await pack.getDocument(row._id);
+            panel.close();
+            return entry.sheet.render(true);
+          });
+        }
+      }catch(e){results.textContent=e.message}
+    };
   }
   const category=select("Kompendium");
   for (const [key,label] of [["weapons","Broń"],["armor","Pancerze"],["professions","Profesje"],["spells","Zaklęcia"],["invocations","Inwokacje"],["signs","Znaki"],["rituals","Rytuały"],["hexes","Klątwy"],["gifts","Dary magiczne"],["ammo", "Amunicja"], ["relics", "Relikty"], ["enhancements", "Ulepszenia i runy"], ["enchantments", "Zaklinanie"], ["transport", "Transport"], ["gear", "Ekwipunek"], ["artifacts", "Artefakty"], ["trophies", "Trofea"], ["components", "Składniki"], ["mutagens", "Mutageny"], ["alchemy", "Alchemia"], ["explosives", "Bomby i pułapki"], ["diagrams", "Schematy"], ["formulae", "Receptury"], ["services", "Usługi"],["races","Rasy"]]) category.add(new Option(label,key));
@@ -115,6 +177,7 @@ Hooks.once("ready", () => {
       if(isMagic(created)){
         refreshMagic();
         known.value=created.id;
+        refreshExtras();
         info.textContent="Dodano "+created.name+" · "+target.name;
         return;
       }
@@ -159,11 +222,60 @@ Hooks.once("ready", () => {
   });
   const needsGM=doc=>doc.name==="Witcher’s Medallion" || doc.system.craftingComponents?.some(c=>!c.uuid?.includes(".components."));
   panel.insertBefore(craft,preview);
+  const settle=button(panel,"MG · Rozlicz po udanym teście",async()=>{
+    if(settle.disabled)return;
+    settle.disabled=true;
+    try{
+      const a=actor(),pack=currentPack(),key=choice.value;
+      if(!game.user?.isGM||!a?.isOwner||a.type!=="character"||category.value!=="diagrams")throw Error("Wybierz postać i schemat.");
+      const doc=await pack.getDocument(key);
+      if(!needsGM(doc)||doc.name==="Witcher’s Medallion")throw Error("Sprawdź wymagania specjalne.");
+      const s=doc.system;
+      const product=await fromUuid(s.associatedItemUuid);
+      const parts=await Promise.all(s.craftingComponents.map(async c=>[c,await fromUuid(c.uuid)]));
+      if(!product || a!==actor() || key!==choice.value || pack!==currentPack())throw Error("Odśwież wybór.");
+      if(!a.items.some(x=>x.type==="diagrams"&&x.name===doc.name&&x.system.associatedItemUuid===s.associatedItemUuid))throw Error("Dodaj schemat do postaci.");
+      const updates=[],undo=[],lines=[];
+      for(const [c,source] of parts){
+        let required=Number(c.quantity);
+        if(!source||!Number.isSafeInteger(required)||required<1)throw Error("Nieprawidłowy składnik.");
+        for(const x of a.items){
+          if(x.name!==source.name||x.type!==source.type||x.system.isStored||x.system.equipped||x.system.applied||x.system.enhancementItemIds?.length)continue;
+          const n=Number(x.system.quantity);
+          if(!Number.isSafeInteger(n)||n<=0)continue;
+          const take=Math.min(required,n);
+          updates.push({_id:x.id,"system.quantity":String(n-take)});
+          undo.push({_id:x.id,"system.quantity":String(n)});
+          lines.push(x.name+" · "+n+" → "+(n-take));
+          required-=take;
+          if(!required)break;
+        }
+        if(required)throw Error("Brakuje "+required+" × "+c.name+" poza magazynem i bez założonych ulepszeń.");
+      }
+      if(!confirm(a.name+" — potwierdzasz udany test i zużycie materiałów?\n"+lines.join("\n")+"\nDodaj "+product.name+" × "+s.resultQuantity+". Karty z ilością 0 pozostaną."))return;
+      try{
+        const changed=await a.updateEmbeddedDocuments("Item",updates);
+        if(changed.length!==updates.length)throw Error("Nie udało się rozliczyć materiałów.");
+        const data=product.toObject();
+        delete data._id;
+        data.system.quantity=String(s.resultQuantity);
+        const created=await a.createEmbeddedDocuments("Item",[data]);
+        if(!created.length)throw Error("Nie zapisano produktu.");
+        info.textContent="Wytworzono "+product.name;
+      }catch(error){
+        const restore=undo.filter((u,i)=>String(a.items.get(u._id)?.system.quantity)===updates[i]["system.quantity"]);
+        if(restore.length)await a.updateEmbeddedDocuments("Item",restore);
+        throw error;
+      }
+    }finally{settle.disabled=false;showDetails()}
+  });
+  panel.insertBefore(settle,preview);
   let detailSeq=0;
   async function showDetails(){
     const seq=++detailSeq;
     detail.textContent="";
     craft.hidden=true;
+    settle.hidden=true;
     if(!choice.value)return;
     try{
       const doc=await currentPack().getDocument(choice.value);
@@ -179,6 +291,7 @@ Hooks.once("ready", () => {
         });
         const manual=needsGM(doc);
         craft.hidden=!!manual || actor()?.type!=="character";
+        settle.hidden=!manual||!game.user?.isGM||actor()?.type!=="character"||doc.name==="Witcher’s Medallion";
         detail.textContent=[doc.name==="Cerebral Elixir"?"Alchemia":s.isFormulae?"Alchemia":"Rzemiosło","DC "+(s.alchemyDC||s.craftingDC),s.craftingTime,"Wynik ×"+s.resultQuantity,"Masz / potrzeba",...stock,manual?"Wymagane rozliczenie z MG.":"Po dodaniu wykonaj test z karty postaci.",s.sourcebook].join(" · ");
         return;
       }
