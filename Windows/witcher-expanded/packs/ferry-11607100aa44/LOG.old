@@ -1,5 +1,0 @@
-2026/12/28-22:45:47.503050 7f46bffff6c0 Delete type=3 #1
-2026/12/28-22:45:47.505704 7f46bf7fe6c0 Level-0 table #5: started
-2026/12/28-22:45:47.507786 7f46bf7fe6c0 Level-0 table #5: 1159 bytes OK
-2026/12/28-22:45:47.508480 7f46bf7fe6c0 Delete type=0 #3
-2026/12/28-22:45:47.508525 7f46bf7fe6c0 Manual compaction at level-0 from '!journal!ferry10000000000' @ 72057594037927935 : 1 .. '!journal.pages!ferry30000000000.ferry30000000000' @ 0 : 0; will stop at (end)

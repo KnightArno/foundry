@@ -1,10 +1,10 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "https://raw.githubusercontent.com/KnightArno/foundry/main/module.json",
-  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.3.2.zip",
+  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.4.0.zip",
   "compatibility": {
     "minimum": "11",
     "maximum": "14"
@@ -22,35 +22,35 @@
   ],
   "packs": [
     {
-      "name": "people",
-      "label": "Witcher Expanded • Bohaterowie niezależni",
-      "type": "Actor",
-      "path": "packs/people-e9a21db90000",
-      "system": "TheWitcherTRPG",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "props",
-      "label": "Witcher Expanded • Rekwizyty",
+      "name": "weapons",
+      "label": "Witcher Expanded • Broń",
       "type": "Item",
-      "path": "packs/props-699459bd6ba6",
       "system": "TheWitcherTRPG",
+      "path": "packs/weapons-07ccee524360",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
     },
     {
-      "name": "ferry",
-      "label": "Witcher Expanded • Pusty prom (MG)",
-      "type": "JournalEntry",
-      "path": "packs/ferry-11607100aa44",
+      "name": "armor",
+      "label": "Witcher Expanded • Pancerze",
+      "type": "Item",
       "system": "TheWitcherTRPG",
+      "path": "packs/armor-174b0f26a56c",
       "ownership": {
-        "PLAYER": "NONE",
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "professions",
+      "label": "Witcher Expanded • Profesje",
+      "type": "Item",
+      "system": "TheWitcherTRPG",
+      "path": "packs/professions-e8c243be1d7c",
+      "ownership": {
+        "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
     },

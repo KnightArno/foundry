@@ -60,30 +60,54 @@ Hooks.once("ready", () => {
     }
     sheet.disabled = !a;
     roll.disabled = !skills.length || typeof a?.rollSkillCheck !== "function";
-    status.textContent = !a ? game.user?.isGM ? "Wybierz Importuj BN do świata, żeby zacząć." : "Utwórz postać lub poproś MG o prawa właściciela." :
+    status.textContent = !a ? game.user?.isGM ? "Możesz przeglądać wpisy. Utwórz lub zaimportuj postać, aby dodać je do karty." : "Utwórz postać lub poproś MG o prawa właściciela." :
       roll.disabled ? "System nie udostępnia testów dla tej karty." : "";
   }
-  actors.onchange = refreshSkills;
+  const category=select("Kompendium");
+  for (const [key,label] of [["weapons","Broń"],["armor","Pancerze"],["professions","Profesje"]]) category.add(new Option(label,key));
+  const choice=select("Wpis z podręcznika");
+  const info=element(panel,"p");
+  const currentPack=()=>game.packs.get(id+"."+category.value);
+  const preview=button(panel,"Pokaż wpis",async()=>{
+    const doc=await currentPack().getDocument(choice.value);
+    panel.close();
+    return doc.sheet.render(true);
+  });
+  const add=button(panel,"Dodaj do wybranej postaci",async()=>{
+    const target=actor();
+    if (!target?.isOwner) throw Error("Wybierz własną postać.");
+    const doc=await currentPack().getDocument(choice.value);
+    if (!["weapon","armor","profession"].includes(doc?.type)) throw Error("Nieprawidłowy typ wpisu.");
+    if (doc.type==="profession" && target.type!=="character") throw Error("Wybierz postać typu character.");
+    if (target.items.some(i=>i.type===doc.type && (doc.type==="profession" || i.name===doc.name))) {
+      throw Error("Na karcie jest już ten przedmiot lub przypisana profesja. Niczego nie zmieniono.");
+    }
+    if (!confirm("Dodać "+doc.name+" do karty "+target.name+"?")) return;
+    add.disabled=true;
+    try {
+      const [created]=await target.createEmbeddedDocuments("Item",[{name:doc.name,type:doc.type,system:doc.toObject().system}]);
+      if (!created) throw Error("System nie zapisał wpisu.");
+      info.textContent="Dodano "+created.name+" · "+target.name+(doc.type==="profession"?" · Ustaw poziomy na karcie.":" · Załóż na karcie.");
+    } finally {add.disabled=false}
+  });
+  async function loadItems(){
+    const pack=currentPack();
+    choice.replaceChildren();
+    preview.disabled=add.disabled=true;
+    info.textContent="Wczytywanie…";
+    try {
+      if(!pack) throw Error("Brak kompendium "+category.value);
+      const rows=await pack.getIndex();
+      if(pack!==currentPack())return;
+      for(const row of rows.contents??rows)choice.add(new Option(row.name,row._id));
+      preview.disabled=!choice.length;
+      add.disabled=!choice.length || !actor()?.isOwner;
+      info.textContent="Wpisów: "+choice.length;
+    } catch(e){info.textContent=e.message}
+  }
+  category.onchange=loadItems;
+  actors.onchange=()=>{refreshSkills();add.disabled=!choice.length || !actor()?.isOwner};
   if (game.user?.isGM) {
-    button(panel,"Importuj BN do świata",async () => {
-      const pack=game.packs.get(id+".people");
-      if (!pack) throw Error("Brak kompendium BN. Sprawdź aktywną wersję modułu.");
-      const index=await pack.getIndex();
-      const list=element(panel,"div");
-      panel.insertBefore(list,importButton.nextSibling);
-      importButton.disabled=true;
-      const done=()=>{list.remove();importButton.disabled=false};
-      button(list,"Anuluj",done);
-      for(const row of index) button(list,row.name,async()=>{
-        if(!confirm("Utworzyć nową postać w świecie: "+row.name+"?"))return;
-        done();
-        const created=await game.actors.importFromCompendium(pack,row._id);
-        open();
-        actors.value=created.id;
-        refreshSkills();
-      });
-    });
-    const importButton=panel.lastElementChild;
     const library=["lands","journal","tales","chaos","core"].map(key=>game.packs.get("witcher-library."+key)).filter(Boolean);
     if(library.length){
       const section=element(panel,"details");
@@ -145,6 +169,7 @@ Hooks.once("ready", () => {
       if (a.isOwner && ["character","monster"].includes(a.type)) actors.add(new Option(a.name,a.id));
     }
     refreshSkills();
+    loadItems();
     if (!panel.open) panel.showModal();
   }
   launch.onclick = open;
