@@ -856,7 +856,7 @@ async function createCharacter(){
   if(witch())Object.assign(system.lifepathModifiers??={},{
    strongStrikeAttackBonus:s.school==="Wolf"?3:0,jointStrikeAttackBonus:s.school==="Viper"?3:0,ignoredArmorEncumbrance:s.school==="Bear"?2:0
   });
-  const created=await (CONFIG.Actor?.documentClass??Actor).create({name:s.name.trim(),type:"character",system,items,ownership:{[game.user.id]:3},flags:{[id]:{region,lifepath:lifeData?{mode:route(),rolls:lifeData.cache,risks:pathState.risks,contacts:Object.fromEntries(lifeData.sections.flatMap(g=>g.rows.filter(r=>r.role).map(r=>[r.key,pathState.people[r.key]??""]))),effects:e}:null,school:witch()?s.school:"",faith:s.faith}}},{renderSheet:false});
+  const created=await (CONFIG.Actor?.documentClass??Actor).create({name:s.name.trim(),type:"character",prototypeToken:{width:1,height:1},system,items,ownership:{[game.user.id]:3},flags:{[id]:{region,lifepath:lifeData?{mode:route(),rolls:lifeData.cache,risks:pathState.risks,contacts:Object.fromEntries(lifeData.sections.flatMap(g=>g.rows.filter(r=>r.role).map(r=>[r.key,pathState.people[r.key]??""]))),effects:e}:null,school:witch()?s.school:"",faith:s.faith}}},{renderSheet:false});
   ensure(created,"Foundry nie utworzyło postaci.");
   dialog.close();ui.notifications.info("Utworzono "+created.name);
   await created.sheet.render(true);

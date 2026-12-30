@@ -1,0 +1,638 @@
+{
+  "Bullvore": {
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Bullvore Brain (x1) Bullvore Blood (x2d6) Bullvore Eyes (x1d6/3) Linen (x1d6) Twine (x2d6)"
+  },
+  "Foglet": {
+    "rating": [
+      "medium",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Foglet Teeth (x1d6/2) Infused Dust (x1d6) Phosphorus (x2d6) Foglet Essence (x1d6)"
+  },
+  "Rotfiend": {
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Rotfiend Blood (x1d6/2) Rotfiend Liver (x1)"
+  },
+  "Barghest": {
+    "rating": [
+      "easy",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Barghest Essence (x1d6) Infused Dust (x1d6/2)"
+  },
+  "Hym": {
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 2,
+    "loot": "Veles Runestone (x1) Specter Dust (x1d6) Essence of Wraith (x2d6) Crystalized Essence (x1d6/2) Emerald Dust (x1d6/2)"
+  },
+  "Pesta": {
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Specter Dust (x1d6) Crystallized Essence (x1d6/2) Glyph of Yrden (x1) Essence of Wraith (x2d6)"
+  },
+  "Bear": {
+    "rating": [
+      "medium",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Bear Fat (x1d6) Bear Hide (x1d6/2) Raw Meat (x3d6) Beast Bones (x2d6)"
+  },
+  "Boar": {
+    "rating": [
+      "easy",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Boar Tusks (x1d6/3) Boar Pelt (x1d6/3) Raw Meat (x1d6)"
+  },
+  "Panther": {
+    "rating": [
+      "medium",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Panther Hide (x1d6/3) Beast Bones (x1d6) Raw Meat (x1d6)"
+  },
+  "Archespore": {
+    "rating": [
+      "easy",
+      "difficult"
+    ],
+    "size": 2,
+    "loot": "Archespore Juice (x1d6/2) Archespore Tendrils (x1d6)"
+  },
+  "Botchling": {
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 0.5,
+    "loot": "Botchling Ear (x1d6/3) Botchling Blood (x1d6) Botchling Brain (x1) Botchling Bones (x1d6)"
+  },
+  "Vendigo": {
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 2,
+    "loot": "Vendigo Fur (x1d6) Essence of Death (x2d6) Vendigo Heart (x1) Crystalized Essence (x1d6/2)"
+  },
+  "Harpy": {
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Harpy Feathers (x1d6) Harpy Talons (x1d6/3) Mundane Items (Nest)(x1d6) Harpy Eggs (Nest)(x1d6/2)"
+  },
+  "Manticore": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Manticore Wing Membranes (x2d6) Bohun Upas Poison (x1d6) Manticore Fangs (x1d6/2) Manticore Horn (x1d6/3) Manticore Stomach (x1)"
+  },
+  "Succubus": {
+    "rating": [
+      "medium",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Succubus Horn (x1d6/3) Succubus Heart (x1) Infused Dust (x2d6) Mundane Items (x1d6)"
+  },
+  "Barbegazi": {
+    "rating": [
+      "easy",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Barbegazi Fur (x1d6) Chitin Scale (x1d6)"
+  },
+  "Frightener": {
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 3,
+    "loot": "Frightener Eyes (x1d6/2) Frightener Claws (x1d6/3) Chitin Scale (x3d6) Infused Dust (x1d6) Fifth Essence (x1d6)"
+  },
+  "Giant Centipede": {
+    "rating": [
+      "easy",
+      "complex"
+    ],
+    "size": 3,
+    "loot": "Giant Centipede Discharge (x2d6) Giant Centipede Mandibles (x1d6/3)"
+  },
+  "Earth Elemental": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Elemental Stone (x1) Meteorite (x2d6) Chemobog Runestone (x1) Gemstone (x1d6/2)"
+  },
+  "Fire Elemental": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Elemental Stone (x1) Essence of Fire (x2d6) Dahzbog Runestone (x1) Gemstone (x1d6/2)"
+  },
+  "Ice Elemental": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Elemental Stone (x1) Essence of Water (x2d6) Zoria Runestone (x1) Gemstone (x1d6/2)"
+  },
+  "Godling": {
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 0.5,
+    "loot": "Godling Eyes (x1d6/3) Mundane Items (x1d6) Strange Items (x1d6)"
+  },
+  "Leshen": {
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 2,
+    "loot": "Leshen Resin (x1d6) Leshen Fiber (x2d6) Crystalized Essence (x1d6/2) Leshen Bone (x2d6)"
+  },
+  "Shaelmaar": {
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Shaelmaar Dust (x1d6) Shaelmaar Hair (x1d6) Chitin Scale (x2d6) Stone (x1d6)"
+  },
+  "Cyclops": {
+    "rating": [
+      "hard",
+      "simple"
+    ],
+    "size": 3,
+    "loot": "Cyclops’ Eye (x1) Cyclops’ Brain (x1) Cyclops’ Bones (x3d6) Crystalized Essence (x1d6/2) Cyclops’ Tongue (x1)"
+  },
+  "Knocker": {
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Knocker Hair (x2d6) Knocker Toes (x1d6) Knocker Teeth (x1d6/2)"
+  },
+  "Troll": {
+    "rating": [
+      "medium",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Troll Tongue (x1) Troll Skin (x1d6) Troll Liver (x1) Twine (x2d6) Leather (x1d6) Mundane Items (x1d6)"
+  },
+  "Cockatrice": {
+    "rating": [
+      "medium",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Cockatrice Stomach (x1) Cockatrice Carapace (x2d6) Venom Extract (x1d6) Cockatrice Tail Feathers (x1d6)"
+  },
+  "Phoenix": {
+    "rating": [
+      "medium",
+      "difficult"
+    ],
+    "size": 2,
+    "loot": "Phoenix Feathers (x1d6) Phoenix Ash (x2d6) Essence of Fire (x2d6) Infused Dust (x1d6) Fifth Essence (x1d6) Phoenix Egg or Baby Phoenix (x1)"
+  },
+  "Slyzard": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Slyzard Scales (x2d6) Venom Extract (x2d6) Slyzard Talons (x1d6) Slyzard Vocal Cords (x1d6/2)"
+  },
+  "Bruxa": {
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Abomination Lymph (x1d6/3) Naezan Salts (x1d6/2) Bruxa Blood (x1d6) Vampire Teeth (x1d6/2) Essence of Death (x2d6) Mundane Items (x1d6)"
+  },
+  "Garkain": {
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Garkain Saliva (x1d6) Wing Membrane (x1d6/3) Abomination Lymph (x1d6/3)"
+  },
+  "Plumard": {
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 0.5,
+    "loot": "Plumard Stomach (x1) Wing Membrane (x1d6/3)"
+  },
+  "True Dragon": {
+    "rating": [
+      "exceptional",
+      "complex"
+    ],
+    "size": 4,
+    "loot": "Dragon Tears (x2d10) Dragon Teeth (x4d10) Dragon Blood (x5d10) Dragon Tail (x2d10) The Dragon’s Horde"
+  },
+  "Higher Vampire": {
+    "rating": [
+      "exceptional",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Abomination Lymph (x1d6/2) Naezan Salts (x1d10) Higher Vampire Fangs (x1d6/3) Essence of Death (x3d10)"
+  },
+  "The Beast of Lake Tankred": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 3,
+    "loot": "Essence of Water (x12) Zoria Runestone (x1)"
+  },
+  "Sylvan": {
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Mundane Items (x2d10) Strange Items (x1d6) Sylvan Hooves (x1d6/3) Sylvan Horns (x1d6) Green Mutagen (x1)"
+  },
+  "Aardvark": {
+    "estimated": true,
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "—"
+  },
+  "Gigascorpion": {
+    "rating": [
+      "hard",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Chitin Scale (1d6) Venom Extract (1d6)"
+  },
+  "Marionette Armor": {
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Essence of Water (x12) Zoria Runestone (x1)"
+  },
+  "The Maiden Surrounded by Butterflies": {
+    "estimated": true,
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Essence of Water (x12) Zoria Runestone (x1)"
+  },
+  "Bes": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Ashes (x2d10) Beast Bones (x1d10) Bes Horns (x1d6/3) Infused Dust (x2d10) Specter Dust (x1d6) Essence of Wraith (x2d6) Dazhbog Runestone (x1)"
+  },
+  "Casglydd": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Infused Dust (x1d10) Specter Dust (x1d6) Essence of Wraith (x1d6) Random Runestones (x3) Random Glyph (x2)"
+  },
+  "Corpse Amalgam": {
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 2,
+    "loot": "Lunar Shards (x1) Fifth Essence (x1d6) Specter Dust (x1d6) Essence of Wraith (x1d6)"
+  },
+  "Great Bear": {
+    "rating": [
+      "medium",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Bear Fat (x1d6) Bear Hide (x1d6/2) Raw Meat (x3d6) Beast Bones (x2d6)"
+  },
+  "Living Armor": {
+    "rating": [
+      "medium",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Fifth Essence (x1d6/3) Infused Dust (x1d6/3) The Armor Animated Any Worn Weapons or Items"
+  },
+  "Mari Lwyd": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Beast Bones (x1d10) Mari Lwyd Skull (x1) Silk (x1d10) Infused Dust (x1d10) Specter Dust (x1d6) Essence of Wraith (x2d6) Zoria Runestone (x1)"
+  },
+  "Penitent": {
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Specter Dust (x1d6) Wraith Essence (x1d6) Infused Dust (x1d6) Random Rune (x1)"
+  },
+  "Bandit": {
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Aedirnian gambeson Bolts (20) Crowns (3d10) Double woven hood Mundane items (1d6) Padded trousers"
+  },
+  "Mage": {
+    "rating": [
+      "medium",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Alchemy set Crowns (5d10) Fifth essence (1d6/2) Mundane items (1d6) Strange items (1d6/2) Succubus’ breath"
+  },
+  "Scoia’tael Archer": {
+    "rating": [
+      "easy",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Aedirnian gambeson Arrows (30) Crowns (1d10) Double woven hood Elven burrowers (10) Mundane items (1d6) Padded trousers"
+  },
+  "Drowner": {
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Drowner brains Drowner tongue Essence of water (1d6/2)"
+  },
+  "Ghoul": {
+    "rating": [
+      "easy",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Ghoul claws (2) Ghoul marrow (1d6/2) Venom extract (1d6/2)"
+  },
+  "Grave Hag": {
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Grave hag ear (2) Hag teeth (1d6/2) Random rune Strange possesions (1d6) Venom extract (1d6)"
+  },
+  "Wraith": {
+    "rating": [
+      "easy",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Infused dust (1d6/2) Specter dust (1d6/2) Wraith essence (1d6/2)"
+  },
+  "Noonwraith": {
+    "rating": [
+      "medium",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Infused dust (1d6) Light essence (1d6/2) Specter dust (1d6) Wraith essence (1d6)"
+  },
+  "Wolf": {
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Beast bones (1d6) Dog tallow (1d6) Wolf hide"
+  },
+  "Werewolf": {
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Random items (1d6) Werewolf saliva (1d6) Wolf hide"
+  },
+  "Siren": {
+    "rating": [
+      "easy",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Essence of water (1d6) Mundane Items (1d6/3) Siren vocal chords"
+  },
+  "Griffin": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Griffin egg (1d6/2) Griffin feather (1d10) Infused dust (1d6/2)"
+  },
+  "Endrega": {
+    "rating": [
+      "easy",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Chitin (1d6/2) Endrega saliva (1d6/2) Venom extract (1d6/2)"
+  },
+  "Arachas": {
+    "rating": [
+      "hard",
+      "complex"
+    ],
+    "size": 2,
+    "loot": "Arachas eyes (1d6/2) Arachas venom (1d6) Chitin (1d6) Venom extract (1d6)"
+  },
+  "Golem": {
+    "rating": [
+      "hard",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Golem heart Infused dust (1d6) Random rune"
+  },
+  "Fiend": {
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 3,
+    "loot": "Fiend dung (1d6) Fiend eyes (3) Fifth essence (1d10)"
+  },
+  "Nekker": {
+    "rating": [
+      "easy",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Nekker claws (2) Nekker heart (1) Nekker teeth (1d6/2)"
+  },
+  "Rock Troll": {
+    "rating": [
+      "medium",
+      "difficult"
+    ],
+    "size": 2,
+    "loot": "Mundane items (1d6) Stone (2d10) Troll hide (1d6) Troll liver (1)"
+  },
+  "Wyvern": {
+    "rating": [
+      "hard",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Draconid scales (1d10) Venom extract (1d10) Wyvern egg (1d6/2) Wyvern eyes (1d6/2)"
+  },
+  "Katakan": {
+    "rating": [
+      "hard",
+      "difficult"
+    ],
+    "size": 1,
+    "loot": "Mundane items (1d6) Random rune Vampie saliva (1d6) Vampire teeth (1d6/2)"
+  },
+  "Warg": {
+    "estimated": true,
+    "rating": [
+      "medium",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Beast bones (1d6) Dog tallow (1d6) Wolf hide"
+  },
+  "Nekker Chieftain": {
+    "estimated": true,
+    "rating": [
+      "medium",
+      "complex"
+    ],
+    "size": 1,
+    "loot": "Nekker claws (2) Nekker heart (1) Nekker teeth (1d6/2)"
+  },
+  "Cat": {
+    "estimated": true,
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 0.5,
+    "loot": "Beast bones (1d6/2) Raw meat (1d6/2)"
+  },
+  "Dog": {
+    "estimated": true,
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 1,
+    "loot": "Beast bones (1d6) Dog tallow (1d6/2) Raw meat (1d6/2)"
+  },
+  "Bird": {
+    "estimated": true,
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 0.5,
+    "loot": "Beast bones (1d6/2) Feathers (1d6) Raw meat (1d6/2)"
+  },
+  "Serpent": {
+    "estimated": true,
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 0.5,
+    "loot": "Beast bones (1d6/2) Raw meat (1d6/2) Venom extract (1d6/2)"
+  },
+  "Horse": {
+    "estimated": true,
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Beast bones (1d10) Raw meat (1d10)"
+  },
+  "War Horse": {
+    "estimated": true,
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Beast bones (2d6) Raw meat (2d6)"
+  },
+  "Ox": {
+    "estimated": true,
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Beast bones (2d6) Raw meat (2d6)"
+  },
+  "Mule": {
+    "estimated": true,
+    "rating": [
+      "easy",
+      "simple"
+    ],
+    "size": 2,
+    "loot": "Beast bones (1d10) Raw meat (1d10)"
+  }
+}

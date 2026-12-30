@@ -856,7 +856,7 @@ async function createCharacter(){
   if(witch())Object.assign(system.lifepathModifiers??={},{
    strongStrikeAttackBonus:s.school==="Wolf"?3:0,jointStrikeAttackBonus:s.school==="Viper"?3:0,ignoredArmorEncumbrance:s.school==="Bear"?2:0
   });
-  const created=await (CONFIG.Actor?.documentClass??Actor).create({name:s.name.trim(),type:"character",system,items,ownership:{[game.user.id]:3},flags:{[id]:{region,lifepath:lifeData?{mode:route(),rolls:lifeData.cache,risks:pathState.risks,contacts:Object.fromEntries(lifeData.sections.flatMap(g=>g.rows.filter(r=>r.role).map(r=>[r.key,pathState.people[r.key]??""]))),effects:e}:null,school:witch()?s.school:"",faith:s.faith}}},{renderSheet:false});
+  const created=await (CONFIG.Actor?.documentClass??Actor).create({name:s.name.trim(),type:"character",prototypeToken:{width:1,height:1},system,items,ownership:{[game.user.id]:3},flags:{[id]:{region,lifepath:lifeData?{mode:route(),rolls:lifeData.cache,risks:pathState.risks,contacts:Object.fromEntries(lifeData.sections.flatMap(g=>g.rows.filter(r=>r.role).map(r=>[r.key,pathState.people[r.key]??""]))),effects:e}:null,school:witch()?s.school:"",faith:s.faith}}},{renderSheet:false});
   ensure(created,"Foundry nie utworzyło postaci.");
   dialog.close();ui.notifications.info("Utworzono "+created.name);
   await created.sheet.render(true);
@@ -2521,16 +2521,14 @@ function itemSummary(item,preview){
   preview.className="we-description";
   preview.style.cssText="min-width:0;white-space:normal;overflow-wrap:anywhere;padding:3px 6px;font-size:13px;line-height:1.45";
   const values={Common:"C",Everywhere:"E",Poor:"P",Rare:"R",WITCHER:"Wiedźmiński",Natural:"Naturalny"};
-  const value=item.system.avail||item.system.rarity||av?.value;
-  if(value){
-   const code=element(preview,"strong",(values[value]??value)+(av?.source==="estimate"?"*":"")+" ");
-   code.title=value+(av?.source==="estimate"?" · oszacowanie modułu":"");
-  }
+  const value="avail" in item.system?item.system.avail:"rarity" in item.system?item.system.rarity:av?.value;
+  const estimate=av?.source==="estimate"&&value===av.value;
   for(const [key,amount,icon,title] of [
+   ["availability",values[value]??value,"fa-magnifying-glass","Dostępność · "+value+(estimate?" · oszacowanie modułu":"")],
    ["weight",weight,"fa-weight-hanging","Waga (kg)"],
    ["cost",cost,"fa-coins","Cena (korony)"]
   ]){
-   if(amount==null||String(amount).trim()===""||!Number.isFinite(Number(amount)))continue;
+   if(amount==null||String(amount).trim()===""||(key!=="availability"&&!Number.isFinite(Number(amount))))continue;
    const tag=element(preview,"span");
    tag.className="item-tag";tag.dataset.stat=key;tag.title=title;
    tag.style.cssText="display:inline-flex;align-items:center;gap:4px;padding:1px 5px;margin:0 5px 2px 0;color:inherit;white-space:nowrap;vertical-align:middle";
@@ -2635,11 +2633,67 @@ function weSheet(app,html){
   if(!preview.childElementCount)preview.remove();
  }
 }
+const weDamageBusy=new Set();
+function weDamageRoll(message){
+ if(!message.id||message.visible===false||message.isContentVisible===false)return;
+ const total=message.rolls?.[0]?.total;
+ if(!Number.isFinite(total)||total<0)return;
+ const damage=message.getFlag("TheWitcherTRPG","damage");
+ if(damage?.properties&&(damage.properties.damageToAllLocations||Number(damage.location?.locationFormula)>0))return {total,damage};
+}
+async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/TheWitcherTRPG/module/scripts/combat/applyDamage.js"))){
+ const targets=Array.from(game.user.targets);
+ const actor=targets[0]?.actor;
+ if(targets.length!==1||!actor)throw Error("Oznacz dokładnie jeden token jako cel (T).");
+ if(!actor.isOwner)throw Error("Obrażenia może rozliczyć MG lub właściciel celu.");
+ const roll=weDamageRoll(message);
+ if(!roll)throw Error("Brak danych obrażeń.");
+ const {damage,total}=roll;
+ const options={newLocation:"Empty",isVulnerable:false,addOilDmg:false,
+  resistNonSilver:!!actor.system.resistantNonSilver,resistNonMeteorite:!!actor.system.resistantNonMeteorite};
+ if((options.resistNonSilver||options.resistNonMeteorite)&&!CONFIG.WITCHER.damageTypes.some(t=>t.value===damage.type))
+  throw Error("Nieznany typ obrażeń. Sprawdź odporności celu.");
+ if(weDamageBusy.has(actor.uuid))throw Error("Trwa rozliczanie obrażeń tego celu.");
+ weDamageBusy.add(actor.uuid);
+ try{
+  const {applyDamage}=await load();
+  const recent=actor.getFlag("witcher-expanded","appliedDamage")??[];
+  if(recent.includes(message.id))throw Error("Ten rzut został już użyty dla tego celu.");
+  // The system can modify armor or shields before the HP update completes.
+  await actor.setFlag("witcher-expanded","appliedDamage",[...recent.slice(-99),message.id]);
+  try{
+   await applyDamage(actor,options,total,{...damage},damage.properties.isNonLethal?"sta":"hp",String(total));
+  }catch(error){
+   console.error(error);
+   throw Error("System przerwał rozliczanie. Sprawdź pancerz, tarczę i punkty celu przed ręczną korektą.");
+  }
+  return actor.name;
+ }finally{weDamageBusy.delete(actor.uuid)}
+}
+function weDamageButton(message,html){
+ const body=html.querySelector(".message-content");
+ if(!body||body.querySelector(".we-apply")||!weDamageRoll(message))return;
+ const button=element(body,"button","Apply");
+ button.type="button";button.className="we-apply";
+ button.title="Rozlicz obrażenia na jednym oznaczonym celu (T)";
+ button.addEventListener("click",async event=>{
+  event.stopPropagation();
+  button.disabled=true;
+  try{ui.notifications.info("Rozliczono obrażenia · "+await weApply(message))}
+  catch(error){ui.notifications.warn(error.message)}
+  finally{button.disabled=false}
+ });
+}
 function installMechanics(){
  if(!game.system||game.system.id!=="TheWitcherTRPG")return;
  Hooks.on("renderActorSheet",weSheet);
  Hooks.on("renderWitcherActorSheet",weSheet);
  if(!/^13\.0\./.test(game.system.version))return;
+ Hooks.on("renderChatMessageHTML",weDamageButton);
+ Hooks.on("updateChatMessage",message=>{
+  if(!weDamageRoll(message))return;
+  for(const html of document.querySelectorAll('[data-message-id="'+message.id+'"]'))weDamageButton(message,html);
+ });
  const actor=CONFIG.Actor.documentClass.prototype;
  const item=CONFIG.Item.documentClass.prototype;
  const chat=CONFIG.ChatMessage.documentClass.prototype;

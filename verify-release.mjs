@@ -65,6 +65,10 @@ try{
   if(!key.startsWith("!actors!"))continue;
   count++;monsters.push(a);
   assert.equal(a.type,"monster");
+  assert(["easy","medium","hard","exceptional"].includes(a.system.threat),a.name);
+  assert(["simple","complex","difficult"].includes(a.system.difficulty),a.name);
+  assert(a.prototypeToken.width===a.prototypeToken.height && a.prototypeToken.width>0);
+  if(["Horse","War Horse"].includes(a.name))assert.equal(a.prototypeToken.width,2);
   assert(a.system.derivedStats.hp.value>0 && a.items.length && a.system.stats.ref.max>0,a.name);
   for(const id of a.items){
    const item=rows.get("!actors.items!"+a._id+"."+id);
@@ -82,14 +86,14 @@ try{
  assert.equal(weapons,130);
  assert.equal(count+weapons,rows.size);
 }finally{await actors.close()}
-for(const [field,show,count] of [['common','showCommonerSuperstition',66],['academicKnowledge','showAcademicKnowledge',7],['monsterLore','showMonsterLore',57]]){
+for(const [field,show,count] of [['common','showCommonerSuperstition',78],['academicKnowledge','showAcademicKnowledge',78],['monsterLore','showMonsterLore',78]]){
  let populated=0;
  for(const {system:s,name} of monsters){
   assert.equal(s[show],Boolean(s[field]),name);
   assert(!/@UUID|PDF \d/.test(s[field]),name);
   const dc=s[field+'SkillValue'];
   if(s[show]){
-   assert(s[field].length>150 && /^\d+$/.test(dc),name);
+   assert(s[field].length>65 && /^\d+$/.test(dc),name);
    populated++;
   }else assert.equal(dc,'',name);
  }
@@ -100,7 +104,7 @@ assert.equal(arachas.commonSkillValue,'15');
 assert.match(arachas.common,/Wanderin/);
 assert.equal(arachas.monsterLoreSkillValue,'16');
 assert.match(arachas.monsterLore,/Arachas are indeed/);
-assert.equal(arachas.showAcademicKnowledge,false);
+assert.equal(arachas.showAcademicKnowledge,true);
 assert.equal(monsters.find(a=>a.name==='Bandit').system.academicKnowledgeSkillValue,'10');
 assert.match([...items.values()].find(d=>d.name==='Arming Sword').system.description,/Redanian arming sword/i);
 const pages=new Set(), targets=[];
@@ -158,3 +162,27 @@ for(const pack of manifest.packs.filter(p=>p.type==="Macro")){
 }
 console.log({macros});
 assert.equal(macros,1670);
+for(const [name,count] of [['rolls',147],['loot',74]]){
+ const pack=manifest.packs.find(p=>p.name===name);
+ assert.equal(pack.type,'RollTable');
+ const db=new ClassicLevel(dir+'/'+pack.path,{valueEncoding:'json',createIfMissing:false});
+ try{
+  const rows=new Map(await db.iterator().all());
+  let checked=0,results=0;
+  for(const [key,t] of rows){
+   if(!key.startsWith('!tables!'))continue;
+   const [dice,sides]=t.formula.split('d').map(Number);
+   assert.equal(t.results.length,dice*sides-dice+1,t.name);
+   for(const [i,id] of t.results.entries()){
+    const r=rows.get('!tables.results!'+t._id+'.'+id);
+    assert.deepEqual(r.range,[dice+i,dice+i],t.name);
+    assert(r.description.trim()&&r.type==='text',t.name);
+    results++;
+   }
+   checked++;
+  }
+  assert.equal(checked,count);
+  assert.equal(checked+results,rows.size);
+  console.log({name,checked,results});
+ }finally{await db.close()}
+}

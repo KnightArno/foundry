@@ -1,0 +1,1411 @@
+{
+  "Smok · Wychowanie": [
+    "1d10",
+    [
+      "This Dragon grew up fighting with siblings and other dragons, earning a number of bite and claws scars as trophies.",
+      "This Dragon grew up fighting humans and raiding cities. Their body is a jagged map of scars and broken weapons.",
+      "This Dragon grew up in the depths of their lair, collecting their horde and polishing their scales and claws.",
+      "This Dragon grew up sequestered away in the mountains and rarely encountered others giving them a wary gaze.",
+      "This Dragon grew up sequestered away in the mountains and rarely encountered others giving them a wary gaze.",
+      "This Dragon grew up sequestered away in the mountains and rarely encountered others giving them a wary gaze.",
+      "This Dragon grew up sequestered away in the mountains and rarely encountered others giving them a wary gaze.",
+      "This Dragon was raised by a loving parent and enjoyed a peaceful childhood, reflected in their smooth scales.",
+      "This Dragon was traumatized as a youth and has never recovered, giving them a haggard, defensive posture.",
+      "This Dragon roamed the Continent and beyond as a youth and collected many eclectic trinkets that they wear."
+    ]
+  ],
+  "Smok · Wiek": [
+    "1d10",
+    [
+      "Young This Dragon is a few decades old and has had 1 major life event. They have 5 Pick Up Skill Points to spend. Their horde is worth 5,000 Crowns.",
+      "Young Adult This Dragon is a few centuries old and has had 2 major life events. They have 10 Pick Up Skill Points to spend. Their horde is worth 10,000 Crowns.",
+      "Young Adult This Dragon is a few centuries old and has had 2 major life events. They have 10 Pick Up Skill Points to spend. Their horde is worth 10,000 Crowns.",
+      "Adult This Dragon is a few millennia old and has had 3 major life events. They have 15 Pick Up Skill Points to spend. Their horde is worth 15,000 Crowns.",
+      "Adult This Dragon is a few millennia old and has had 3 major life events. They have 15 Pick Up Skill Points to spend. Their horde is worth 15,000 Crowns.",
+      "Elder This Dragon is a more than 100,000 years old and has had 4 major life events. They have 20 Pick Up Skill Points to spend. Their horde is worth 25,000 Crowns.",
+      "Elder This Dragon is a more than 100,000 years old and has had 4 major life events. They have 20 Pick Up Skill Points to spend. Their horde is worth 25,000 Crowns.",
+      "Elder This Dragon is a more than 100,000 years old and has had 4 major life events. They have 20 Pick Up Skill Points to spend. Their horde is worth 25,000 Crowns.",
+      "Elder This Dragon is a more than 100,000 years old and has had 4 major life events. They have 20 Pick Up Skill Points to spend. Their horde is worth 25,000 Crowns.",
+      "Elder This Dragon is a more than 100,000 years old and has had 4 major life events. They have 20 Pick Up Skill Points to spend. Their horde is worth 25,000 Crowns."
+    ]
+  ],
+  "Smok · Odmiana": [
+    "1d10",
+    [
+      "Green Dragon A green dragon’s Bite attack gains a (100%) Poison chance as long as it does damage. When poisoned a creature takes 5 points of damage per round which is not ablated by armor. The creature also takes a -3 penalty to all tasks as long as they are poisoned. The green dragon’s poison cannot be negated by Golden Oriole. It can only be ended by a Cleansing Ritual or a DC:25 Endurance check.",
+      "Green Dragon A green dragon’s Bite attack gains a (100%) Poison chance as long as it does damage. When poisoned a creature takes 5 points of damage per round which is not ablated by armor. The creature also takes a -3 penalty to all tasks as long as they are poisoned. The green dragon’s poison cannot be negated by Golden Oriole. It can only be ended by a Cleansing Ritual or a DC:25 Endurance check.",
+      "Green Dragon A green dragon’s Bite attack gains a (100%) Poison chance as long as it does damage. When poisoned a creature takes 5 points of damage per round which is not ablated by armor. The creature also takes a -3 penalty to all tasks as long as they are poisoned. The green dragon’s poison cannot be negated by Golden Oriole. It can only be ended by a Cleansing Ritual or a DC:25 Endurance check.",
+      "Red Dragon A red dragon’s Fire breath deals 10d6 damage instead of 7d6. When a target takes damage from the red dragon’s Fire Breath, its armor is ablated by half the total damage of the fire breath. If a target blocks with a shield, the shield takes damage as previously stated.",
+      "Red Dragon A red dragon’s Fire breath deals 10d6 damage instead of 7d6. When a target takes damage from the red dragon’s Fire Breath, its armor is ablated by half the total damage of the fire breath. If a target blocks with a shield, the shield takes damage as previously stated.",
+      "Black Dragon A black dragon has nearly impenetrable scales which give it resistance to Piercing, Slashing, Bludgeoning, Stun, and Fire. This armor and resistances also cannot be affected by Armor Piercing weapons or Improved Armor Piercing weapons and any armor ablation is halved (minimum 1).",
+      "Black Dragon A black dragon has nearly impenetrable scales which give it resistance to Piercing, Slashing, Bludgeoning, Stun, and Fire. This armor and resistances also cannot be affected by Armor Piercing weapons or Improved Armor Piercing weapons and any armor ablation is halved (minimum 1).",
+      "Brown Dragon A brown dragon has the ability to burrow through sand, loose dirt, packed dirt, and rock at the same speed as it’s SPD stat by taking its Movement action. While underground, the brown dragon can shake its body, forcing anyone within a 30m radius to make a DC:25 Athletics or Physique check or be knocked prone and forced to make a Stun Save at -3. Finally, a brown dragon can take its full action to burrow up out of the ground, forcing anyone within 10m of the dragon to defend against a DC of 25. If they fail, the target is knocked back 6m and takes 6d6 damage to the torso.",
+      "Brown Dragon A brown dragon has the ability to burrow through sand, loose dirt, packed dirt, and rock at the same speed as it’s SPD stat by taking its Movement action. While underground, the brown dragon can shake its body, forcing anyone within a 30m radius to make a DC:25 Athletics or Physique check or be knocked prone and forced to make a Stun Save at -3. Finally, a brown dragon can take its full action to burrow up out of the ground, forcing anyone within 10m of the dragon to defend against a DC of 25. If they fail, the target is knocked back 6m and takes 6d6 damage to the torso.",
+      "White Dragon Instead of dealing fire damage and lighting a target on fire, a white dragon’s breath deals 7d6 ice damage and freezes anyone who fails to defend in a thick case of ice. This ice immobilizes the target and keeps them from taking actions. To break out of this ice, the target must make a DC:25 Physique check. Alternately, if someone deals 10 points of damage to the ice or 5 points of fire damage to ice it allows the person to break out. Any damage beyond the 10 points (or 5 points) required to break the ice is dealt to a random location on the target."
+    ]
+  ],
+  "Smok · Osobowość": [
+    "1d10",
+    [
+      "Secretive",
+      "Rebellious",
+      "Violent",
+      "Idealistic",
+      "Contemplative",
+      "Stern",
+      "Deceptive",
+      "Friendly",
+      "Arrogant",
+      "Nervous"
+    ]
+  ],
+  "Smok · Duma": [
+    "1d10",
+    [
+      "Their personal style",
+      "Their physical strength",
+      "Their home",
+      "Their lineage",
+      "Their knowledge",
+      "Their accomplishments",
+      "Their charisma",
+      "Their material possessions",
+      "Their resiliency",
+      "Their skills"
+    ]
+  ],
+  "Smok · Nienawiść": [
+    "1d10",
+    [
+      "Arrogance",
+      "Society",
+      "Feisty prey",
+      "Unchallenging prey",
+      "Humans",
+      "Magic",
+      "Disruptions to their lair",
+      "A specific elder race",
+      "Being harmed or slighted",
+      "A certain type of monster"
+    ]
+  ],
+  "Smok · Skarb": [
+    "1d10",
+    [
+      "Gemstones & Gold",
+      "Weapons & Armor",
+      "Gemstones & Gold",
+      "Pelts & Hunting Trophies",
+      "Gemstones & Gold",
+      "Magic Paraphernalia",
+      "Gemstones & Gold",
+      "Historical Records & Tomes",
+      "Gemstones & Gold",
+      "Regal Statuary & Furniture"
+    ]
+  ],
+  "Smok · Wydarzenie": [
+    "1d10",
+    [
+      "Gained Fame or Infamy This Dragon’s actions gained it great fame or infamy across the Continent. They may have helped a besiege army or perhaps they burned a city to the ground. They gain +5 Reputation.",
+      "Found an Ancient Ruin This Dragon discovered an ancient ruin to make its lair in. This lair is riddled with networks of hallways made by it’s original inhabitants and is guarded by a golem, that the Dragon has learned to command.",
+      "Became the Secret Patron of a Cult This Dragon has gathered a small cult of followers who are loyal to a fault and believe the Dragon will grant them power. This Dragon has 20 cultists (Choose between any Humanoids)who follow its orders and will risk their lives.",
+      "Collected a Relic This Dragon came across a relic item in their travels and added it to their horde. This relic is the prized possession of the Dragon but it may lone it to any patrons or allies it may have who can use the relic.",
+      "Made Life-Long Enemies with a Human Noble Family This Dragon managed to make enemies with a human noble family at some point in it’s life. This has lead to a feud between the Dragon and the noble’s family that has lasted generations. The Noble’s family are always harrying the Dragon.",
+      "Their Horde was Stolen This Dragon’s horde was stolen by someone and they are searching for it. The culprit may have been another dragon, it may have been mercenaries, or any number of other options. Either way this Dragon is hunting for it’s lost horde.",
+      "Coexisted with a Village This Dragon came to coexist with a nearby village or other settlement. The settlement respects the Dragon and likes having it nearby. They may be in a symbiotic relationship with the Dragon. They are invested in helping the Dragon.",
+      "Migrated This Dragon once lived in another lair somewhere else in the world. Something caused them to migrate to their current lair but their previous lair is still hidden away where they can return to it.",
+      "Raided a Major City This Dragon raided a major city on the Continent and stole thousands of crowns worth of treasure. Their name has gone down in the history of the Continent as a terrible monster. This Dragon gain +8 Reputation.",
+      "Had a Child This Dragon has a child that they either raised or are currently raising. Depending on your choice, this Dragon either has an adult child who they are in contact with or they have a young dragon in their lair at the moment."
+    ]
+  ],
+  "Smok · Zainteresowania": [
+    "1d10",
+    [
+      "Keeping Pets This Dragon enjoys keeping pets and has a small (1d6) group of pets (beasts) in its lair that follow its commands.",
+      "People Watching This Dragon enjoys watching the comings and goings of settlements near it’s lair. They have two friends who live nearby.",
+      "Linguistics This Dragon enjoys studying linguistics and learning new languages. They gain +3 points in all languages.",
+      "Military History This Dragon enjoys studying military history and watching great battles. They gain +4 to Tactics.",
+      "Banking This Dragon is deeply involved in the local banks. They have many debtors who will do anything to pay off their debts.",
+      "Traveling This Dragon enjoys traveling and has see nearly every part of the map. They gain +6 points in the Well Traveled ability.",
+      "Numismatics This Dragon collects coins from all countries, regions, and races. They have a collection of coins",
+      "Magical Study This Dragon enjoys studying magical theory and places of power. They gain +6 points in the Magic Training ability.",
+      "Hunting This Dragon enjoys hunting for sport in the wild near their lair. They gain +6 points in the Practiced Paranoia ability.",
+      "Debating Travelers This Dragon enjoys debating with travelers and lecturing explorers. They gain +4 to Resist Coercion."
+    ]
+  ],
+  "Smok · Styl walki": [
+    "1d10",
+    [
+      "Fire From Afar This Dragon prefers to stay at a distance or in the air and use it’s breath weapon to kill attackers.",
+      "Fire From Afar This Dragon prefers to stay at a distance or in the air and use it’s breath weapon to kill attackers.",
+      "Swooping Strikes This Dragon likes to stay airborn but fly down and attack before retuning to the sky.",
+      "Swooping Strikes This Dragon likes to stay airborn but fly down and attack before retuning to the sky.",
+      "Languid Fighter This Dragon doesn’t like to engage in combat directly and hates to be hurt. If seriously hurt, it will stay at a distance.",
+      "Languid Fighter This Dragon doesn’t like to engage in combat directly and hates to be hurt. If seriously hurt, it will stay at a distance.",
+      "Collateral Damage This Dragon enjoys destroying the surrounding area, trying to collapse buildings on enemies and make difficult terrain.",
+      "Collateral Damage This Dragon enjoys destroying the surrounding area, trying to collapse buildings on enemies and make difficult terrain.",
+      "Claws & Fangs This Dragon likes to get into melee combat and attack with its Claw Slash and Bite attacks.",
+      "Claws & Fangs This Dragon likes to get into melee combat and attack with its Claw Slash and Bite attacks."
+    ]
+  ],
+  "Wampir wyższy · Wychowanie": [
+    "1d10",
+    [
+      "This Vampire grew up far from human society and among non-humans. They have interacted with elves more than humans and their “human” form look more elven.",
+      "This Vampire grew up hunting non-vampires and rarely attempting to blend in, giving them a palpable predatory aura. They likely have a hard time thinking of non-vampires as anything but prey.",
+      "This Vampire grew up in a human society and follows the local styles and mannerisms. They are full integrated into the local society and may even live as a normal civilian among the other citizens of a city.",
+      "This Vampire grew up in a human society and follows the local styles and mannerisms. They are full integrated into the local society and may even live as a normal civilian among the other citizens of a city.",
+      "This Vampire grew up in a human society and follows the local styles and mannerisms. They are full integrated into the local society and may even live as a normal civilian among the other citizens of a city.",
+      "This Vampire grew up among other vampires and rarely dealt with non-vampires causing them to be aloof to non-vampires. They are more concerned with vampire society than the plights of non-vampires.",
+      "This Vampire grew up among other vampires and rarely dealt with non-vampires causing them to be aloof to non-vampires. They are more concerned with vampire society than the plights of non-vampires.",
+      "This Vampire grew up among other vampires and rarely dealt with non-vampires causing them to be aloof to non-vampires. They are more concerned with vampire society than the plights of non-vampires.",
+      "This Vampire grew up outcast from Vampire society and barred from any territories claimed by the higher vampire Tribes. They have lived on the move giving them a bedraggled look.",
+      "This Vampire grew up among royalty, either in vampire society or non-vampire society. They wear fine clothing and appreciate jewelery and finery."
+    ]
+  ],
+  "Wampir wyższy · Wiek": [
+    "1d10",
+    [
+      "Young This Vampire is a few decades old and has had 1 major life event. They have 5 Pick Up Skill Points to spend.",
+      "Young This Vampire is a few decades old and has had 1 major life event. They have 5 Pick Up Skill Points to spend.",
+      "Young Adult This Vampire is a few centuries old and has had 3 major life events. They have 15 Pick Up Skill Points to spend.",
+      "Young Adult This Vampire is a few centuries old and has had 3 major life events. They have 15 Pick Up Skill Points to spend.",
+      "Young Adult This Vampire is a few centuries old and has had 3 major life events. They have 15 Pick Up Skill Points to spend.",
+      "Adult This Vampire is a several centuries old and has had 5 major life events. They have 25 Pick Up Skill Points to spend.",
+      "Adult This Vampire is a several centuries old and has had 5 major life events. They have 25 Pick Up Skill Points to spend.",
+      "Adult This Vampire is a several centuries old and has had 5 major life events. They have 25 Pick Up Skill Points to spend.",
+      "Adult This Vampire is a several centuries old and has had 5 major life events. They have 25 Pick Up Skill Points to spend.",
+      "Adult This Vampire is a several centuries old and has had 5 major life events. They have 25 Pick Up Skill Points to spend."
+    ]
+  ],
+  "Wampir wyższy · Zdolność": [
+    "1d10",
+    [
+      "Command Vampires The Vampire can use its action to command up to 10 vampires within 20m of them. These vampires will follow the higher vampire’s orders to the letter as best they can. If the order would get the lesser vampire killed, they are able to roll a Resist Magic check at a DC:25. If they fail, they carry out the command.",
+      "Magical Talent This Vampire can cast a single spell. They gain a Base Spellcasting of 16, a Vigor Threshold of 15 and access to 1 Journeyman Mage Spell. This Vampire cannot learn new magic.",
+      "Cause Nightmares The Vampire can take its action to instill terrible nightmares in a target they can see within 10m. The target must beat a DC:25 Resist Magic check or be affected. These nightmares seem just like real life to the target and the Vampire can control the nightmare and view what the target does in the nightmare. The next morning the target regains half the Hit Points they would have normally and doesn’t regain any Stamina.",
+      "Drain Lifeforce The Vampire can use an action to drain the vitality of a target by rolling at a base 20 against a target they are grappling. If the target fails to beat this roll with Resist Magic the vampire drains 3d10 Stamina from the target and regenerate that amount of Stamina.",
+      "Summon Ravens The Vampire can use its action to summon 2d6 ravens that will fight for it to the death. These ravens act on the vampire’s turn and use the bird stat block.",
+      "Psychic Pulse The Vampire can use a full round to create a psychic pulse. Anyone within 6m of the vampire must make a DC:25 Resist Magic check or be staggered for 2d6 rounds and takes a -3 to Awareness due to their vision doubling and shifting. If a target who is staggered by the vampire’s Psychic Pulse fails to defend against another Psychic Pulse they are stunned.",
+      "Blood Rage The Vampire can enter a blood rage as a free action. While in this blood rage (which lasts until the Vampire chooses to exit it by taking a full turn to calm down), the Vampire is immune to charm and resistant to stun but must attack anything nearby.",
+      "Summon Fog The Vampire can use its action to summon a deep, dark fog. This wave of fog fills an area (with a 30m radius) initially centered on the vampire. Anyone (save for the vampire) in this fog is unable to see anything that is farther than 4m from them. By spending an action, the vampire can move the fog 10m. This fog lasts 24 hours or until the vampire uses an action to dismiss it. A Mage can attempt to dispel this fog, by spending 10 STA points and taking an action to roll a Spellcasting check (DC:25).",
+      "Mimic Voice The Vampire can mimic the voice of anyone it has heard in the last 24 hours. It can mimic the vocal patterns of a person as long as it heard the person speak a full sentence. The vampire can say anything in that voice and anyone hearing it must make a DC:25 Resist Coercion check or be convinced. If a person has never met the person the vampire is mimicking, they cannot roll Resist Coercion.",
+      "Weave Illusions The Vampire can use its action to create an illusion within 30m of themselves. This illusion can be incredibly detailed and show anything the vampire chooses to depict. No matter what is depicted, it is still an illusion and cannot interact with anything. The illusion has no sound, smell, or feel. If a creature sees the vampire’s illusion they can choose to make an Awareness check (DC:25) to realize it is an illusion."
+    ]
+  ],
+  "Wampir wyższy · Osobowość": [
+    "1d10",
+    [
+      "Secretive",
+      "Rebellious",
+      "Violent",
+      "Idealistic",
+      "Contemplative",
+      "Stern",
+      "Deceptive",
+      "Friendly",
+      "Arrogant",
+      "Nervous"
+    ]
+  ],
+  "Wampir wyższy · Duma": [
+    "1d10",
+    [
+      "Their personal style",
+      "Their physical strength",
+      "Their home",
+      "Their lineage",
+      "Their knowledge",
+      "Their accomplishments",
+      "Their charisma",
+      "Their material possessions",
+      "Their resiliency",
+      "Their skills"
+    ]
+  ],
+  "Wampir wyższy · Nienawiść": [
+    "1d10",
+    [
+      "Arrogance",
+      "Society",
+      "Feisty Prey",
+      "Unchallenging prey",
+      "Humans",
+      "Magic",
+      "False Vampire Lore",
+      "A specific elder race",
+      "Being harmed or slighted",
+      "People who hurt their friends."
+    ]
+  ],
+  "Wampir wyższy · Stosunek do krwi": [
+    "1d10",
+    [
+      "Abstaining from blood",
+      "Has to be convinced to drink",
+      "Drinks once or twice a week",
+      "Social Drinker",
+      "Social Drinker",
+      "Social Drinker",
+      "Social Drinker",
+      "Drinks a bit too heavily at parties",
+      "Drinks every night",
+      "Blood Addicted"
+    ]
+  ],
+  "Wampir wyższy · Wydarzenie": [
+    "1d10",
+    [
+      "Adopted a Child This Vampire recently adopted a child that they are currently raising. They genuinely care about this child and will go out of their way to protect them. This vampire may even risk their life for this child.",
+      "Has a Romance Outside their Species This Vampire is in a committed affair with someone outside of their species. This person is dear to the vampire and is in fairly constant contact with them. The Vampire tries to visit them often and would risk their life for them.",
+      "Made a Lifelong Enemy in Vampire Society This Vampire did something to earn the ire of another higher vampire in their society. The rules of higher vampire society have kept this conflict from coming to violence but only barely.",
+      "Fought a Witcher This Vampire has fought witchers before and they know their tricks. Over years of careful training, they have built up an immunity to Black Blood Potion and are no longer affected by it.",
+      "Keeps a Monster as a “Pet” This Vampire keeps one Feral, Medium-Threat monster or 3 Feral Easy-Threat monsters as a pets in its lair. This monster has been trained extensively and follows the vampire’s orders. They will not fight to the death for the Vampire.",
+      "Was “Killed” This Vampire torn apart or burned down to slag. They had to regenerate over many years. The years of silent darkness have driven this vampire to avoid death at all cost. This Vampire regenerates twice as fast when below zero health points.",
+      "Went on a Bender This Vampire succumbed to their desire for blood and went on a bender, draining tens of civilians and wiping out a village. They’re actions brought more scrutiny on other Higher Vampires. They have -3 Reputation with Higher Vampires.",
+      "Gained Fame or Infamy Something this Vampire did gained them fame or infamy across the Continent. This reputation may be as a vampire or people who hear of these deeds may think the vampire is a human or elf. They gain +5 Reputation.",
+      "Leads a Cabal This Vampire has rallied a small group of non-vampires around there cause (whatever that cause may be). The followers of this cause (30 Humanoids) may or may not know that this vampire is a vampire.",
+      "Knighted for Their Actions This Vampire, under their guise as a human, was honored for some action they took on behalf of the local ruler. They gain +5 Reputation and are considered a knight in the realm surrounding their lair."
+    ]
+  ],
+  "Wampir wyższy · Zainteresowania": [
+    "1d10",
+    [
+      "Commerce This vampire runs a business and enjoys participating in the local commerce. They make 200 crowns every week.",
+      "Alchemy This vampire is skilled in alchemy and maintains an alchemy lab with 5 formulae that grants a +3 to their Alchemy checks.",
+      "Art This vampire is a consummate artist and enjoys creating art for galleries. They have a workshop that grants +3 Fine Arts.",
+      "Solving Mysteries This vampire enjoys puzzles and solving local mysteries. They have 3 close friends within the local guard.",
+      "“Farming” This vampire practices the age-old-art of farming. They have a farm hidden away with 30 humans they can feed on.",
+      "Gambling This vampire lives for the thrill of gambling and they have many debtors throughout the area who owe them favors.",
+      "Sailing This vampire enjoys sailing the open sea or the rivers of the Continent. They own a sailing ship and has a crew.",
+      "Riding This vampire races horses in their spare time and has become a great racer. They have a horse with a racing saddle.",
+      "Brewing This vampire owns a vineyard that produces the appropriate type of alcohol and earns them 600 crowns per month.",
+      "Physical Fitness This vampire is devoted to its physical health, training its body extensively. They gain +10 Health Points."
+    ]
+  ],
+  "Wampir wyższy · Styl walki": [
+    "1d6",
+    [
+      "Hunter This Vampire prefers stalking their target and hunt them with a ranged weapon. They treat combat as more of a sport.",
+      "Elegant This Vampire likes to show off as they fight. They try to perform special attacks like disarming, tripping, and grappling.",
+      "Berserker This Vampire is vicious when it fights, trying to close immediately with one target and tear it to shreds with their claws.",
+      "Subterfuge This Vampire prefers to poison its target, take their friends hostage, or undermine to get what they want.",
+      "Assassin This Vampire prefers to assassinate their target by waiting for an opportunity and they attacking from the shadows.",
+      "Blood Starved This Vampire feels a powerful need to drink blood when they see their target bleed. They prefers to bite their target."
+    ]
+  ],
+  "Utrata kontroli · pojazd": [
+    "1d6",
+    [
+      "Skid or Slew: No other results.",
+      "Skid or Slew: No other results.",
+      "Major Skid: Slide 1d10x2 meters sideways in the direction of travel. If you hit an object, use the Charging rules to see what damage is done to your vehicle and the object.",
+      "Major Skid: Slide 1d10x2 meters sideways in the direction of travel. If you hit an object, use the Charging rules to see what damage is done to your vehicle and the object.",
+      "Rolled the Vehicle: Your vehicle skids 1d10x3 meters sideways in the direction of travel and rolls. In a land vehicle, you, the vehicle, and the animals pulling it take 5d6 damage. In a water vehicle, you have capsized and are trapped underwater until you make a DC:12 Athletics check to swim out and up.",
+      "Rolled the Vehicle: Your vehicle skids 1d10x3 meters sideways in the direction of travel and rolls. In a land vehicle, you, the vehicle, and the animals pulling it take 5d6 damage. In a water vehicle, you have capsized and are trapped underwater until you make a DC:12 Athletics check to swim out and up."
+    ]
+  ],
+  "Utrata kontroli · wierzchowiec i jeździec": [
+    "1d10",
+    [
+      "Tack Dropped: The reins slip out of your hands. You are now at a -1 to Control checks until you grab them again, which requires a turn. · Refusal: Your mount simply doesn’t to do what you want it to do. You must make another Control check next round.",
+      "Tack Dropped: The reins slip out of your hands. You are now at a -1 to Control checks until you grab them again, which requires a turn. · Refusal: Your mount simply doesn’t to do what you want it to do. You must make another Control check next round.",
+      "Tack Dropped: The reins slip out of your hands. You are now at a -1 to Control checks until you grab them again, which requires a turn. · Refusal: Your mount simply doesn’t to do what you want it to do. You must make another Control check next round.",
+      "Bucked: Your mount bucks. Make a DC:15 Athletics check. You must succeed to stay in the saddle. · Spooked: Your mount startles and rears. You must make an Athletics check (DC:16) to stay on its back and an Animal Handling check (DC:18) to calm it down before you can keep riding.",
+      "Bucked: Your mount bucks. Make a DC:18 Athletics check. You must succeed to stay in the saddle. If you fall you are considered prone. · Stumble: Your mount stumbles and must make a DC:14 Athletics check to stay standing.",
+      "Bucked: Your mount bucks. Make a DC:20 Athletics check. You must succeed to stay in the saddle. If you fall you are considered prone. · Stumble: Your mount stumbles and must make a DC:18 Athletics check to stay standing.",
+      "Bucked: Your mount bucks. Make a DC:25 Athletics check. You must succeed to stay in the saddle. If you fall you are considered prone. · Trip: Your mount trips and must make a DC:15 Athletics check or fall and take 1d10 points of damage to one randomly rolled leg. Roll 1d10. 1-3: Front Lef , 4-6: Front Right, 7-8: Back Lef , 9-10: Back Right.",
+      "Thrown: You have been thrown from your mount. Roll 1d6/2 to see how many meters you fl y. If you land without hitting anything, roll location and take 1d6 damage to that location. If you hit something along the way, roll location and then take a number of d6 damage equal to the number of meters you would have fl own. If you hit a living thing, it takes this damage as well. · Trip: Your mount trips and must make a DC:20 Athletics check or fall and take 2d10 points of damage to one randomly rolled leg. Roll 1d10. 1-3: Front Lef , 4-6: Front Right, 7-8: Back Lef , 9-10: Back Right.",
+      "Thrown: You have been thrown from your mount. Roll 1d6 to see how many meters you fl y. If you land without hitting anything, roll location and take 1d6 damage to that location. If you hit something along the way, roll location and then take a number of d6 damage equal to the number of meters you would have fl own. If you hit a living thing, it takes this damage as well. · Fall: Your mount falls over. If you are on it or within a meter of it, make a DC:18 Athletics check to avoid being landed on. If you fail, your mount falls on you. Roll a random location to see what part of you falls under the horse, then take 2d10 damage to that location. Your horse takes this as torso damage. Af er this you are trapped under your mount. You can attempt a Control check the next turn to get it off of you.",
+      "Thrown: You have been thrown from your mount. Roll 1d10 to see how many meters you fl y. If you land without hitting anything, roll location and take 1d6 damage to that location. If you hit something along the way, roll location and then take a number of d6 damage equal to the number of meters you would have fl own. If you hit a living thing, it takes this damage as well. · Faint: Your mount faints from the sheer stress of the situation. If you are on it or within a meter of it, make a DC:18 Athletics check to avoid being landed on. If you fail, your mount falls on you. Roll a random location to see what part of you falls under the horse and take 2d10 damage to that location. Your horse takes this as torso damage. Af er this you are trapped under your mount. Your mount must make a Stun save each round to come to."
+    ]
+  ],
+  "Brama · Nowicjusz": [
+    "1d10",
+    [
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2, or 3.",
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2, or 3.",
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2, or 3.",
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2, or 3.",
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2, or 3.",
+      "Uninvited Guests You have attracted an unknown spirit from beyond. It is too weak to attack you or possess you, but it refuses to leave. Tihs spirit remains in your vicinity, mimicking the efefct of a single Hex (of the Game Master’s choice). You cannot remove this Hex by the standard means. Instead, you must kill or banish this specter. Tihs can be done by summoning the spirit with a Seance (which does not require blood from a relative) and killing it or convincing it to leave. You can be afefcted by multiple Uninvited Guests at once.",
+      "Uninvited Guests You have attracted an unknown spirit from beyond. It is too weak to attack you or possess you, but it refuses to leave. Tihs spirit remains in your vicinity, mimicking the efefct of a single Hex (of the Game Master’s choice). You cannot remove this Hex by the standard means. Instead, you must kill or banish this specter. Tihs can be done by summoning the spirit with a Seance (which does not require blood from a relative) and killing it or convincing it to leave. You can be afefcted by multiple Uninvited Guests at once.",
+      "Uninvited Guests You have attracted an unknown spirit from beyond. It is too weak to attack you or possess you, but it refuses to leave. Tihs spirit remains in your vicinity, mimicking the efefct of a single Hex (of the Game Master’s choice). You cannot remove this Hex by the standard means. Instead, you must kill or banish this specter. Tihs can be done by summoning the spirit with a Seance (which does not require blood from a relative) and killing it or convincing it to leave. You can be afefcted by multiple Uninvited Guests at once.",
+      "Uninvited Guests You have attracted an unknown spirit from beyond. It is too weak to attack you or possess you, but it refuses to leave. Tihs spirit remains in your vicinity, mimicking the efefct of a single Hex (of the Game Master’s choice). You cannot remove this Hex by the standard means. Instead, you must kill or banish this specter. Tihs can be done by summoning the spirit with a Seance (which does not require blood from a relative) and killing it or convincing it to leave. You can be afefcted by multiple Uninvited Guests at once.",
+      "Host of Specters Immediately upon rolling this result, 1d6 Wraiths are summoned within 5m of the caster. Tehse wraiths are violent and cannot be reasoned with. They will attack the closest target and will fight to the death."
+    ]
+  ],
+  "Brama · Czeladnik": [
+    "1d10",
+    [
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a bonus +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2 or 3.",
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a bonus +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2 or 3.",
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a bonus +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2 or 3.",
+      "Uninvited Guests You have attracted an unknown spirit from beyond. It is too weak to attack you or possess you, but it refuses to leave. Tihs spirit remains in your vicinity, mimicking the efefct of a single Hex (of the Game Master’s choice). You cannot remove this Hex by the standard means. Instead, you must kill or banish this specter. Tihs can be done by summoning the spirit with a Seance (which does not require blood from a relative) and killing it or convincing it to leave. You can be afefcted by multiple Uninvited Guests at once.",
+      "Uninvited Guests You have attracted an unknown spirit from beyond. It is too weak to attack you or possess you, but it refuses to leave. Tihs spirit remains in your vicinity, mimicking the efefct of a single Hex (of the Game Master’s choice). You cannot remove this Hex by the standard means. Instead, you must kill or banish this specter. Tihs can be done by summoning the spirit with a Seance (which does not require blood from a relative) and killing it or convincing it to leave. You can be afefcted by multiple Uninvited Guests at once.",
+      "Uninvited Guests You have attracted an unknown spirit from beyond. It is too weak to attack you or possess you, but it refuses to leave. Tihs spirit remains in your vicinity, mimicking the efefct of a single Hex (of the Game Master’s choice). You cannot remove this Hex by the standard means. Instead, you must kill or banish this specter. Tihs can be done by summoning the spirit with a Seance (which does not require blood from a relative) and killing it or convincing it to leave. You can be afefcted by multiple Uninvited Guests at once.",
+      "Host of Specters Immediately upon rolling this result, 1d6 Wraiths are summoned within 5m of the caster. Tehse wraiths are violent and cannot be reasoned with. They will attack the closest target and will fight to the death.",
+      "Host of Specters Immediately upon rolling this result, 1d6 Wraiths are summoned within 5m of the caster. Tehse wraiths are violent and cannot be reasoned with. They will attack the closest target and will fight to the death.",
+      "Tainted Ground Immediately upon rolling this result, the area where the caster was casting the Necromantic Spell or Ritual is afefcted by a powerful curse known as “The Haunting.” The Game Master may decide what must be done to remove this curse, but it should refelct the danger of the Curse (Core Book, pg.230).",
+      "Tainted Ground Immediately upon rolling this result, the area where the caster was casting the Necromantic Spell or Ritual is afefcted by a powerful curse known as “The Haunting.” The Game Master may decide what must be done to remove this curse, but it should refelct the danger of the Curse (Core Book, pg.230)."
+    ]
+  ],
+  "Brama · Mistrz": [
+    "1d10",
+    [
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a bonus +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2 or 3.",
+      "Gateway You become a gateway for local spirits for 1 day. During this time, you occasionally hear whispers and feel people brushing against you that you cannot see. You gain a bonus +2 bonus to any checks made to perform any necromancy Ritual or Spell. However, you must roll on the Restless Spirit table whenever you roll a 1,2 or 3.",
+      "Uninvited Guests You have attracted an unknown spirit from beyond. It is too weak to attack you or possess you, but it refuses to leave. Tihs spirit remains in your vicinity, mimicking the efefct of a single Hex (of the Game Master’s choice). You cannot remove this Hex by the standard means. Instead, you must kill or banish this specter. Tihs can be done by summoning the spirit with a Seance (which does not require blood from a relative) and killing it or convincing it to leave. You can be afefcted by multiple Uninvited Guests at once.",
+      "Uninvited Guests You have attracted an unknown spirit from beyond. It is too weak to attack you or possess you, but it refuses to leave. Tihs spirit remains in your vicinity, mimicking the efefct of a single Hex (of the Game Master’s choice). You cannot remove this Hex by the standard means. Instead, you must kill or banish this specter. Tihs can be done by summoning the spirit with a Seance (which does not require blood from a relative) and killing it or convincing it to leave. You can be afefcted by multiple Uninvited Guests at once.",
+      "Host of Specters Immediately upon rolling this result, 1d6 Wraiths are summoned within 5m of the caster. Tehse wraiths are violent and cannot be reasoned with. They will attack the closest target and will fight to the death.",
+      "Host of Specters Immediately upon rolling this result, 1d6 Wraiths are summoned within 5m of the caster. Tehse wraiths are violent and cannot be reasoned with. They will attack the closest target and will fight to the death.",
+      "Tainted Ground Immediately upon rolling this result, the area where the caster was casting the Necromantic Spell or Ritual is afefcted by a powerful curse known as “The Haunting.” The Game Master may decide what must be done to remove this curse, but it should refelct the danger of the Curse (Core Book, pg.230).",
+      "Tainted Ground Immediately upon rolling this result, the area where the caster was casting the Necromantic Spell or Ritual is afefcted by a powerful curse known as “The Haunting.” The Game Master may decide what must be done to remove this curse, but it should refelct the danger of the Curse (Core Book, pg.230).",
+      "The Penitent Immediately upon rolling this result, a Penitent is summoned within 5m of the caster. The Penitent is bound to the caster and focuses entirely on destroying the caster. Tihs Penitent will return to the caster every night until it is killed or banished, or it kills the caster.",
+      "The Penitent Immediately upon rolling this result, a Penitent is summoned within 5m of the caster. The Penitent is bound to the caster and focuses entirely on destroying the caster. Tihs Penitent will return to the caster every night until it is killed or banished, or it kills the caster."
+    ]
+  ],
+  "A Book of Tales · Świątynia": [
+    "1d6",
+    [
+      "The Nightmare",
+      "The Nightmare",
+      "The Pesta’s Kiss",
+      "The Pesta’s Kiss",
+      "The Pesta’s Kiss",
+      "The Pesta’s Kiss"
+    ]
+  ],
+  "A Book of Tales · Broń improwizowana": [
+    "1d6",
+    [
+      "Cheese Knife · P · 1d6 to Torso",
+      "Steak Knife · P · 2d6 to Torso Armor Piercing",
+      "Plate · B · 1d6 to Head (Bleeding 50%)",
+      "Wine Glass · P · 2d6 to Legs (Bleeding 100%)",
+      "Chateau de Conrad Cabernet · B · 2d6 to Head (Bleeding 50%)(Stun -2)",
+      "Chair · B · 4d6 to Torso(Stun -2)"
+    ]
+  ],
+  "A Book of Tales · Poślizg": [
+    "1d6",
+    [
+      "Skid: Slide 1d6 meters sideways in the direction of travel. If you hit an object, you stop.",
+      "Skid: Slide 1d6 meters sideways in the direction of travel. If you hit an object, you stop.",
+      "Stumble: You stumble. Make a DC:15 Athletics check to stay standing. If you fall you are prone.",
+      "Stumble: You stumble. Make a DC:15 Athletics check to stay standing. If you fall you are prone.",
+      "Stumble: You stumble. Make a DC:20 Athletics check to stay standing. If you fall you are prone.",
+      "Stumble: You stumble. Make a DC:20 Athletics check to stay standing. If you fall you are prone."
+    ]
+  ],
+  "Trafienie · Człowiek": [
+    "1d10",
+    [
+      "Head · -6 · x3",
+      "Torso · -1 · x1",
+      "Torso · -1 · x1",
+      "Torso · -1 · x1",
+      "R. Arm · -3 · x1/2",
+      "L. Arm · -3 · x1/2",
+      "R. Leg · -2 · x1/2",
+      "R. Leg · -2 · x1/2",
+      "L. Leg · -2 · x1/2",
+      "L. Leg · -2 · x1/2"
+    ]
+  ],
+  "Trafienie · Potwór": [
+    "1d10",
+    [
+      "Head · -6 · x3",
+      "Torso · -1 · x1",
+      "Torso · -1 · x1",
+      "Torso · -1 · x1",
+      "Torso · -1 · x1",
+      "R. Limb · -3 · x1/2",
+      "R. Limb · -3 · x1/2",
+      "L. Limb · -3 · x1/2",
+      "L. Limb · -3 · x1/2",
+      "Tail or Wing · -2 · x1/2"
+    ]
+  ],
+  "Losowe przedmioty · Zwyczajne": [
+    "1d100",
+    [
+      "Partially used journal",
+      "Partially used journal",
+      "Partially used journal",
+      "Wrapped turkey leg",
+      "Wrapped turkey leg",
+      "Wrapped turkey leg",
+      "Locket",
+      "Locket",
+      "Locket",
+      "Hand mirror",
+      "Hand mirror",
+      "Hand mirror",
+      "Instrument",
+      "Instrument",
+      "Instrument",
+      "Guild badge",
+      "Guild badge",
+      "Guild badge",
+      "T ieves tools",
+      "T ieves tools",
+      "T ieves tools",
+      "Pelt of some kind",
+      "Pelt of some kind",
+      "Pelt of some kind",
+      "Random book",
+      "Random book",
+      "Random book",
+      "Waterskin",
+      "Waterskin",
+      "Waterskin",
+      "Silver ring",
+      "Silver ring",
+      "Silver ring",
+      "Manacles",
+      "Manacles",
+      "Manacles",
+      "Bedroll",
+      "Bedroll",
+      "Bedroll",
+      "Dice",
+      "Dice",
+      "Dice",
+      "Business ledger",
+      "Business ledger",
+      "Business ledger",
+      "Cheap wine",
+      "Cheap wine",
+      "Cheap wine",
+      "Map of the area",
+      "Map of the area",
+      "Map of the area",
+      "Flask of spirits",
+      "Flask of spirits",
+      "Flask of spirits",
+      "Lucky charm of some form",
+      "Lucky charm of some form",
+      "Lucky charm of some form",
+      "Gwent deck",
+      "Gwent deck",
+      "Gwent deck",
+      "Tent",
+      "Tent",
+      "Tent",
+      "Sketch of a person",
+      "Sketch of a person",
+      "Sketch of a person",
+      "Soap",
+      "Soap",
+      "Soap",
+      "Holy symbol",
+      "Holy symbol",
+      "Holy symbol",
+      "Flint & steel",
+      "Flint & steel",
+      "Flint & steel",
+      "Whistle",
+      "Whistle",
+      "Whistle",
+      "Sun stone",
+      "Sun stone",
+      "Sun stone",
+      "Shopping list",
+      "Shopping list",
+      "Shopping list",
+      "1 Unit of feathers",
+      "1 Unit of feathers",
+      "1 Unit of feathers",
+      "Dried meat or salted fi sh",
+      "Dried meat or salted fi sh",
+      "Dried meat or salted fi sh",
+      "Pouch of spices",
+      "Pouch of spices",
+      "Pouch of spices",
+      "Empty vial",
+      "Empty vial",
+      "Empty vial",
+      "Chalk",
+      "Chalk",
+      "Chalk",
+      "Chalk"
+    ]
+  ],
+  "Losowe przedmioty · Dziwne": [
+    "1d100",
+    [
+      "Strange statuette",
+      "Strange statuette",
+      "Strange statuette",
+      "Fingernail shavings",
+      "Fingernail shavings",
+      "Fingernail shavings",
+      "Pot of ashes",
+      "Pot of ashes",
+      "Pot of ashes",
+      "Choke collar",
+      "Choke collar",
+      "Choke collar",
+      "Taxidermied mouse",
+      "Taxidermied mouse",
+      "Taxidermied mouse",
+      "Lock of hair",
+      "Lock of hair",
+      "Lock of hair",
+      "Strange letter",
+      "Strange letter",
+      "Strange letter",
+      "Instructions for a trade",
+      "Instructions for a trade",
+      "Instructions for a trade",
+      "Fragment of stone",
+      "Fragment of stone",
+      "Fragment of stone",
+      "Pocket full of gravel",
+      "Pocket full of gravel",
+      "Pocket full of gravel",
+      "Scribbled fortunes",
+      "Scribbled fortunes",
+      "Scribbled fortunes",
+      "Ball of clay",
+      "Ball of clay",
+      "Ball of clay",
+      "Folk remedy for something",
+      "Folk remedy for something",
+      "Folk remedy for something",
+      "Mechanical piece",
+      "Mechanical piece",
+      "Mechanical piece",
+      "Scrimshawed bone",
+      "Scrimshawed bone",
+      "Scrimshawed bone",
+      "Ladies’ underwear",
+      "Ladies’ underwear",
+      "Ladies’ underwear",
+      "Strange dried meat",
+      "Strange dried meat",
+      "Strange dried meat",
+      "Blackmail material",
+      "Blackmail material",
+      "Blackmail material",
+      "Marital aids",
+      "Marital aids",
+      "Marital aids",
+      "Odd dream journal",
+      "Odd dream journal",
+      "Odd dream journal",
+      "Fish bones",
+      "Fish bones",
+      "Fish bones",
+      "Note with one number",
+      "Note with one number",
+      "Note with one number",
+      "Tooth",
+      "Tooth",
+      "Tooth",
+      "Worn out shoe",
+      "Worn out shoe",
+      "Worn out shoe",
+      "Reins",
+      "Reins",
+      "Reins",
+      "List of people",
+      "List of people",
+      "List of people",
+      "Five iron nails",
+      "Five iron nails",
+      "Five iron nails",
+      "Strange sea shells",
+      "Strange sea shells",
+      "Strange sea shells",
+      "Strange poetry",
+      "Strange poetry",
+      "Strange poetry",
+      "Extremely mouldy bread",
+      "Extremely mouldy bread",
+      "Extremely mouldy bread",
+      "Unknown key",
+      "Unknown key",
+      "Unknown key",
+      "Paper with lipstick marks",
+      "Paper with lipstick marks",
+      "Paper with lipstick marks",
+      "Arrowhead",
+      "Arrowhead",
+      "Arrowhead",
+      "Arrowhead"
+    ]
+  ],
+  "Losowe przedmioty · Okultystyczne": [
+    "1d100",
+    [
+      "Black magic doll",
+      "Black magic doll",
+      "Black magic doll",
+      "Strange mask",
+      "Strange mask",
+      "Strange mask",
+      "Strange circlet",
+      "Strange circlet",
+      "Strange circlet",
+      "Elf ear",
+      "Elf ear",
+      "Elf ear",
+      "Wooden stake with runes",
+      "Wooden stake with runes",
+      "Wooden stake with runes",
+      "Book bound in skin",
+      "Book bound in skin",
+      "Book bound in skin",
+      "Monster part (GM’s choice)",
+      "Monster part (GM’s choice)",
+      "Monster part (GM’s choice)",
+      "Unit of glowing ore",
+      "Unit of glowing ore",
+      "Unit of glowing ore",
+      "Hallucinogenic fungus",
+      "Hallucinogenic fungus",
+      "Hallucinogenic fungus",
+      "Preserved organ in a jar",
+      "Preserved organ in a jar",
+      "Preserved organ in a jar",
+      "Vial of blood",
+      "Vial of blood",
+      "Vial of blood",
+      "Records of black magic",
+      "Records of black magic",
+      "Records of black magic",
+      "Bloody hand",
+      "Bloody hand",
+      "Bloody hand",
+      "Bag of teeth",
+      "Bag of teeth",
+      "Bag of teeth",
+      "Monster skull",
+      "Monster skull",
+      "Monster skull",
+      "Notes about the players",
+      "Notes about the players",
+      "Notes about the players",
+      "Map to an unknown place",
+      "Map to an unknown place",
+      "Map to an unknown place",
+      "Dead bird",
+      "Dead bird",
+      "Dead bird",
+      "Feverish sketches",
+      "Feverish sketches",
+      "Feverish sketches",
+      "Insane notes",
+      "Insane notes",
+      "Insane notes",
+      "Illegible scroll",
+      "Illegible scroll",
+      "Illegible scroll",
+      "Symbol written in blood",
+      "Symbol written in blood",
+      "Symbol written in blood",
+      "Strange jade statuette",
+      "Strange jade statuette",
+      "Strange jade statuette",
+      "A lock of blonde hair",
+      "A lock of blonde hair",
+      "A lock of blonde hair",
+      "A strange, empty lamp",
+      "A strange, empty lamp",
+      "A strange, empty lamp",
+      "Scrimshawed human bone",
+      "Scrimshawed human bone",
+      "Scrimshawed human bone",
+      "Iron shoes",
+      "Iron shoes",
+      "Iron shoes",
+      "Human skull",
+      "Human skull",
+      "Human skull",
+      "Censer full of caked blood",
+      "Censer full of caked blood",
+      "Censer full of caked blood",
+      "Tattooed skin",
+      "Tattooed skin",
+      "Tattooed skin",
+      "Ritual dagger",
+      "Ritual dagger",
+      "Ritual dagger",
+      "Black magic ring",
+      "Black magic ring",
+      "Black magic ring",
+      "Severed tongue",
+      "Severed tongue",
+      "Severed tongue",
+      "Severed tongue"
+    ]
+  ],
+  "Rana krytyczna · Simple": [
+    "2d6",
+    [
+      "Sprained Leg The blow sprained your leg, making it diffi cult to walk and maneuver. You take a -2 to SPD, Dodge/ Escape, and Athletics. · Stabilized — You take a -1 to SPD, Dodge/Escape, and Athletics. · Treated — You take a -1 to SPD.",
+      "Sprained Leg The blow sprained your leg, making it diffi cult to walk and maneuver. You take a -2 to SPD, Dodge/ Escape, and Athletics. · Stabilized — You take a -1 to SPD, Dodge/Escape, and Athletics. · Treated — You take a -1 to SPD.",
+      "Sprained Arm The blow sprained your arm, making it diffi cult to maneuver. You take a -2 to actions that use the arm. · Stabilized — You are at a -1 to actions with that arm. · Treated — You take a -1 to Physique.",
+      "Sprained Arm The blow sprained your arm, making it diffi cult to maneuver. You take a -2 to actions that use the arm. · Stabilized — You are at a -1 to actions with that arm. · Treated — You take a -1 to Physique.",
+      "Foreign Object The blow lodged a piece of clothing or armor in your wound, causing an infection. Your Recovery and Critical Healing are quartered. · Stabilized — Your Recovery & Critical Healing are halved. · Treated — You take a -2 to Recovery and a -1 to your Critical Healing.",
+      "Foreign Object The blow lodged a piece of clothing or armor in your wound, causing an infection. Your Recovery and Critical Healing are quartered. · Stabilized — Your Recovery & Critical Healing are halved. · Treated — You take a -2 to Recovery and a -1 to your Critical Healing.",
+      "Foreign Object The blow lodged a piece of clothing or armor in your wound, causing an infection. Your Recovery and Critical Healing are quartered. · Stabilized — Your Recovery & Critical Healing are halved. · Treated — You take a -2 to Recovery and a -1 to your Critical Healing.",
+      "Cracked Ribs The blow cracked your ribs, making it painful to breathe and exert strength. You take a -2 to BODY. T is does not eff ect Health Points. · Stabilized — You are at a -1 to BODY. · Treated — You take a -10 to Encumbrance.",
+      "Cracked Ribs The blow cracked your ribs, making it painful to breathe and exert strength. You take a -2 to BODY. T is does not eff ect Health Points. · Stabilized — You are at a -1 to BODY. · Treated — You take a -10 to Encumbrance.",
+      "Disfi guring Scar The blow mangled your face in some way. You are grotesque and diffi cult to look at. You take a -3 to empathic Verbal Combat (Charisma, Persuasion, Seduction, Deceit, Social Etiquette, and Leadership). · Stabilized — You take a -1 to empathic Verbal Combat. · Treated — You take a -1 to Seduction.",
+      "Cracked Jaw The blow cracked your jaw, making it hard to speak clearly. You are at a -2 to Magical Skills & Verbal Combat (Charisma, Persuasion, Seduction, Leadership, Deceit, Social Etiquette, and Intimidation). · Stabilized — You are at a -1 to Magical Skills & Verbal Combat. · Treated — You are at a -1 to Magical Skills."
+    ]
+  ],
+  "Rana krytyczna · Complex": [
+    "2d6",
+    [
+      "Fractured Leg The blow fractures your leg. You take a -3 to SPD, Dodge/Escape, and Athletics. · Stabilized — You take a -2 to SPD, Dodge/Escape, and Athletics. · Treated — -1 to SPD, Dodge/ Escape, and Athletics.",
+      "Fractured Leg The blow fractures your leg. You take a -3 to SPD, Dodge/Escape, and Athletics. · Stabilized — You take a -2 to SPD, Dodge/Escape, and Athletics. · Treated — -1 to SPD, Dodge/ Escape, and Athletics.",
+      "Fractured Arm The blow fractures your arm. You take a -3 to actions with that arm. · Stabilized — You take a -2 to actions with that arm. · Treated — You take a -1 to actions with that arm.",
+      "Fractured Arm The blow fractures your arm. You take a -3 to actions with that arm. · Stabilized — You take a -2 to actions with that arm. · Treated — You take a -1 to actions with that arm.",
+      "Broken Ribs The blow breaks your ribs, causing immense pain when you bend and strain. Take a -2 to BODY and a -1 to REF and DEX. · Stabilized — You are at a -1 to BODY and REF. · Treated — You are at a -1 to BODY.",
+      "Broken Ribs The blow breaks your ribs, causing immense pain when you bend and strain. Take a -2 to BODY and a -1 to REF and DEX. · Stabilized — You are at a -1 to BODY and REF. · Treated — You are at a -1 to BODY.",
+      "Broken Ribs The blow breaks your ribs, causing immense pain when you bend and strain. Take a -2 to BODY and a -1 to REF and DEX. · Stabilized — You are at a -1 to BODY and REF. · Treated — You are at a -1 to BODY.",
+      "Ruptured Spleen A tear in your spleen begins bleeding profusely, making you woozy. Make a Stun save every 5 rounds. T is wound induces bleeding. · Stabilized — You must make a Stun save every 10 Rounds. · Treated — You take a -2 to Stun.",
+      "Ruptured Spleen A tear in your spleen begins bleeding profusely, making you woozy. Make a Stun save every 5 rounds. T is wound induces bleeding. · Stabilized — You must make a Stun save every 10 Rounds. · Treated — You take a -2 to Stun.",
+      "Lost Teeth The blow knocked out some teeth. Roll 1d10 to see how many teeth are lost. You take a -3 to magical skills and Verbal Combat. · Stabilized — You take a -2 to magical skills and Verbal Combat. · Treated — You take a -1 to magical skills and Verbal Combat.",
+      "Minor Head Wound The blow rattled your brain and caused some internal bleeding. It’s hard to think straight. You take a -1 to INT, WILL, and STUN. · Stabilized — You are at a -1 to INT and WILL. · Treated — You are at a -1 to WILL."
+    ]
+  ],
+  "Rana krytyczna · Difficult": [
+    "2d6",
+    [
+      "Compound Leg Fracture The blow snaps your leg, rendering it useless. Quarter SPD, Dodge/Escape, and Athletics. T is induces bleeding. · Stabilized — Halves SPD, Dodge/ Escape, and Athletics. · Treated — -2 to SPD, Dodge/ Escape, and Athletics.",
+      "Compound Leg Fracture The blow snaps your leg, rendering it useless. Quarter SPD, Dodge/Escape, and Athletics. T is induces bleeding. · Stabilized — Halves SPD, Dodge/ Escape, and Athletics. · Treated — -2 to SPD, Dodge/ Escape, and Athletics.",
+      "Compound Arm Fracture The blow crushes your arm. Bone sticks out of the skin. The arm is rendered useless and you start bleeding. · Stabilized — T at arm is useless. · Treated — T at arm must remain in a sling, but it can hold things.",
+      "Compound Arm Fracture The blow crushes your arm. Bone sticks out of the skin. The arm is rendered useless and you start bleeding. · Stabilized — T at arm is useless. · Treated — T at arm must remain in a sling, but it can hold things.",
+      "Sucking Chest Wound The wound tears your lung, which fi lls your chest with air, crushing organs. You take a -3 to BODY and SPD. You also start suff ocating. · Stabilized — You take a -2 to BODY and SPD. · Treated — You take a -1 to BODY and SPD.",
+      "Sucking Chest Wound The wound tears your lung, which fi lls your chest with air, crushing organs. You take a -3 to BODY and SPD. You also start suff ocating. · Stabilized — You take a -2 to BODY and SPD. · Treated — You take a -1 to BODY and SPD.",
+      "Sucking Chest Wound The wound tears your lung, which fi lls your chest with air, crushing organs. You take a -3 to BODY and SPD. You also start suff ocating. · Stabilized — You take a -2 to BODY and SPD. · Treated — You take a -1 to BODY and SPD.",
+      "Torn Stomach The blow rips your stomach, pouring its contents into your gut. You take a -2 to all actions and take 4 points of acid damage per round. · Stabilized — You take a -2 to all actions. · Treated — You take a -1 to all actions.",
+      "Torn Stomach The blow rips your stomach, pouring its contents into your gut. You take a -2 to all actions and take 4 points of acid damage per round. · Stabilized — You take a -2 to all actions. · Treated — You take a -1 to all actions.",
+      "Concussion The blow caused a minor concussion. Make a Stun save every 1d6 rounds and take a -2 to INT, REF, and DEX. · Stabilized — You take a -1 to INT, REF, and DEX. · Treated — You take a-1 to INT and DEX",
+      "Skull Fracture The blow fractures a part of your skull, weakening your head and causing bleeding. You take a -1 to INT and DEX, and take quadruple damage from head wounds. · Stabilized — Take a -1 to INT and DEX and quadruple damage from head wounds. · Treated — You take quadruple damage from head wounds."
+    ]
+  ],
+  "Rana krytyczna · Deadly": [
+    "2d6",
+    [
+      "Dismembered Leg The blow tears your leg from your body or damages it beyond repair. Quarter your SPD, Dodge/Escape, and Athletics. T is wound begins bleeding. · Stabilized — You quarter your SPD, Dodge/Escape, and Athletics. · Treated — The leg can be replaced with a prosthetic.",
+      "Dismembered Leg The blow tears your leg from your body or damages it beyond repair. Quarter your SPD, Dodge/Escape, and Athletics. T is wound begins bleeding. · Stabilized — You quarter your SPD, Dodge/Escape, and Athletics. · Treated — The leg can be replaced with a prosthetic.",
+      "Dismembered Arm The blow rends your arm from your body or damages it beyond repair. The arm cannot be used and you start bleeding. · Stabilized — T at arm is useless. · Treated — The arm can be replaced with a prosthetic.",
+      "Dismembered Arm The blow rends your arm from your body or damages it beyond repair. The arm cannot be used and you start bleeding. · Stabilized — T at arm is useless. · Treated — The arm can be replaced with a prosthetic.",
+      "Septic Shock The blow damages your intestines, letting waste enter your blood stream. Quarter your Stamina, take a -3 to INT, WILL, REF, and DEX. You are poisoned. · Stabilized — Your Stamina is halved and you take a -1 to INT, WILL, REF, and DEX. · Treated — You take a -5 to Stamina permanently.",
+      "Septic Shock The blow damages your intestines, letting waste enter your blood stream. Quarter your Stamina, take a -3 to INT, WILL, REF, and DEX. You are poisoned. · Stabilized — Your Stamina is halved and you take a -1 to INT, WILL, REF, and DEX. · Treated — You take a -5 to Stamina permanently.",
+      "Septic Shock The blow damages your intestines, letting waste enter your blood stream. Quarter your Stamina, take a -3 to INT, WILL, REF, and DEX. You are poisoned. · Stabilized — Your Stamina is halved and you take a -1 to INT, WILL, REF, and DEX. · Treated — You take a -5 to Stamina permanently.",
+      "Heart Damage The blow damages your heart. Make an immediate Death save. If you survive, the wound is bleeding and you must quarter your Stamina, SPD, and BODY. · Stabilized — You halve your Stamina, SPD, and BODY. · Treated — You take +2 damage per round from bleeding damage permanently",
+      "Heart Damage The blow damages your heart. Make an immediate Death save. If you survive, the wound is bleeding and you must quarter your Stamina, SPD, and BODY. · Stabilized — You halve your Stamina, SPD, and BODY. · Treated — You take +2 damage per round from bleeding damage permanently",
+      "Damaged Eye The blow cuts into or indents your eyeball. You take a -5 to sight-based Awareness and -4 to DEX. T is wound begins bleeding. · Stabilized — You take a -3 to sight-based Awareness and -2 to DEX · Treated — Permanent -1 to sight-based Awareness and DEX.",
+      "Separated Spine/Decapitated The blow either snaps your neck or separates your head from your shoulders. You die immediately. · Stabilized — T is wound cannot be stabilized. · Treated — T is wound cannot be treated."
+    ]
+  ],
+  "Pech · Melee Attack": [
+    "1d10",
+    [
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "Your weapon glances off and you are staggered.",
+      "Your weapon lodges in a nearby object and it takes 1 round to free.",
+      "You damage your weapon severely. Your weapon takes 1d10 points of reliability damage.",
+      "You manage to wound yourself. Roll for location.",
+      "You wound a nearby ally. Roll location on a random ally within range."
+    ]
+  ],
+  "Pech · Armed Defense": [
+    "1d10",
+    [
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "Your weapon takes 1d6 extra points of reliability damage.",
+      "Your weapon is knocked from your hand and fl ies 1d6 meters away in a random direction (see Scatter table).",
+      "You are knocked to the ground. You are now prone and must make a Stun save.",
+      "Your weapon takes 2d6 extra points of reliability damage.",
+      "Your weapon ricochets back and hits you. Roll for location."
+    ]
+  ],
+  "Pech · Ranged Attack": [
+    "1d10",
+    [
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "The ammunition you fi red, or weapon you threw, hits something hard, breaking.",
+      "The ammunition you fi red, or weapon you threw, hits something hard, breaking.",
+      "Your bowstring comes partially undone, your crossbow jams, or you drop your thrown weapon. It takes 1 round to undo this.",
+      "Your bowstring comes partially undone, your crossbow jams, or you drop your thrown weapon. It takes 1 round to undo this.",
+      "You strike one of your allies with a ricochet. Roll location on a random ally within range."
+    ]
+  ],
+  "Pech · Unarmed Attack/ Defense": [
+    "1d10",
+    [
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "No major fumble.",
+      "You are knocked off balance and are staggered.",
+      "You trip on something and fall prone.",
+      "You trip and fall prone. You must make a Stun save.",
+      "You trip and hit your head. You are knocked prone, take 1d6 points of non-lethal damage to the head, and must make a Stun save.",
+      "You fail horribly and not only fall prone but also take 1d6 lethal damage to the head and must make a Stun save."
+    ]
+  ],
+  "Pech · Will (Magic)": [
+    "1d10",
+    [
+      "Magic sparks and crackles and you take 1 point of damage for every point you fumbled by, but the spell still goes off .",
+      "Magic sparks and crackles and you take 1 point of damage for every point you fumbled by, but the spell still goes off .",
+      "Magic sparks and crackles and you take 1 point of damage for every point you fumbled by, but the spell still goes off .",
+      "Magic sparks and crackles and you take 1 point of damage for every point you fumbled by, but the spell still goes off .",
+      "Magic sparks and crackles and you take 1 point of damage for every point you fumbled by, but the spell still goes off .",
+      "Magic sparks and crackles and you take 1 point of damage for every point you fumbled by, but the spell still goes off .",
+      "The magic that is already partially through you ignites inside you. Not only does the spell fail but you suff er an elemental fumble eff ect as noted below.",
+      "The magic that is already partially through you ignites inside you. Not only does the spell fail but you suff er an elemental fumble eff ect as noted below.",
+      "The magic that is already partially through you ignites inside you. Not only does the spell fail but you suff er an elemental fumble eff ect as noted below.",
+      "Your magic explodes with a catastrophic eff ect. Not only do you suff er an elemental fumble eff ect, but any focusing item you are carrying explodes as if it were a bomb (doing 1d10 damage) with a 2 meter radius."
+    ]
+  ],
+  "Wiedźmin · Age": [
+    "1d10",
+    [
+      "Infancy (-2 to the Trial of the Grasses) You were taken to become a witcher when you were a toddler, between 1 and 2 years old. You have no memories of life before becoming a witcher and had nothing to cling to when taking the Trial of the Grasses.",
+      "Infancy (-2 to the Trial of the Grasses) You were taken to become a witcher when you were a toddler, between 1 and 2 years old. You have no memories of life before becoming a witcher and had nothing to cling to when taking the Trial of the Grasses.",
+      "Early Childhood (No Modifi ers) You were taken to become a witcher when you were young, between 4 and 6 years old. You had some normal memories to aid you when taking the Trial of the Grasses.",
+      "Early Childhood (No Modifi ers) You were taken to become a witcher when you were young, between 4 and 6 years old. You had some normal memories to aid you when taking the Trial of the Grasses.",
+      "Early Childhood (No Modifi ers) You were taken to become a witcher when you were young, between 4 and 6 years old. You had some normal memories to aid you when taking the Trial of the Grasses.",
+      "Early Childhood (No Modifi ers) You were taken to become a witcher when you were young, between 4 and 6 years old. You had some normal memories to aid you when taking the Trial of the Grasses.",
+      "Early Childhood (No Modifi ers) You were taken to become a witcher when you were young, between 4 and 6 years old. You had some normal memories to aid you when taking the Trial of the Grasses.",
+      "Early Childhood (No Modifi ers) You were taken to become a witcher when you were young, between 4 and 6 years old. You had some normal memories to aid you when taking the Trial of the Grasses.",
+      "Late Childhood (+2 to the Trial of the Grasses) You were taken to become a witcher when you were relatively old, between 8 and 11 years old. While training was somewhat harder, your many memories bolstered you when you took the Trial of the Grasses.",
+      "Late Childhood (+2 to the Trial of the Grasses) You were taken to become a witcher when you were relatively old, between 8 and 11 years old. While training was somewhat harder, your many memories bolstered you when you took the Trial of the Grasses."
+    ]
+  ],
+  "Wiedźmin · School": [
+    "1d10",
+    [
+      "The Wolf School (No Penalty For Strong Strikes) You trained at Kaer Morhen in the heights of the Blue Mountains. Your training was tough and structured, focusing on a very rounded approach to the Witcher profession. You were taught to strike hard and fast to end hunts quickly.",
+      "The Wolf School (No Penalty For Strong Strikes) You trained at Kaer Morhen in the heights of the Blue Mountains. Your training was tough and structured, focusing on a very rounded approach to the Witcher profession. You were taught to strike hard and fast to end hunts quickly.",
+      "The Gryphon School (+2 Vigor T reshold) You were trained at Kaer Y Seren along the coastal side of the Dragon Mountains. Your training was heavily focused on fi ghting any number of opponents and using your limited magical power to its greatest potential.",
+      "The Gryphon School (+2 Vigor T reshold) You were trained at Kaer Y Seren along the coastal side of the Dragon Mountains. Your training was heavily focused on fi ghting any number of opponents and using your limited magical power to its greatest potential.",
+      "The Cat School (Immune to Non-Magical Charm Attempts) You trained in the Dyn Marv Caravan, a traveling troop of witchers who sold their skills to anyone who could pay, for any job. T eir mutations and training fl ayed your emotions, and you struggle against violent, cruel impulses.",
+      "The Cat School (Immune to Non-Magical Charm Attempts) You trained in the Dyn Marv Caravan, a traveling troop of witchers who sold their skills to anyone who could pay, for any job. T eir mutations and training fl ayed your emotions, and you struggle against violent, cruel impulses.",
+      "The Viper School (No Penalties for Dual Wielding) You trained at Gorthwr Gvaed in the deep chasms of the Tir Tochair Mountains. Unlike other witchers, you were trained on twin blades and an assassination-based approach to killing monsters.",
+      "The Viper School (No Penalties for Dual Wielding) You trained at Gorthwr Gvaed in the deep chasms of the Tir Tochair Mountains. Unlike other witchers, you were trained on twin blades and an assassination-based approach to killing monsters.",
+      "The Bear School (-2 to Overall Armor Penalty) You trained in the snowy heights of the Amell Mountains at Haern Cadvch. You conditioned your body to endure all manner of punishment and move quickly and effi ciently in heavy steel armor.",
+      "The Bear School (-2 to Overall Armor Penalty) You trained in the snowy heights of the Amell Mountains at Haern Cadvch. You conditioned your body to endure all manner of punishment and move quickly and effi ciently in heavy steel armor."
+    ]
+  ],
+  "Wiedźmin · Early Training Event": [
+    "1d10",
+    [
+      "Wounded on the Gauntlet (-1 SPD) You were wounded while running the gauntlet around your School. Your leg was broken badly, and even af er healing it is still slightly stiff .",
+      "Stolen Knowledge (+1 Witcher Diagram) While training at your School you snuck into the libraries of the keep and copied one of the secret witcher diagrams, smuggling the information out with you.",
+      "Made a Rival (Make 1 Witcher Enemy) While training at the keep you formed a rivalry with another witcher in training. Even af er mutations, their hatred of you continues to boil.",
+      "Easy Mutations (+2 to the Trial of the Grasses) You adapted well to the lesser mutations and mutagenic mushrooms you were fed early in training. When the time came for the Trial of the Grasses, you were well prepared.",
+      "Magical Backfi re (-1 Vigor T reshold) A failure casting a sign caused minor damage to your body. It was horrifi cally painful, and even af er your body healed your Vigor T reshold was lowered.",
+      "Top of Your Class (+1 Swordsmanship) You were one of the best swordsmen in your class and your skills haven’t dulled. You perform the complex movements, pirouettes, and spins of the witcher with ease.",
+      "Bad Reaction to Mutagens (-2 to the Trial of the Grasses) You had allergic reactions to the mutagenic mushrooms and chemical compounds given to you in early training. When the Trial of the Grasses came, it was more diffi cult.",
+      "Made a Friend (Make a Witcher Friend) You made a fast friend in your early years of witcher training. The rough training and dangerous situations sealed your bond.",
+      "Wounded by the Pendulum (-1 REF) You were wounded while training on the pendulum. You fell from the posts and broke several bones on the rocks below. While healed, you are a little stiff er than before.",
+      "Extensive Research (+1 Witcher Training) While sword training was important, you spent most of your free time in the libraries of the keep studying the monsters of the world and taking notes."
+    ]
+  ],
+  "Wiedźmin · Outcome of the Trials": [
+    "1d10",
+    [
+      "Nearly Fatal (Additional -1 EMP & -1 BODY) The Trial of the Grasses nearly destroyed your body. T ough you survived the process, your body and mind were damaged permanently.",
+      "Poorly Accepted (Additional-1 EMP) The Trial of the Grasses went poorly and the witchers in charge of mutation weren’t entirely sure you would make it. You survived, but not without mental scars.",
+      "Poorly Accepted (Additional-1 EMP) The Trial of the Grasses went poorly and the witchers in charge of mutation weren’t entirely sure you would make it. You survived, but not without mental scars.",
+      "Passable Mutations (No Modifi ers) The Trial of the Grasses went well. You passed into the ranks of witchers with nothing more than memories of horrible pain.",
+      "Passable Mutations (No Modifi ers) The Trial of the Grasses went well. You passed into the ranks of witchers with nothing more than memories of horrible pain.",
+      "Passable Mutations (No Modifi ers) The Trial of the Grasses went well. You passed into the ranks of witchers with nothing more than memories of horrible pain.",
+      "Passable Mutations (No Modifi ers) The Trial of the Grasses went well. You passed into the ranks of witchers with nothing more than memories of horrible pain.",
+      "Passable Mutations (No Modifi ers) The Trial of the Grasses went well. You passed into the ranks of witchers with nothing more than memories of horrible pain.",
+      "Passable Mutations (No Modifi ers) The Trial of the Grasses went well. You passed into the ranks of witchers with nothing more than memories of horrible pain.",
+      "Extra Mutations (Additional +1 EMP & +1 DEX) Your body was very receptive to the Trial of the Grasses and you had extra mutations applied to you. Your body handled it well, and all of the pain paid off in the end."
+    ]
+  ],
+  "Demon · Sylaba imienia": [
+    "1d60",
+    [
+      "VOD",
+      "TOS",
+      "RES",
+      "NEU",
+      "MEY",
+      "ITH",
+      "NOC",
+      "DRE",
+      "MON",
+      "HUS",
+      "NAB",
+      "STO",
+      "HEI",
+      "ZAK",
+      "BAK",
+      "CHO",
+      "BAR",
+      "VAS",
+      "MAL",
+      "FOR",
+      "AUM",
+      "KAV",
+      "KHO",
+      "GUS",
+      "ROG",
+      "SHA",
+      "OTH",
+      "CAM",
+      "BAS",
+      "AGO",
+      "MOR",
+      "LAC",
+      "BIA",
+      "MAR",
+      "OCK",
+      "IAS",
+      "BOG",
+      "SKI",
+      "TAR",
+      "HAX",
+      "OVE",
+      "ROS",
+      "CAM",
+      "CAS",
+      "RIS",
+      "VAK",
+      "VOI",
+      "GAN",
+      "NOY",
+      "DOM",
+      "IEN",
+      "EOS",
+      "OSE",
+      "CRO",
+      "AEL",
+      "DAI",
+      "LAM",
+      "TAL",
+      "SOR",
+      "IAN"
+    ]
+  ],
+  "Rodzina · Northern Status": [
+    "27a",
+    0
+  ],
+  "Rodzina · Nilfgaardian Status": [
+    "27a",
+    1
+  ],
+  "Rodzina · Elderland Status": [
+    "27a",
+    2
+  ],
+  "Rodzice · Parent": [
+    "28a",
+    0
+  ],
+  "Rodzice · Northern Status": [
+    "28b",
+    0
+  ],
+  "Rodzice · Nilfgaardian Status": [
+    "28b",
+    1
+  ],
+  "Rodzice · Elderland Status": [
+    "28b",
+    2
+  ],
+  "Status · Northern Status": [
+    "29a",
+    0
+  ],
+  "Status · Nilfgaardian Status": [
+    "29a",
+    1
+  ],
+  "Status · Elderland Status": [
+    "29a",
+    2
+  ],
+  "Największy wpływ · Northern Status": [
+    "30a",
+    0
+  ],
+  "Największy wpływ · Nilfgaardian Status": [
+    "30a",
+    1
+  ],
+  "Największy wpływ · Elderland Status": [
+    "30a",
+    2
+  ],
+  "Rodzeństwo · Gender": [
+    "31b",
+    0
+  ],
+  "Rodzeństwo · Age": [
+    "31b",
+    1
+  ],
+  "Rodzeństwo · Feelings About You": [
+    "31b",
+    2
+  ],
+  "Rodzeństwo · Personality": [
+    "31b",
+    3
+  ],
+  "Wydarzenia · Event": [
+    "32a",
+    0
+  ],
+  "Los · Fortune": [
+    "33a",
+    0
+  ],
+  "Los · Misfortune": [
+    "33b",
+    0
+  ],
+  "Sojusznik · Gender": [
+    "34a",
+    0
+  ],
+  "Sojusznik · Position": [
+    "34a",
+    1
+  ],
+  "Sojusznik · How You Met": [
+    "34a",
+    2
+  ],
+  "Sojusznik · Closeness": [
+    "34b",
+    0
+  ],
+  "Sojusznik · Region": [
+    "34c",
+    0
+  ],
+  "Wróg · Gender": [
+    "35a",
+    0
+  ],
+  "Wróg · Position": [
+    "35a",
+    1
+  ],
+  "Wróg · The Cause": [
+    "35a",
+    2
+  ],
+  "Wróg · Power": [
+    "35b",
+    0
+  ],
+  "Wróg · How Far Has It Escalated?": [
+    "35b",
+    1
+  ],
+  "Wróg · What Is Their Power?": [
+    "35b",
+    2
+  ],
+  "Romans · Love Affair": [
+    "36a",
+    0
+  ],
+  "Romans · Tragedy": [
+    "36b",
+    0
+  ],
+  "Romans · Problem": [
+    "36c",
+    0
+  ],
+  "Styl · Clothing": [
+    "37a",
+    0
+  ],
+  "Styl · Personality": [
+    "37a",
+    1
+  ],
+  "Styl · Hair style": [
+    "37a",
+    2
+  ],
+  "Styl · Affectations": [
+    "37a",
+    3
+  ],
+  "Styl · Valued Person": [
+    "37b",
+    0
+  ],
+  "Styl · Value": [
+    "37b",
+    1
+  ],
+  "Styl · Feelings on People": [
+    "37b",
+    2
+  ],
+  "Wiedźmin · Most Important Event": [
+    "241a",
+    0
+  ],
+  "Wiedźmin · Where You Are Now": [
+    "241b",
+    0
+  ],
+  "Wiedźmin · Benefit": [
+    "243a",
+    0
+  ],
+  "Wiedźmin · Przyjaciel · Death": [
+    "244a",
+    0
+  ],
+  "Wiedźmin · Przyjaciel · Gender": [
+    "244b",
+    0
+  ],
+  "Wiedźmin · Przyjaciel · Position": [
+    "244b",
+    1
+  ],
+  "Wiedźmin · Przyjaciel · How You Met": [
+    "244b",
+    2
+  ],
+  "Wiedźmin · Przyjaciel · Closeness": [
+    "244c",
+    0
+  ],
+  "Wiedźmin · Polowanie · Monster Type": [
+    "245a",
+    0
+  ],
+  "Wiedźmin · Polowanie · Location": [
+    "245b",
+    0
+  ],
+  "Wiedźmin · Polowanie · Twist?": [
+    "245c",
+    0
+  ],
+  "Wiedźmin · Polowanie · Twist": [
+    "245d",
+    0
+  ],
+  "Wiedźmin · Polowanie · How It Ended": [
+    "245e",
+    0
+  ],
+  "Wiedźmin · Zagrożenia · Danger": [
+    "246a",
+    0
+  ],
+  "Wiedźmin · Zagrożenia · Gender": [
+    "246b",
+    0
+  ],
+  "Wiedźmin · Zagrożenia · Profession": [
+    "246b",
+    1
+  ],
+  "Wiedźmin · Zagrożenia · The Cause": [
+    "246b",
+    2
+  ],
+  "Wiedźmin · Zagrożenia · Power": [
+    "246b",
+    3
+  ],
+  "Wiedźmin · Zagrożenia · Escalation": [
+    "246b",
+    4
+  ],
+  "Wiedźmin · Zagrożenia · Events": [
+    "246c",
+    0
+  ],
+  "Wiedźmin · Zagrożenia · Wounds": [
+    "246c",
+    1
+  ],
+  "Wiedźmin · Zagrożenia · Death": [
+    "246d",
+    0
+  ],
+  "Mag · Rodzina · Birth Location": [
+    "m19a",
+    0
+  ],
+  "Mag · Rodzina · Family Size": [
+    "m19b",
+    0
+  ],
+  "Mag · Rodzina · Family Personality": [
+    "m19b",
+    1
+  ],
+  "Mag · Rodzina · Family Status": [
+    "m19b",
+    2
+  ],
+  "Mag · Magia · Event": [
+    "m20a",
+    0
+  ],
+  "Mag · Reakcja · The North": [
+    "m21a",
+    0
+  ],
+  "Mag · Reakcja · The Elderlands": [
+    "m21a",
+    1
+  ],
+  "Mag · Reakcja · Nilfgaard": [
+    "m21a",
+    2
+  ],
+  "Mag · Akademia · Aretuza": [
+    "m22a",
+    0
+  ],
+  "Mag · Akademia · Ban Ard": [
+    "m22a",
+    1
+  ],
+  "Mag · Akademia · Gweison Haul": [
+    "m22a",
+    2
+  ],
+  "Mag · Akademia · Minor Academia": [
+    "m22a",
+    3
+  ],
+  "Mag · Praktyka · Aretuza": [
+    "m24a",
+    0
+  ],
+  "Mag · Praktyka · Ban Ard": [
+    "m24a",
+    1
+  ],
+  "Mag · Praktyka · Gweison Haul": [
+    "m24a",
+    2
+  ],
+  "Mag · Praktyka · Minor Academia": [
+    "m24a",
+    3
+  ],
+  "Mag · Mentor · Personality": [
+    "m24b",
+    0
+  ],
+  "Mag · Mentor · Value": [
+    "m24b",
+    1
+  ],
+  "Mag · Mentor · Clothing Style": [
+    "m24b",
+    2
+  ],
+  "Mag · Mentor · Hatred": [
+    "m24b",
+    3
+  ],
+  "Mag · Mentor · Style": [
+    "m25a",
+    0
+  ],
+  "Mag · Mentor · Moment": [
+    "m25b",
+    0
+  ],
+  "Mag · Mentor · Ending": [
+    "m25c",
+    0
+  ],
+  "Mag · Zagrożenia · Cautious": [
+    "m27a",
+    0
+  ],
+  "Mag · Zagrożenia · Politicking": [
+    "m27a",
+    1
+  ],
+  "Mag · Zagrożenia · Experimentation": [
+    "m27a",
+    2
+  ],
+  "Mag · Zagrożenia · Magical Study": [
+    "m27a",
+    3
+  ],
+  "Mag · Wróg · Profession": [
+    "m29b",
+    0
+  ],
+  "Mag · Wróg · The Cause": [
+    "m29b",
+    1
+  ],
+  "Mag · Wróg · Escalation": [
+    "m29b",
+    2
+  ],
+  "Mag · Wróg · Power": [
+    "m29b",
+    3
+  ],
+  "Mag · Korzyści · Event": [
+    "m30a",
+    0
+  ],
+  "Mag · Sojusznik · Profession": [
+    "m31a",
+    0
+  ],
+  "Mag · Sojusznik · How You Met": [
+    "m31a",
+    1
+  ],
+  "Mag · Sojusznik · Closeness": [
+    "m31a",
+    2
+  ],
+  "Mag · Sojusznik · Value": [
+    "m31a",
+    3
+  ],
+  "Mag · Wiedza · Knowledge": [
+    "m32a",
+    0
+  ]
+}

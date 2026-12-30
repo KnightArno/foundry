@@ -1,7 +1,7 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "http://127.0.0.1:38764/witcher-expanded/module.json",
   "download": "http://127.0.0.1:38764/witcher-expanded/module.zip",
@@ -306,7 +306,7 @@
     {
       "name": "bestiary",
       "label": "Witcher Expanded • Bestiariusz",
-      "path": "packs/bestiary-752af4043950",
+      "path": "packs/bestiary-bb81ac27ac8b",
       "type": "Actor",
       "system": "TheWitcherTRPG",
       "ownership": {
@@ -399,6 +399,26 @@
       "path": "packs/abilities-2ac9cc75a37a",
       "label": "Witcher • Makra • Zdolności MG",
       "type": "Macro",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rolls",
+      "label": "Witcher • Tabele losowe",
+      "path": "packs/rolls-08d508d472366357",
+      "type": "RollTable",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "loot",
+      "label": "Witcher • Łupy",
+      "path": "packs/loot-6a769b79a0316d35",
+      "type": "RollTable",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
