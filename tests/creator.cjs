@@ -24,7 +24,7 @@ const fs=require('fs');
  await p.addScriptTag({path:dir+'/main.mjs'});
  await p.evaluate(()=>ready());
  assert.equal(await p.locator('dialog,button').count(),0);
- await p.evaluate(async([race,weapon,pocket])=>{
+ await p.evaluate(async([race,weapon,pocket,magic])=>{
   const root=document.createElement("section");
   root.innerHTML='<a id="persuasion-rollable"></a><li class="item" data-item-id="sword"><div class="item-info invisible"><div class="list-item-description"></div></div></li>';
   root.querySelector(".list-item-description").textContent=weapon.system.description;
@@ -104,8 +104,19 @@ const fs=require('fs');
   if(sent.length!==1||sent[0].speaker.alias!==actor.name||sent[0].mode!=="gmroll")throw Error("Chat delivery");
   const message=document.createElement("div");message.innerHTML=sent[0].content;
   if(message.querySelector("[data-stat=availability]")?.textContent!=="R"||!message.textContent.includes(pocket.name)||message.textContent.split(pocket.system.description).length!==2||message.querySelector(".fa-coins")||!message.querySelector(".fa-weight-hanging"))throw Error("Chat item");
+  for(const entry of magic)for(const amount of [null,0,12]){
+   Object.assign(entry.system,{weight:amount,cost:amount,description:"Magic description"});
+   actor.items.get=()=>entry;
+   weSheet({actor},root);
+   await postItem(actor,entry);
+   message.innerHTML=sent.at(-1).content;
+   for(const node of [row,message]){
+    if(node.querySelector(".fa-coins,.fa-weight-hanging,[data-stat=weight],[data-stat=cost]")||
+       !node.textContent.includes("Magic description"))throw Error("Magic summary "+entry.name);
+   }
+  }
   if(root.querySelectorAll(".life-events-card:not([hidden])").length!==2)throw Error("Future decades");
- },[groups.races.find(x=>x.name==="Human"),groups.weapons.find(x=>x.name==="Arming Sword"),groups.gear.find(x=>x.name==="Secret Pocket")]);
+ },[groups.races.find(x=>x.name==="Human"),groups.weapons.find(x=>x.name==="Arming Sword"),groups.gear.find(x=>x.name==="Secret Pocket"),["spells","invocations","signs","hexes","rituals","gifts"].map(k=>groups[k][0])]);
  await p.addStyleTag({content:'input[type=checkbox]{appearance:none}input[type=checkbox]::before{content:"";position:absolute;background:purple;width:18px;height:18px}dialog{margin:auto}'});
  await p.evaluate(async command=>new Function(command)(),command);
  const label=p.locator('#we-creator label:has(input[type=checkbox])').first(),check=label.locator('input');

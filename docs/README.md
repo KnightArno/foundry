@@ -1,4 +1,4 @@
-# Witcher Expanded 0.14.2
+# Witcher Expanded 0.14.3
 
 ## Instalacja i aktualizacja
 
@@ -36,7 +36,7 @@ Integracja walki korzysta z metod TheWitcherTRPG 13.0.x. Sprawdzono strukturę 1
 
 1. Wykonaj atak z karty. Obrońca rozstrzyga obronę z wiadomości ataku. Przy trafieniu bronią Stun w głowę lub tułów moduł wykonuje test k10 poniżej STUN pomniejszonego o karę. Wymaga prawa do karty obrońcy. Sam rzut obrażeń pomija obronę.
 2. Użyj przycisku obrażeń i zastosuj wynik z czatu do obrońcy. Balanced zmienia rzut na krytyk, a właściwości amunicji trafiają do danych ataku. Krwawienie, trucizna i choroba broni z modułu wymagają przebicia. Trafienia w obszarze rozliczaj dla każdej ofiary osobno. Przy szarży wpisz dystans, przy Split podaj przewagę nad obroną. Czas trwania specjalnych stanów i zasięg kontroluje MG.
-3. Na karcie postaci pod nazwą przedmiotu widać pełny opis. Ikony lupy, ciężarka i monet pokazują dostępność, wagę oraz cenę jednej sztuki z karty przedmiotu. Brakujące wartości są pomijane. Kliknij ikonę dymku przy przedmiocie, aby wysłać kartę na czat jako postać. Widoczność wiadomości zależy od wybranego trybu rzutu. Wierzchowce i pojazdy modułu zachowują własną wagę, ale nie obciążają postaci. E, C, P, R odpowiadają Everywhere, Common, Poor i Rare. Bez oznaczenia w źródle nie przypisujemy dostępności. Broń naturalna nie jest towarem.
+3. Na karcie postaci pod nazwą przedmiotu widać pełny opis. Ikony lupy, ciężarka i monet pokazują dostępność, wagę oraz cenę jednej sztuki z karty przedmiotu. Brakujące wartości są pomijane. Zaklęcia, znaki, inwokacje, klątwy i rytuały nie pokazują wagi ani ceny na karcie postaci i czacie. Kliknij ikonę dymku przy przedmiocie, aby wysłać kartę na czat jako postać. Widoczność wiadomości zależy od wybranego trybu rzutu. Wierzchowce i pojazdy modułu zachowują własną wagę, ale nie obciążają postaci. E, C, P, R odpowiadają Everywhere, Common, Poor i Rare. Bez oznaczenia w źródle nie przypisujemy dostępności. Broń naturalna nie jest towarem.
 4. Trustworthy dodaje +1 do Charisma, Persuasion i Seduction, kiedy gracz wskazał dokładnie jeden inny ludzki cel na mapie. Nie doliczaj premii ręcznie. Bez celu lub przy kilku celach premia nie wchodzi. Rasa pochodzi z przedmiotu na karcie. Krasnolud otrzymuje +25 udźwigu i 2 naturalnego SP, vran 4 SP. Osobny założony pancerz naturalny zastępuje SP rasy.
 
 W karcie broni rozwiń Description. W bestiariuszu pola wiedzy i progi zależą od konkretnego wpisu. Przykładowo Arachas ma Commoner Superstition 15 i Witcher Knowledge 16. System nazywa test Witcher Training z podstawki Monster Lore. Aby zobaczyć nowe dane, otwórz kartę z kompendium. Wcześniejsze kopie w świecie i w ekwipunku pozostają bez zmian.

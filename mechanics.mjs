@@ -57,7 +57,11 @@ async function stunOnHit(actor,damage){
  if(failed)await actor.toggleStatusEffect("stun",{active:true});
 }
 function itemSummary(item,preview){
-  const {description,weight,cost}=item.system;
+  const {description}=item.system;
+  // CommonItemData supplies zero for both fields even on non-physical magic.
+  const magic=["spell","hex","ritual"].includes(item.type);
+  const weight=magic?null:item.system.weight;
+  const cost=magic?null:item.system.cost;
   const text=description?.trim()??"";
   const g=weGear(item),av=g?.availability;
   preview.replaceChildren();
