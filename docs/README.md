@@ -1,4 +1,4 @@
-# Witcher Expanded 0.14.0
+# Witcher Expanded 0.14.1
 
 ## Instalacja i aktualizacja
 
@@ -36,7 +36,7 @@ Integracja walki korzysta z metod TheWitcherTRPG 13.0.x. Sprawdzono strukturę 1
 
 1. Wykonaj atak z karty. Obrońca rozstrzyga obronę z wiadomości ataku. Przy trafieniu bronią Stun w głowę lub tułów moduł wykonuje test k10 poniżej STUN pomniejszonego o karę. Wymaga prawa do karty obrońcy. Sam rzut obrażeń pomija obronę.
 2. Użyj przycisku obrażeń i zastosuj wynik z czatu do obrońcy. Balanced zmienia rzut na krytyk, a właściwości amunicji trafiają do danych ataku. Krwawienie, trucizna i choroba broni z modułu wymagają przebicia. Trafienia w obszarze rozliczaj dla każdej ofiary osobno. Przy szarży wpisz dystans, przy Split podaj przewagę nad obroną. Czas trwania specjalnych stanów i zasięg kontroluje MG.
-3. Na karcie postaci pod nazwą przedmiotu widać pełny opis. Ikony lupy, ciężarka i monet pokazują dostępność, wagę oraz cenę jednej sztuki z karty przedmiotu. Brakujące wartości są pomijane. Kliknij ikonę dymku przy przedmiocie, aby wysłać kartę na czat jako postać. Widoczność wiadomości zależy od wybranego trybu rzutu. Wierzchowce i pojazdy modułu zachowują własną wagę, ale nie obciążają postaci. E, C, P, R odpowiadają Everywhere, Common, Poor i Rare. Najedź na lupę, żeby sprawdzić, czy dostępność jest propozycją modułu. Relikty mają kategorię Rare. Broń naturalna nie jest towarem.
+3. Na karcie postaci pod nazwą przedmiotu widać pełny opis. Ikony lupy, ciężarka i monet pokazują dostępność, wagę oraz cenę jednej sztuki z karty przedmiotu. Brakujące wartości są pomijane. Kliknij ikonę dymku przy przedmiocie, aby wysłać kartę na czat jako postać. Widoczność wiadomości zależy od wybranego trybu rzutu. Wierzchowce i pojazdy modułu zachowują własną wagę, ale nie obciążają postaci. E, C, P, R odpowiadają Everywhere, Common, Poor i Rare. Bez oznaczenia w źródle nie przypisujemy dostępności. Broń naturalna nie jest towarem.
 4. Trustworthy dodaje +1 do Charisma, Persuasion i Seduction, kiedy gracz wskazał dokładnie jeden inny ludzki cel na mapie. Nie doliczaj premii ręcznie. Bez celu lub przy kilku celach premia nie wchodzi. Rasa pochodzi z przedmiotu na karcie. Krasnolud otrzymuje +25 udźwigu i 2 naturalnego SP, vran 4 SP. Osobny założony pancerz naturalny zastępuje SP rasy.
 
 W karcie broni rozwiń Description. W bestiariuszu pola wiedzy i progi zależą od konkretnego wpisu. Przykładowo Arachas ma Commoner Superstition 15 i Witcher Knowledge 16. System nazywa test Witcher Training z podstawki Monster Lore. Aby zobaczyć nowe dane, otwórz kartę z kompendium. Wcześniejsze kopie w świecie i w ekwipunku pozostają bez zmian.
@@ -52,12 +52,12 @@ Po npm ci uruchom node build.mjs. Użyj wypisanej ścieżki jako argumentu dla n
 
 Do ponownego wygenerowania stron i pól wiedzy z własnych PDF-ów użyj Pythona z PyMuPDF 1.26.6. Skrypty `tools/prepare-books.py` i `tools/extract-lore.py` uruchamiaj z katalogu projektu. Każdemu przekaż pięć ścieżek w kolejności Lords and Lands, A Witcher’s Journal, A Book of Tales, A Tome of Chaos, The Witcher TRPG v1.3. Zwykła budowa korzysta z gotowych danych.
 
-## Walka i tabele w wersji 0.14.0
+## Walka i tabele w wersji 0.14.1
 
 Po rzucie obrażeń w systemie TheWitcherTRPG 13.0.x oznacz dokładnie jeden cel klawiszem T i kliknij **Apply** na czacie jako MG albo właściciel celu. Zwykły rzut kośćmi bez danych trafienia nie ma tego przycisku. System rozlicza osłonę, pancerz, miejsce trafienia, właściwości ataku i odporności zapisane na karcie. Obrażenia nieśmiertelne zmniejszają STA. Jeśli MG musi zmienić lokalizację lub ręcznie zaznaczyć podatność, użyj menu systemu zamiast Apply. Nie używaj obu metod do jednego trafienia. Moduł pamięta 100 ostatnich użyć Apply na aktorze. Rozliczenie powinien wykonać jeden użytkownik.
 
 Nowe tokeny z kompendium zajmują od 0,5×0,5 do 4×4 pól. To dobór modułu na podstawie gabarytów. Horse i War Horse zajmują 2×2 pola. Kreator tworzy jeźdźca 1×1. Moduł nie zmienia tokenów na scenach.
 
-Bestiariusz zawiera trzy testy wiedzy dla każdego z 78 wpisów. Uzupełnienia opisów i progów są podpisane. Dla Aardvark i The Maiden Surrounded by Butterflies skala z książki wymagała dopasowania do opcji systemu. Dla Warga, Nekker Chieftain i ośmiu zwierząt moduł proponuje oceny. Sprawdź notatki na karcie.
+Bestiariusz pokazuje tylko wiedzę i progi ze źródeł. 66 wpisów ma oceny zgodne ze skalą systemu. Oryginalne oceny Aardvark i The Maiden Surrounded by Butterflies są w notatkach. Brakujące oceny pozostają puste.
 
 W zakładce tabel kompendiów otwórz **Witcher • Tabele losowe** (147 tabel, m.in. ścieżki życia, rany krytyczne, pech i trafienia) lub **Witcher • Łupy** (74 tabele dla MG). Rzut tabeli łupów ustala pierwszą zmienną ilość, a dalsze rzuty są osadzone w wyniku. Ułamki sztuk zaokrąglamy w górę. Wynik nie dodaje przedmiotów do ekwipunku.

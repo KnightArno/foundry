@@ -12,14 +12,12 @@ for(const pack of manifest.packs.filter(p=>p.type==="Item")){
 const get=(name,group="weapons")=>docs.get(group+"/"+name);
 const flags=d=>d.flags[manifest.id];
 for(const d of docs.values()){
- if(["weapon","armor","alchemical","valuable"].includes(d.type)){
-  assert(["Everywhere","Common","Poor","Rare","WITCHER"].includes(d.system.avail)||flags(d).availability?.value==="Natural",d.name);
- }
- if(d.type==="component")assert(["Everywhere","Common","Poor","Rare"].includes(d.system.rarity),d.name);
+ const source=flags(d).availability?.source;
+ assert(!source||["table","anatomy"].includes(source),d.name);
 }
 assert.equal(get("Arming Sword").system.avail,"Common");
-assert.equal(get("Bedroll","gear").system.avail,"Everywhere");
-assert.equal(get("Swallow","alchemy").system.avail,"WITCHER");
+assert.equal(get("Bedroll","gear").system.avail??"","");
+assert.equal(get("Swallow","alchemy").system.avail??"","");
 assert(get("Flamberge").system.damageProperties.ablating);
 assert(get("Parrying Dagger").system.defenseProperties.parrying);
 assert.equal(get("Spear").system.applyMeleeBonus,true);

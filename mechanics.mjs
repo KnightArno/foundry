@@ -64,10 +64,10 @@ function itemSummary(item,preview){
   preview.className="we-description";
   preview.style.cssText="min-width:0;white-space:normal;overflow-wrap:anywhere;padding:3px 6px;font-size:13px;line-height:1.45";
   const values={Common:"C",Everywhere:"E",Poor:"P",Rare:"R",WITCHER:"Wiedźmiński",Natural:"Naturalny"};
-  const value="avail" in item.system?item.system.avail:"rarity" in item.system?item.system.rarity:av?.value;
-  const estimate=av?.source==="estimate"&&value===av.value;
+  const current="avail" in item.system?item.system.avail:"rarity" in item.system?item.system.rarity:av?.value;
+  const value=["estimate","witcher","relic"].includes(av?.source)&&current===av.value?null:current;
   for(const [key,amount,icon,title] of [
-   ["availability",values[value]??value,"fa-magnifying-glass","Dostępność · "+value+(estimate?" · oszacowanie modułu":"")],
+   ["availability",values[value]??value,"fa-magnifying-glass","Dostępność · "+value],
    ["weight",weight,"fa-weight-hanging","Waga (kg)"],
    ["cost",cost,"fa-coins","Cena (korony)"]
   ]){
@@ -107,7 +107,7 @@ async function postItem(actor,item){
  const preview=document.createElement("div");
  const {text,value}=itemSummary(item,preview);
  for(const tag of card.querySelectorAll(".item-tag")){
-  if(tag.querySelector(".fa-coins,.fa-weight-hanging")||(value&&tag.querySelector(".fa-magnifying-glass")))tag.remove();
+  if(tag.querySelector(".fa-coins,.fa-weight-hanging")||tag.querySelector(".fa-magnifying-glass"))tag.remove();
  }
  removeRepeatedText(card,text);
  if(item.type==="weapon"&&item.system.damage){
@@ -167,7 +167,7 @@ function weSheet(app,html){
    removeRepeatedText(info,text);
    for(const tags of info.querySelectorAll(":scope > .item-tags")){
     for(const tag of tags.querySelectorAll(":scope > .item-tag")){
-     if(tag.querySelector(".fa-weight-hanging,.fa-coins")||(value&&tag.querySelector(".fa-magnifying-glass"))||(!tag.textContent.trim()&&tag.querySelector(".fa-eye-slash")))tag.remove();
+     if(tag.querySelector(".fa-weight-hanging,.fa-coins")||tag.querySelector(".fa-magnifying-glass")||(!tag.textContent.trim()&&tag.querySelector(".fa-eye-slash")))tag.remove();
     }
     if(!tags.childElementCount)tags.remove();
    }
@@ -214,15 +214,23 @@ async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/T
  }finally{weDamageBusy.delete(actor.uuid)}
 }
 function weDamageButton(message,html){
- const body=html.querySelector(".message-content");
- if(!body||body.querySelector(".we-apply")||!weDamageRoll(message))return;
+ if(!message.id||message.visible===false||message.isContentVisible===false)return;
+ const root=html?.[0]??html;
+ if(!root?.querySelector||root.querySelector(".we-apply"))return;
+ // rollDamage posts the card first, then sets the damage flag asynchronously.
+ const marker=root.querySelector(".damage-message");
+ if(!marker&&!weDamageRoll(message))return;
+ const body=root.querySelector(".dice-roll")??root.querySelector(".message-content")??marker??root;
  const button=element(body,"button","Apply");
  button.type="button";button.className="we-apply";
  button.title="Rozlicz obrażenia na jednym oznaczonym celu (T)";
  button.addEventListener("click",async event=>{
   event.stopPropagation();
   button.disabled=true;
-  try{ui.notifications.info("Rozliczono obrażenia · "+await weApply(message))}
+  try{
+   const current=game.messages?.get(message.id)??message;
+   ui.notifications.info("Rozliczono obrażenia · "+await weApply(current));
+  }
   catch(error){ui.notifications.warn(error.message)}
   finally{button.disabled=false}
  });
@@ -231,8 +239,13 @@ function installMechanics(){
  if(!game.system||game.system.id!=="TheWitcherTRPG")return;
  Hooks.on("renderActorSheet",weSheet);
  Hooks.on("renderWitcherActorSheet",weSheet);
- if(!/^13\.0\./.test(game.system.version))return;
+ if(!/^v?13\.0\./.test(game.system.version))return;
  Hooks.on("renderChatMessageHTML",weDamageButton);
+ // Chat history may already have rendered by the time ready runs.
+ if(typeof document!=="undefined")for(const row of document.querySelectorAll("[data-message-id]")){
+  const message=game.messages?.get(row.dataset.messageId);
+  if(message&&row.querySelector(".damage-message"))weDamageButton(message,row);
+ }
  Hooks.on("updateChatMessage",message=>{
   if(!weDamageRoll(message))return;
   for(const html of document.querySelectorAll('[data-message-id="'+message.id+'"]'))weDamageButton(message,html);

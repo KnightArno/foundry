@@ -1,15 +1,8 @@
-// Availability in the printed tables wins. Explicit campaign defaults only fill missing entries.
-const everyday=new Set(["Bedroll","Candles (x5)","Chalk","Flint & Steel","Rope, 20m","Soap","Torch","Waterskin","Basket","Belt Pouch","Sack","A Simple Meal","Raw Meat","Beer","Basic Clothing","Bath, Cold"]);
-const scarce=new Set(["Loaded Dice","Secret Pocket","Prosthetic, Quality","Lock, Strong","False Coins","Plague Mask","Gilding","Jewelry","Pocketed Cloak","Vial of Gut Worms","Sheath, Sleeve","Sheath, Garter"]);
 function availability(group,item){
  const s=item.system;
  const printed=s.avail||s.rarity;
  if(["Everywhere","Common","Poor","Rare","WITCHER"].includes(printed))return [printed,"table"];
  if(group==="weapons"&&item.name.includes("•"))return ["Natural","anatomy"];
- if(group==="alchemy"||group==="weapons")return ["WITCHER","witcher"];
- if(group==="relics"||printed==="Relic")return ["Rare","relic"];
- if(["gear","services","transport"].includes(group))return [everyday.has(item.name)?"Everywhere":scarce.has(item.name)?"Poor":"Common","estimate"];
- if(["components","ammo","explosives","artifacts","trophies","mutagens","enhancements","enchantments"].includes(group))return ["Rare","estimate"];
 }
 function relic(item){
  const text=item.system.description.split("@UUID")[0];
@@ -69,7 +62,7 @@ export function equipment(groups,actors){
   }
   if(group==="relics")relic(item);
   if(item.type==="weapon")flags.weapon=weapon(item);
-  if(group!=="monster"&&(flags.weapon||result))catalog[item.type+"/"+item.name]={weapon:flags.weapon,availability:flags.availability};
+  if(group!=="monster"&&(flags.weapon||result||group==="ammo"))catalog[item.type+"/"+item.name]={weapon:flags.weapon,availability:flags.availability};
  }
  for(const [group,docs] of Object.entries(groups))for(const item of docs)prepare(group,item);
  for(const actor of actors)for(const item of actor.items)prepare("monster",item);

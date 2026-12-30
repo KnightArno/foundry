@@ -47,7 +47,8 @@ export async function integrate(tmp,out,groups,actors,topics){
    const dest=path.reduce((o,k)=>o[k],s);
    if(field==='monsterLore'){
     s.notes=[...(s.notes??[]),{title:'Abilities',details:esc(value)}];
-    const knowledge=prepareCreature(doc,lore[doc.name]);
+    prepareCreature(doc);
+    const knowledge=lore[doc.name];
     assert(knowledge,doc.name);
     for(const [name,show] of [['common','showCommonerSuperstition'],['academicKnowledge','showAcademicKnowledge'],['monsterLore','showMonsterLore']]){
      const [dc,...paragraphs]=knowledge[name]??[''];

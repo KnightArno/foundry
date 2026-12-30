@@ -296,13 +296,9 @@
     "loot": "Mundane Items (x2d10) Strange Items (x1d6) Sylvan Hooves (x1d6/3) Sylvan Horns (x1d6) Green Mutagen (x1)"
   },
   "Aardvark": {
-    "estimated": true,
-    "rating": [
-      "easy",
-      "simple"
-    ],
     "size": 2,
-    "loot": "—"
+    "loot": "—",
+    "printedRating": "Simple / Simple"
   },
   "Gigascorpion": {
     "rating": [
@@ -321,13 +317,9 @@
     "loot": "Essence of Water (x12) Zoria Runestone (x1)"
   },
   "The Maiden Surrounded by Butterflies": {
-    "estimated": true,
-    "rating": [
-      "hard",
-      "difficult"
-    ],
     "size": 1,
-    "loot": "Essence of Water (x12) Zoria Runestone (x1)"
+    "loot": "Essence of Water (x12) Zoria Runestone (x1)",
+    "printedRating": "High / High"
   },
   "Bes": {
     "rating": [
@@ -546,92 +538,42 @@
     "loot": "Mundane items (1d6) Random rune Vampie saliva (1d6) Vampire teeth (1d6/2)"
   },
   "Warg": {
-    "estimated": true,
-    "rating": [
-      "medium",
-      "simple"
-    ],
     "size": 1,
     "loot": "Beast bones (1d6) Dog tallow (1d6) Wolf hide"
   },
   "Nekker Chieftain": {
-    "estimated": true,
-    "rating": [
-      "medium",
-      "complex"
-    ],
     "size": 1,
     "loot": "Nekker claws (2) Nekker heart (1) Nekker teeth (1d6/2)"
   },
   "Cat": {
-    "estimated": true,
-    "rating": [
-      "easy",
-      "simple"
-    ],
     "size": 0.5,
     "loot": "Beast bones (1d6/2) Raw meat (1d6/2)"
   },
   "Dog": {
-    "estimated": true,
-    "rating": [
-      "easy",
-      "simple"
-    ],
     "size": 1,
     "loot": "Beast bones (1d6) Dog tallow (1d6/2) Raw meat (1d6/2)"
   },
   "Bird": {
-    "estimated": true,
-    "rating": [
-      "easy",
-      "simple"
-    ],
     "size": 0.5,
     "loot": "Beast bones (1d6/2) Feathers (1d6) Raw meat (1d6/2)"
   },
   "Serpent": {
-    "estimated": true,
-    "rating": [
-      "easy",
-      "simple"
-    ],
     "size": 0.5,
     "loot": "Beast bones (1d6/2) Raw meat (1d6/2) Venom extract (1d6/2)"
   },
   "Horse": {
-    "estimated": true,
-    "rating": [
-      "easy",
-      "simple"
-    ],
     "size": 2,
     "loot": "Beast bones (1d10) Raw meat (1d10)"
   },
   "War Horse": {
-    "estimated": true,
-    "rating": [
-      "easy",
-      "simple"
-    ],
     "size": 2,
     "loot": "Beast bones (2d6) Raw meat (2d6)"
   },
   "Ox": {
-    "estimated": true,
-    "rating": [
-      "easy",
-      "simple"
-    ],
     "size": 2,
     "loot": "Beast bones (2d6) Raw meat (2d6)"
   },
   "Mule": {
-    "estimated": true,
-    "rating": [
-      "easy",
-      "simple"
-    ],
     "size": 2,
     "loot": "Beast bones (1d10) Raw meat (1d10)"
   }
