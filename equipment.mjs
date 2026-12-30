@@ -1,3 +1,13 @@
+export const weSchools={
+ fire:["Brand of Fire","Melgar’s Fire","Aenye","Flaming Vortex","Wave of Fire","Breath of Fire","Cleansing Fire","Igni","Fire Stream"],
+ electricity:["Alzur’s Thunder","Lightning Storm","Ball Lightning"],
+ ice:["Waves of the Naglfar","Tryferi Gaeaf","Merigold’s Hailstorm"]
+};
+export const weHitConditions={
+ "Waves of the Naglfar":[["freeze",100]],"Tryferi Gaeaf":[["freeze",100]],
+ "Lightning Storm":[["fire",75]],"Suffocate":[["staggered",100]],
+ "Water Jet":[["prone",100]],"Bekker’s Rockslide":[["prone",100]]
+};
 function availability(group,item){
  const s=item.system;
  const printed=s.avail||s.rarity;
@@ -52,6 +62,16 @@ export function equipment(groups,actors){
  const catalog={};
  function prepare(group,item){
   const flags=(item.flags??={})["witcher-expanded"]??={};
+  if(item.type==="spell"){
+   const formula={"Water Jet":"4d6","Bekker’s Rockslide":"6d6","Van Adelaide’s Gale":"1d6"}[item.name];
+   if(formula)Object.assign(item.system,{causeDamages:true,damage:formula});
+   for(const [type,names] of Object.entries(weSchools))if(names.includes(item.name))item.system.damageType=type;
+   for(const [statusEffect,percentage] of weHitConditions[item.name]??[]){
+    const props=item.system.damageProperties??={};
+    const effects=props.effects??=[];
+    if(!effects.some(e=>e.statusEffect===statusEffect))effects.push({name:"",statusEffect,percentage});
+   }
+  }
   if(item.type==="mount")item.system.isCarried=false;
   const result=availability(group,item);
   if(result){

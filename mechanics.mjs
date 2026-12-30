@@ -46,9 +46,9 @@ function modifyAttack(damage){
 }
 async function stunOnHit(actor,damage){
  const weapon=globalThis.fromUuidSync?.(damage.itemUuid)??damage.item;
- const penalty=weGear(weapon)?.weapon?.stun;
+ const penalty=weGear(weapon)?.weapon?.stun??(weRunes(weapon).includes("Triglav")?1:null);
  if(penalty==null||(!["head","torso"].includes(damage.location?.name)&&weapon.name!=="Samum")||!actor.isOwner)return;
- if(Array.from(actor.system.statusEffectImmunities??[]).includes("stun")||actor.statuses?.has("stun"))return;
+ if(weImmune(actor,"stun")||weImmune(actor,damage.type)||actor.statuses?.has("stun"))return;
  const limit=Math.min(10,Number(actor.system.coreStats.stun.current))-penalty;
  if(!Number.isFinite(limit))return;
  const roll=await new Roll("1d10").evaluate();
@@ -83,6 +83,8 @@ function itemSummary(item,preview){
    const glyph=element(tag,"i");glyph.className="fa-solid "+icon;glyph.setAttribute("aria-hidden","true");
    element(tag,"span",String(amount));
   }
+  const runes=weRunes(item);
+  if(runes.length)element(preview,"strong",runes.join(" · ")+" · ");
   if(g?.weapon?.text&&text!==g.weapon.text)element(preview,"strong",g.weapon.text+" · ");
   if(text)element(preview,"span",text);
   return {text,value};
@@ -129,6 +131,7 @@ const chatRoots=new WeakSet();
 function bindItemChat(root,actor){
  if(chatRoots.has(root))return;
  chatRoots.add(root);
+ root.addEventListener("drop",event=>weDropRune(event,actor),true);
  root.addEventListener("click",event=>{
   const button=event.target.closest(".item-chat");
   const itemId=button?.closest("[data-item-id]")?.dataset.itemId;
@@ -180,12 +183,16 @@ function weSheet(app,html){
   if(!preview.childElementCount)preview.remove();
  }
 }
-const weDamageBusy=new Set();
+const weDamageBusy=new Set(),weOriginalHit=new WeakMap();
 function weDamageRoll(message){
  if(!message.id||message.visible===false||message.isContentVisible===false)return;
+ const cast=weCast(message);
+ if(cast)return cast;
  const total=message.rolls?.[0]?.total;
  if(!Number.isFinite(total)||total<0)return;
- const damage=message.getFlag("TheWitcherTRPG","damage");
+ // Read the original successful rolls, before the native menu's deferred wound filter.
+ const raw=message.flags?.TheWitcherTRPG?.damage??message.getFlag("TheWitcherTRPG","damage");
+ const damage=weOriginalHit.get(raw)??raw;
  if(damage?.properties&&(damage.properties.damageToAllLocations||Number(damage.location?.locationFormula)>0))return {total,damage};
 }
 // Some native shield, SP and status writes are started without awaiting them.
@@ -215,13 +222,13 @@ async function weRecord(actor,message,damage,run){
  const changes=[];
  for(const [key,after] of weFields(actor)){
   const old=before.get(key);
-  if(old>after)changes.push([key,old,after]);
+  if(Number.isFinite(old)&&old!==after)changes.push([key,old,after]);
  }
  const statuses=new Set(damage.properties.effects?.filter(e=>e.applied).map(e=>e.statusEffect));
  const source=damage.itemUuid?globalThis.fromUuidSync?.(damage.itemUuid):null;
  const names=new Set(Array.from(source?.effects??[]).filter(e=>e.system?.applyOnDamage).map(e=>e.name));
  const effects=Array.from(actor.effects??[]).filter(e=>!existing.has(e.id)&&
-  (names.has(e.name)||Array.from(e.statuses??[]).some(s=>statuses.has(s)))).map(e=>e.id);
+  (damage.createdEffect===e.id||names.has(e.name)||Array.from(e.statuses??[]).some(s=>statuses.has(s)))).map(e=>e.id);
  return {messageId:message.id,changes,effects};
 }
 function weIndex(actor){
@@ -282,29 +289,40 @@ async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/T
  if(!actor.isOwner)throw Error("Obrażenia może rozliczyć MG lub właściciel celu.");
  const roll=weDamageRoll(message);
  if(!roll)throw Error("Brak danych obrażeń.");
- const {damage,total}=roll;
+ const {total}=roll;
+ const damage={...roll.damage,properties:{...roll.damage.properties,effects:(roll.damage.properties.effects??[]).map(e=>({...e}))}};
+ if(weImmune(actor,damage.type))throw Error("Odporność całkowita · "+actor.name+" · "+damage.type);
+ if(["Quen","Active Shield","Cloak"].includes(damage.cast)&&damage.caster&&damage.caster!==actor.uuid)
+  throw Error("Oznacz rzucającego czar jako cel.");
+ if(damage.cast==="Yrden"&&actor.effects?.some(e=>e.name==="Yrden"&&!e.disabled))throw Error("Yrden już działa na ten cel.");
+ if(["Aard","Aard Sweep","Cursed Illness","Quen","Active Shield","Yrden"].includes(damage.cast)&&!damage.sta){
+  damage.sta=Number(prompt("Ile STA wydano przed uwzględnieniem Focus?"));
+  if(!Number.isInteger(damage.sta)||damage.sta<=0)throw Error("Brak wartości STA.");
+ }
+ if(damage.cast==="Cursed Illness"&&![2,4,6].includes(damage.sta))throw Error("Cursed Illness wymaga 2, 4 lub 6 STA.");
  const options={newLocation:"Empty",isVulnerable:false,addOilDmg:false,
   resistNonSilver:!!actor.system.resistantNonSilver,resistNonMeteorite:!!actor.system.resistantNonMeteorite};
- if((options.resistNonSilver||options.resistNonMeteorite)&&!CONFIG.WITCHER.damageTypes.some(t=>t.value===damage.type))
+ if(!damage.cast&&(options.resistNonSilver||options.resistNonMeteorite)&&!CONFIG.WITCHER.damageTypes.some(t=>t.value===damage.type))
   throw Error("Nieznany typ obrażeń. Sprawdź odporności celu.");
  if(weDamageBusy.has(actor.uuid))throw Error("Trwa rozliczanie obrażeń tego celu.");
  weDamageBusy.add(actor.uuid);
  try{
-  const {applyDamage}=await load();
+  const {applyDamage}=damage.cast?{}:await load();
   const recent=weHistory(actor);
   if(weReceipts.has(message.id)||recent.some(r=>r===message.id||r.messageId===message.id))throw Error("Ten rzut został już użyty dla tego celu.");
   // The system can modify armor or shields before the HP update completes.
   await actor.setFlag("witcher-expanded","appliedDamage",[...recent.slice(-99),message.id]);
   try{
    const record=await weRecord(actor,message,damage,()=>
-    applyDamage(actor,options,total,{...damage},damage.properties.isNonLethal?"sta":"hp",String(total)));
+    weResolve(actor,damage,total,options,applyDamage));
    await actor.setFlag(id,"appliedDamage",[...recent.slice(-99),record]);
    weReceipts.set(message.id,actor);
   }catch(error){
    console.error(error);
    throw Error("System przerwał rozliczanie. Sprawdź pancerz, tarczę i punkty celu przed ręczną korektą.");
   }
-  return actor.name;
+  const statuses=damage.properties.effects.filter(e=>e.applied).map(e=>e.statusEffect);
+  return [actor.name,...statuses,...(damage.resisted??[]).map(k=>"odporność · "+k)].join(" · ");
  }finally{weDamageBusy.delete(actor.uuid)}
 }
 function weDamageButton(message,html){
@@ -319,8 +337,9 @@ function weDamageButton(message,html){
  bar.className="we-damage-actions";bar.dataset.rollId=message.id;
  bar.style.cssText="display:flex;align-items:center;gap:5px;margin-top:4px";
  const button=element(bar,"button","Apply");
+ const cast=weCast(message)?.damage.cast;
  button.type="button";button.className="we-apply";button.style.flex="1";
- button.title="Rozlicz obrażenia na jednym oznaczonym celu (T)";
+ button.title=cast?cast+" · Zastosuj po rozstrzygnięciu czaru (T)":"Rozlicz obrażenia na jednym oznaczonym celu (T)";
  wePaint(bar,message.id);
  bar.addEventListener("click",async event=>{
   event.stopPropagation();
@@ -331,8 +350,8 @@ function weDamageButton(message,html){
   try{
    if(action===button){
     const current=game.messages?.get(key)??message;
-    ui.notifications.info("Rozliczono obrażenia · "+await weApply(current));
-   }else ui.notifications.info("Cofnięto obrażenia · "+await weReverse(key));
+    ui.notifications.info("Zastosowano · "+await weApply(current));
+   }else ui.notifications.info("Cofnięto · "+await weReverse(key));
   }catch(error){ui.notifications.warn(error.message)}
   finally{weCardBusy.delete(key);wePaint(bar,key);weRefresh(key)}
  });
@@ -359,7 +378,7 @@ function installMechanics(){
  // Chat history may already have rendered by the time ready runs.
  if(typeof document!=="undefined")for(const row of document.querySelectorAll("[data-message-id]")){
   const message=game.messages?.get(row.dataset.messageId);
-  if(message&&row.querySelector(".damage-message"))weDamageButton(message,row);
+  if(message&&(row.querySelector(".damage-message")||weCast(message)))weDamageButton(message,row);
  }
  Hooks.on("updateChatMessage",message=>{
   if(!weDamageRoll(message))return;
@@ -390,6 +409,47 @@ function installMechanics(){
    return result;
   });
  }
+ extend(actor,"toggleStatusEffect",base=>function(key,options,...args){
+  if(options?.active!==false&&!this.statuses?.has(key)&&weImmune(this,key))return Promise.resolve(false);
+  return base.call(this,key,options,...args);
+ });
+ extend(actor,"calculateResistances",base=>function(total,damage,armor){
+  if(weImmune(this,damage.type))return 0;
+  const reduced=base.call(this,total,{...damage,damageProperties:damage.properties},armor);
+  const resist=String(this.system.resistances??"").split(/[,;&]/).some(s=>s.trim().toLowerCase()===damage.type);
+  if(!resist||reduced!==total)return reduced;
+  if(damage.type!=="fire"&&(damage.properties.armorPiercing||damage.properties.improvedArmorPiercing))return reduced;
+  return Math.floor(total/2);
+ });
+ // castSpell constructs the check synchronously before opening the native casting dialog.
+ const greater=new WeakSet();
+ extend(actor,"castSpell",base=>function(...args){
+  if(!this.items.some(w=>w.type==="weapon"&&w.system.equipped&&!w.system.isStored&&weRunes(w).includes("Veles"))||
+     !confirm("Rzucasz przez broń z Veles? Greater Focus +2 do trudności czaru."))return base.apply(this,args);
+  greater.add(this);
+  try{return base.apply(this,args)}finally{greater.delete(this)}
+ });
+ extend(actor,"addAllModifiers",base=>function(...args){
+  return base.apply(this,args)+(greater.has(this)?" +2[Greater Focus]":"");
+ });
+ extend(item,"update",base=>async function(delta,...args){
+  const value=delta["system.reliable"]??delta["system.reliability"]??delta.system?.reliable;
+  if(this.type==="weapon"&&Number(value)<this.system.reliable&&weRunes(this).includes("Chemobog")){
+   const roll=await new Roll("1d6").evaluate();
+   await roll.toMessage({speaker:ChatMessage.getSpeaker({actor:this.actor}),flavor:"Chemobog · 4–6"});
+   if(roll.total>=4){
+    delta={...delta};
+    delete delta["system.reliable"];delete delta["system.reliability"];
+    if(delta.system){delta.system={...delta.system};delete delta.system.reliable}
+   }
+  }
+  return base.call(this,delta,...args);
+ });
+ Hooks.on("preUpdateActor",(a,delta,options,user)=>{
+  const stat=delta.system?.adrenaline;
+  if(user!==game.user.id||!stat||stat.current!==a.system.adrenaline?.current+1)return;
+  if(a.items.some(w=>w.type==="weapon"&&w.system.equipped&&!w.system.isStored&&weRunes(w).includes("Perun")))stat.current++;
+ });
  extend(actor,"addSkillModifiers",base=>function(skill){
   const formula=base.call(this,skill);
   return socialBonus(this,skill)?formula+" +1[Trustworthy]":formula;
@@ -432,9 +492,15 @@ function installMechanics(){
  });
  extend(item,"rollDamage",base=>function(damage,...args){
   const traits=weGear(this)?.weapon;
-  if(!traits&&!damage?.properties?.effects?.some(e=>e.id==="weSplitAmmo00001"))return base.call(this,damage,...args);
+  if(!traits&&this.type!=="spell"&&!weRunes(this).length&&!damage?.properties?.effects?.some(e=>e.id==="weSplitAmmo00001"))return base.call(this,damage,...args);
   // A second click on a strong attack must not double the previous roll again.
-  const copy={...damage,properties:foundry.utils.deepClone(damage.properties)};
+  const copy={...damage,itemUuid:damage.itemUuid??this.uuid,properties:foundry.utils.deepClone(damage.properties??{})};
+  wePrepareHit(this,copy);
+  if(this.name==="Water Jet"){
+   const choice=prompt("Water Jet · 1 cięte, 2 kłute, 3 obuchowe","1");
+   copy.type=({"1":"slashing","2":"piercing","3":"bludgeoning"})[choice];
+   if(!copy.type)return;
+  }
   if(copy.properties.effects?.some(e=>e.id==="weSplitAmmo00001")){
    const margin=prompt("Split · przewaga nad obroną (do 3 trafień)","1");
    if(margin===null)return;
@@ -466,12 +532,18 @@ function installMechanics(){
   if(!pending.length)return damage;
   for(const e of pending)e.applied=false;
   deferred.set(properties,pending);
-  return {...damage,properties};
+  const filtered={...damage,properties};
+  weOriginalHit.set(filtered,damage);
+  return filtered;
  });
  extend(actor,"applySpDamage",base=>async function(location,properties,...rest){
-  const result=await base.call(this,location,properties,...rest);
+  let result=await base.call(this,location,properties,...rest);
+  if(properties.weShearing&&!properties.bypassesWornArmor){
+   await Promise.all(weWrites.get(this)??[]);
+   result+=await this.applyAlwaysSpDamage(location,{...properties,spDamage:1},...rest);
+  }
   for(const e of deferred.get(properties)??[]){
-   e.applied=!Array.from(this.system.statusEffectImmunities??[]).includes(e.statusEffect);
+   e.applied=!weImmune(this,e.statusEffect);
   }
   return result;
  });

@@ -1,5 +1,5 @@
 import {tables} from './tables.mjs';
-import {equipment} from './equipment.mjs';
+import {equipment,weSchools,weHitConditions} from './equipment.mjs';
 import {macros} from './macros.mjs';
 import {bestiary} from './bestiary.mjs';
 import {integrate} from './integrated.mjs';
@@ -43,12 +43,12 @@ try {
   }
 } finally {await db.close()}
 
-fs.writeFileSync(join(out,'main.mjs'),fs.readFileSync('main.mjs','utf8')+'\nconst lifeTables='+fs.readFileSync('lifepath.json','utf8')+';\n'+fs.readFileSync('lifepath.mjs','utf8')+'\nconst equipmentCatalog='+JSON.stringify(gearData)+';\n'+fs.readFileSync('mechanics.mjs','utf8'));
+fs.writeFileSync(join(out,'main.mjs'),fs.readFileSync('main.mjs','utf8')+'\nconst lifeTables='+fs.readFileSync('lifepath.json','utf8')+';\n'+fs.readFileSync('lifepath.mjs','utf8')+'\nconst equipmentCatalog='+JSON.stringify(gearData)+';\n'+'const weSchools='+JSON.stringify(weSchools)+',weHitConditions='+JSON.stringify(weHitConditions)+';\n'+fs.readFileSync('combat.mjs','utf8')+'\n'+fs.readFileSync('mechanics.mjs','utf8'));
 fs.writeFileSync(join(out,'module.json'),JSON.stringify({
-  id:'witcher-expanded',title:'Witcher Expanded',version:'0.14.3',
+  id:'witcher-expanded',title:'Witcher Expanded',version:'0.15.0',
   url:'https://github.com/KnightArno/foundry',
   manifest:'https://raw.githubusercontent.com/KnightArno/foundry/main/module.json',
-  download:'https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.14.3.zip',
+  download:'https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.15.0.zip',
   compatibility:{minimum:'11',maximum:'14'},
   relationships:{systems:[{id:process.argv[2] || 'TheWitcherTRPG',type:'system'}]},
   esmodules:['main.mjs'],packs:[...await rules(tmp,out,process.argv[2] || 'TheWitcherTRPG'),await bestiary(tmp,out,process.argv[2] || 'TheWitcherTRPG',actors),...books.packs,...await macros(tmp,out),...await tables(tmp,out),{name:'sources',label:'Indeks źródeł',path,type:'JournalEntry',ownership:{PLAYER:'OBSERVER',ASSISTANT:'OWNER'}}]

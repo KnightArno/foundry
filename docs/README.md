@@ -1,4 +1,4 @@
-# Witcher Expanded 0.14.3
+# Witcher Expanded 0.15.0
 
 ## Instalacja i aktualizacja
 
@@ -63,3 +63,11 @@ Nowe tokeny z kompendium zajmują od 0,5×0,5 do 4×4 pól. To dobór modułu na
 Bestiariusz pokazuje tylko wiedzę i progi ze źródeł. 66 wpisów ma oceny zgodne ze skalą systemu. Oryginalne oceny Aardvark i The Maiden Surrounded by Butterflies są w notatkach. Brakujące oceny pozostają puste.
 
 W zakładce tabel kompendiów otwórz **Witcher • Tabele losowe** (147 tabel, m.in. ścieżki życia, rany krytyczne, pech i trafienia) lub **Witcher • Łupy** (74 tabele dla MG). Rzut tabeli łupów ustala pierwszą zmienną ilość, a dalsze rzuty są osadzone w wyniku. Ułamki sztuk zaokrąglamy w górę. Wynik nie dodaje przedmiotów do ekwipunku.
+
+## Efekty trafień i runy w 0.15.0
+
+- Po obronie oznacz cel klawiszem T i użyj **Apply** na wyniku obrażeń. Liczy się wynik procentowy już wylosowany na czacie. Krwawienie, trucizna i choroba z broni wymagają utraty HP lub STA. **Reverse** cofa nowe stany, zachowując istniejące wcześniej.
+- Immunity na ogień blokuje całe trafienie ogniem przed osłoną i pancerzem. Przy cięciu z szansą podpalenia blokuje sam stan. Resistance na ogień zmniejsza obrażenia o połowę. Moduł odczytuje identyfikatory stanów, angielskie nazwy odporności oraz zerowy mnożnik typu obrażeń. Reguły fabularne, np. zakaz magicznego wykrycia, rozstrzyga MG.
+- Przeciągnij runę z ekwipunku lub kompendium na wiersz broni. Potwierdź osadzenie. Zwykła runa zajmuje jedno gniazdo, słowo mniejsze wymaga dwóch, większe trzech. Przed osadzeniem słowa usuń pozostałe ulepszenia. Moduł nie niszczy dotychczasowych run. Przy rzucie obrażeń z **Runeword: Burning** wybierz ogień lub anuluj, by zachować oryginalny typ. Burning nie podpala. Dazhbog daje oddzielną szansę podpalenia.
+- Dla czarów z obrażeniami użyj **Damage → Apply**. Przykładowo Igni i Aenye zadają obrażenia od ognia, a Alzur’s Thunder od elektryczności z szansą podpalenia. W przypadku Water Jet wybierz rodzaj obrażeń. Dla nowych formuł Water Jet, Bekker’s Rockslide i Van Adelaide’s Gale użyj wpisów z aktualnego kompendium.
+- Po rozstrzygnięciu obrony możesz zastosować efekt bezpośrednio z karty rzutu m.in. dla Axii, Somne, Aard, Aard Sweep, Yrden, Rhewi, Blinding Dust, Vahila’s Smoke i Cursed Illness. Oznacz rzucającego dla Quen, Active Shield i Cloak. Magic Healing oraz Blessing of Healing przywracają 3 HP za jedną rundę. Nie używaj jednocześnie systemowego leczenia lub osłony i Apply. Kolejne rundy, wyjście z obszaru, odrzut, testy obrony oraz zakończenie stanów zależne od warunków rozstrzygaj w grze.

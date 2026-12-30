@@ -2455,6 +2455,172 @@ async function generateLife({mode,age,race,region,academy,training,risks,manual,
 }
 
 const equipmentCatalog={"weapon/Iron Long Sword":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Arming Sword":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Gleddyf":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Hunter’s Falchion":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Krigsverd":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Esboda":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Kord":{"weapon":{"text":"Bleeding (25%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Vicovarian Blade":{"weapon":{"text":"Balanced","reach":false,"stun":null,"balanced":2,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Torrwr":{"weapon":{"text":"Bleeding (50%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Dagger":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Stiletto":{"weapon":{"text":"Concealment","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Poniard":{"weapon":{"text":"Bleed (25%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Jambiya":{"weapon":{"text":"Bleed (25%) Armor Piercing","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Hand Axe":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Battle Axe":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Berserker’s Axe":{"weapon":{"text":"Ablating Bleeding (25%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Brass Knuckles":{"weapon":{"text":"Brawling","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":true},"availability":{"value":"Everywhere","source":"table"}},"weapon/Mace":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Highland Mauler":{"weapon":{"text":"Stun (-2) Meteorite","reach":false,"stun":2,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Spear":{"weapon":{"text":"Long Reach","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Pole Axe":{"weapon":{"text":"Long Reach","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Red Halberd":{"weapon":{"text":"Long Reach","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Staff":{"weapon":{"text":"Long Reach Focus (1)","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Hooked Staff":{"weapon":{"text":"Long Reach Focus (1) Grappling","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Iron Staff":{"weapon":{"text":"Long Reach Focus (2)","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Crystal Staff":{"weapon":{"text":"Long Reach Focus (3) Greater Focus","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Throwing Knife":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Throwing Axe":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Orion":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Short Bow":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Long Bow":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/War Bow":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Hand Crossbow":{"weapon":{"text":"Slow Reload","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Crossbow":{"weapon":{"text":"Slow Reload","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Monster Hunter’s Crossbow":{"weapon":{"text":"Slow Reload Armor Piercing","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Elven Messer":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Vrihedd Cavalry Sword":{"weapon":{"text":"Bleed (25%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Meteorite Sword":{"weapon":{"text":"Balanced Meteorite","reach":false,"stun":null,"balanced":2,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Gnomish Gwyhyr":{"weapon":{"text":"Bleed (50%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Tir Tochair Blade":{"weapon":{"text":"Bleed (25%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Halfling Rondel":{"weapon":{"text":"Armor Piercing","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Dwarven Cleaver":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Dwarven Axe":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Gnomish Black Axe":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Mahakaman Martell":{"weapon":{"text":"Armor Piercing","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Meteorite Chain Mace":{"weapon":{"text":"Grappling Meteorite","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Dwarven Pole Hammer":{"weapon":{"text":"Long Reach Stun (-2)","reach":true,"stun":2,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Elven Glaive":{"weapon":{"text":"Long Reach Bleed (25%)","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Gnomish Staff":{"weapon":{"text":"Long Reach Focus (3)","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Elven Walking Staff":{"weapon":{"text":"Long Reach Focus (3) Greater Focus","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Elven Travel Bow":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Elven Zefar":{"weapon":{"text":"Improved Armor Piercing","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Gnomish Hand Crossbow":{"weapon":{"text":"Slow Reload","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Dwarven Heavy Crossbow":{"weapon":{"text":"Slow Reload","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Flail":{"weapon":{"text":"Grappling Armor Piercing","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Lamia":{"weapon":{"text":"Long Reach Grapple Bleed (100%)","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Mancatcher":{"weapon":{"text":"Long Reach Grappling","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Parrying Dagger":{"weapon":{"text":"-2 to Parrying Penalty","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Whip":{"weapon":{"text":"Long Reach Grappling","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Blunted Lance":{"weapon":{"text":"Long Reach, Charging, Non-Lethal","reach":true,"stun":null,"balanced":0,"charging":true,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Ducal Sword":{"weapon":{"text":"Armor Piercing","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Flamberge":{"weapon":{"text":"Long Reach, Ablating","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Horseman’s Hammer":{"weapon":{"text":"Charging","reach":false,"stun":null,"balanced":0,"charging":true,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Partisan":{"weapon":{"text":"Long Reach, Bleed (25%)","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Peasant’s Maul":{"weapon":{"text":"Ablating","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Viroledan Blade":{"weapon":{"text":"Balanced, Bleed (30%), Poison (30%)","reach":false,"stun":null,"balanced":2,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/War Lance":{"weapon":{"text":"Long Reach, Charging","reach":true,"stun":null,"balanced":0,"charging":true,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Huntsman’s Crossbow":{"weapon":{"text":"Slow Reload","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Druid’s Sickle":{"weapon":{"text":"Grappling Bleed (30%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Poor","source":"table"}},"weapon/Bloodstone Dagger":{"weapon":{"text":"Bleed (25%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Staff of Binding":{"weapon":{"text":"Long Reach, Focus (3), Greater Focus","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/True Staff of Binding":{"weapon":{"text":"Long Reach Focus (3) Greater Focus","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Witcher’s Steel Sword":{"weapon":{"text":"Armor Piercing Meteorite","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Witcher’s Silver Sword":{"weapon":{"text":"Silver (3d6)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Branch Club":{"weapon":{"text":"Reach 2m, Stun +1","reach":true,"stun":1,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Vran • Fangs":{"weapon":{"text":"Poison (50%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Natural","source":"anatomy"}},"weapon/Werebbub • Razor Teeth":{"weapon":{"text":"Improved Armor Piercing","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Natural","source":"anatomy"}},"weapon/Standard":{"weapon":{"text":"","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Everywhere","source":"table"}},"weapon/Blunt":{"weapon":{"text":"Non-Lethal","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Broadhead":{"weapon":{"text":"Bleeding (100%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Bodkin":{"weapon":{"text":"Armor Piercing","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Common","source":"table"}},"weapon/Elven Burrower":{"weapon":{"text":"Bleeding (100%) See Side Bar","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Dwarven Impact":{"weapon":{"text":"Ablating","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false},"availability":{"value":"Rare","source":"table"}},"weapon/Explosive":{"weapon":{"text":"4d6 na wszystkie lokacje w promieniu 2 m.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Split":{"weapon":{"text":"Pełne obrażenia w losową lokację za każdy punkt przewagi nad obroną, maks. 3.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Tracking":{"weapon":{"text":"Trop zapachowy poniżej 12 godz. bez testu, dopóki pocisk pozostaje w ciele.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"armor/Redanian Greaves":{"availability":{"value":"Poor","source":"table"}},"armor/Hindarsfjall Heavy Chausses":{"availability":{"value":"Rare","source":"table"}},"armor/Nilfgaardian Greaves":{"availability":{"value":"Rare","source":"table"}},"armor/Leather Shield":{"availability":{"value":"Everywhere","source":"table"}},"armor/Steel Buckler":{"availability":{"value":"Common","source":"table"}},"armor/Temerian Shield":{"availability":{"value":"Common","source":"table"}},"armor/Skellige Raider Shield":{"availability":{"value":"Poor","source":"table"}},"armor/Kaedweni Shield":{"availability":{"value":"Poor","source":"table"}},"armor/Steel Kite Shield":{"availability":{"value":"Common","source":"table"}},"armor/Pavise":{"availability":{"value":"Poor","source":"table"}},"armor/Nilfgaardian Pavise":{"availability":{"value":"Rare","source":"table"}},"armor/Halfling Protective Doublet":{"availability":{"value":"Rare","source":"table"}},"armor/Gnomish Chain":{"availability":{"value":"Rare","source":"table"}},"armor/Dwarven Cloak":{"availability":{"value":"Rare","source":"table"}},"armor/Scoia’tael Armor":{"availability":{"value":"Rare","source":"table"}},"armor/Gnomish Dragoon Armor":{"availability":{"value":"Rare","source":"table"}},"armor/Mahakaman Plate Armor":{"availability":{"value":"Rare","source":"table"}},"armor/Gnomish Buckler":{"availability":{"value":"Rare","source":"table"}},"armor/Elven Shield":{"availability":{"value":"Rare","source":"table"}},"armor/Mahakaman Pavise":{"availability":{"value":"Rare","source":"table"}},"armor/Verden Archer’s Hood":{"availability":{"value":"Common","source":"table"}},"armor/Double Woven Hood":{"availability":{"value":"Poor","source":"table"}},"armor/Spectacled Helm":{"availability":{"value":"Common","source":"table"}},"armor/Chain Coif":{"availability":{"value":"Everywhere","source":"table"}},"armor/Armored Hood":{"availability":{"value":"Common","source":"table"}},"armor/Temerian Armet":{"availability":{"value":"Poor","source":"table"}},"armor/Great Helm":{"availability":{"value":"Rare","source":"table"}},"armor/Skellige Helm":{"availability":{"value":"Poor","source":"table"}},"armor/Nilfgaardian Helm":{"availability":{"value":"Rare","source":"table"}},"armor/Gambeson":{"availability":{"value":"Everywhere","source":"table"}},"armor/Aedirnian Gambeson":{"availability":{"value":"Poor","source":"table"}},"armor/Double Woven Gambeson":{"availability":{"value":"Poor","source":"table"}},"armor/Brigandine":{"availability":{"value":"Common","source":"table"}},"armor/Redanian Halberdier’s Armor":{"availability":{"value":"Poor","source":"table"}},"armor/Lyrian Leather Jacket":{"availability":{"value":"Rare","source":"table"}},"armor/Plate Armor":{"availability":{"value":"Rare","source":"table"}},"armor/Hindarsfjall Heavy Armor":{"availability":{"value":"Rare","source":"table"}},"armor/Nilfgaardian Plate Armor":{"availability":{"value":"Rare","source":"table"}},"armor/Cavalry Trousers":{"availability":{"value":"Common","source":"table"}},"armor/Padded Trousers":{"availability":{"value":"Common","source":"table"}},"armor/Double Woven Trousers":{"availability":{"value":"Poor","source":"table"}},"armor/Armored Trousers":{"availability":{"value":"Everywhere","source":"table"}},"armor/Lyrian Leather Trousers":{"availability":{"value":"Rare","source":"table"}},"armor/Plate Greaves":{"availability":{"value":"Rare","source":"table"}},"weapon/Devine":{"weapon":{"text":"Greater Focus (Air Magic) Stun (2) Armor Piercing Meteorite","reach":false,"stun":2,"balanced":0,"charging":false,"brawling":false}},"weapon/Cleaver Hood":{"weapon":{"text":"Armor Piercing Balanced (+5) Meteorite","reach":false,"stun":null,"balanced":5,"charging":false,"brawling":false}},"weapon/Wolf":{"weapon":{"text":"Armor Piercing Bleed (75%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Caroline":{"weapon":{"text":"Greater Focus (Water) +25 Health Points Balanced Bleed (75%)","reach":false,"stun":null,"balanced":2,"charging":false,"brawling":false}},"weapon/Thorn":{"weapon":{"text":"Bleed (75%) Poison (100%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Decapitator":{"weapon":{"text":"Balanced Bleed (100%) Meteorite","reach":false,"stun":null,"balanced":2,"charging":false,"brawling":false}},"weapon/Ogh’r":{"weapon":{"text":"Stun (4) Balanced","reach":false,"stun":4,"balanced":2,"charging":false,"brawling":false}},"weapon/The Abyss Guard":{"weapon":{"text":"Freeze (75%) Greater Focus (Water) Long Reach","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Succubus’ Wand":{"weapon":{"text":"Long Reach Fire (25%) +2 Seduction Greater Focus (Fire) Focus (5)","reach":true,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/The Moon Bow":{"weapon":{"text":"Freeze (75%) Balanced +3 Damage to Wraiths","reach":false,"stun":null,"balanced":2,"charging":false,"brawling":false}},"weapon/Red Death":{"weapon":{"text":"Poison (100%) +3 Hex Weaving & Resist Magic","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Fate":{"weapon":{"text":"Silver (6d6+4) Greater Focus (Water & Fire) Stagger (75%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Moon Blade":{"weapon":{"text":"Silver (7d6+4) Greater Focus","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Maugrim":{"weapon":{"text":"Silver (6d6+4) Greater Focus (Earth & Water) Balanced Freeze (75%)","reach":false,"stun":null,"balanced":2,"charging":false,"brawling":false}},"enhancement/Chain Mail • Armor Enhancement":{"availability":{"value":"Poor","source":"table"}},"enhancement/Dwarven • Armor Enhancement":{"availability":{"value":"Rare","source":"table"}},"enhancement/Elven • Armor Enhancement":{"availability":{"value":"Rare","source":"table"}},"enhancement/Fiber • Armor Enhancement":{"availability":{"value":"Everywhere","source":"table"}},"enhancement/Hardened Leather • Armor Enhancement":{"availability":{"value":"Common","source":"table"}},"enhancement/Steel • Armor Enhancement":{"availability":{"value":"Poor","source":"table"}},"enhancement/Studded Leather • Armor Enhancement":{"availability":{"value":"Common","source":"table"}},"valuable/Saddle":{"availability":{"value":"Everywhere","source":"table"}},"valuable/Cavalry Saddle":{"availability":{"value":"Poor","source":"table"}},"valuable/Racing Saddle":{"availability":{"value":"Common","source":"table"}},"valuable/Blinders":{"availability":{"value":"Everywhere","source":"table"}},"valuable/Racing Blinders":{"availability":{"value":"Common","source":"table"}},"valuable/Saddlebags":{"availability":{"value":"Everywhere","source":"table"}},"valuable/Military Saddlebags":{"availability":{"value":"Poor","source":"table"}},"valuable/Leather Barding":{"availability":{"value":"Poor","source":"table"}},"valuable/Chain Barding":{"availability":{"value":"Rare","source":"table"}},"valuable/Alchemy Set":{"availability":{"value":"Poor","source":"table"}},"valuable/Amulet, Gemstone":{"availability":{"value":"Rare","source":"table"}},"valuable/Amulet, Simple":{"availability":{"value":"Rare","source":"table"}},"valuable/Cooking Tools":{"availability":{"value":"Everywhere","source":"table"}},"valuable/Crafting Tools":{"availability":{"value":"Common","source":"table"}},"valuable/Disguise Kit":{"availability":{"value":"Poor","source":"table"}},"valuable/Fine Art Tools":{"availability":{"value":"Common","source":"table"}},"valuable/Fishing Gear":{"availability":{"value":"Everywhere","source":"table"}},"valuable/Forgery Kit":{"availability":{"value":"Poor","source":"table"}},"valuable/Makeup Kit":{"availability":{"value":"Everywhere","source":"table"}},"valuable/Merchant’s Tools":{"availability":{"value":"Common","source":"table"}},"valuable/Surgeon’s Kit":{"availability":{"value":"Common","source":"table"}},"valuable/Telecommunicator":{"availability":{"value":"Rare","source":"table"}},"valuable/Thieves’ Tools":{"availability":{"value":"Poor","source":"table"}},"valuable/Tinker’s Forge":{"availability":{"value":"Poor","source":"table"}},"valuable/Writing Kit":{"availability":{"value":"Everywhere","source":"table"}},"valuable/Ice Skates":{"availability":{"value":"Common","source":"table"}},"valuable/Goat Skin Mantle":{"availability":{"value":"Rare","source":"table"}},"valuable/Earthly Ribbons":{"availability":{"value":"Rare","source":"table"}},"valuable/Cerebral Elixir":{"availability":{"value":"Rare","source":"table"}},"valuable/Wand of Banishment":{"availability":{"value":"Rare","source":"table"}},"component/Ashes":{"availability":{"value":"Everywhere","source":"table"}},"component/Coal":{"availability":{"value":"Common","source":"table"}},"component/Cotton":{"availability":{"value":"Common","source":"table"}},"component/Double Woven Linen":{"availability":{"value":"Poor","source":"table"}},"component/Glass":{"availability":{"value":"Poor","source":"table"}},"component/Hardened Timber":{"availability":{"value":"Poor","source":"table"}},"component/Linen":{"availability":{"value":"Common","source":"table"}},"component/Oil":{"availability":{"value":"Common","source":"table"}},"component/Resin":{"availability":{"value":"Common","source":"table"}},"component/Silk":{"availability":{"value":"Poor","source":"table"}},"component/Thread":{"availability":{"value":"Common","source":"table"}},"component/Timber":{"availability":{"value":"Everywhere","source":"table"}},"component/Wax":{"availability":{"value":"Common","source":"table"}},"component/Beast Bones":{"availability":{"value":"Common","source":"table"}},"component/Cow Hide":{"availability":{"value":"Common","source":"table"}},"component/Draconid Leather":{"availability":{"value":"Rare","source":"table"}},"component/Draconid Scales":{"availability":{"value":"Rare","source":"table"}},"component/Feathers":{"availability":{"value":"Everywhere","source":"table"}},"component/Hardened Leather":{"availability":{"value":"Poor","source":"table"}},"component/Leather":{"availability":{"value":"Common","source":"table"}},"component/Lyrian Leather":{"availability":{"value":"Poor","source":"table"}},"component/Wolf Hide":{"availability":{"value":"Common","source":"table"}},"component/Darkening Oil":{"availability":{"value":"Poor","source":"table"}},"component/Drake Oil":{"availability":{"value":"Poor","source":"table"}},"component/Ester Grease":{"availability":{"value":"Common","source":"table"}},"component/Etching Acid":{"availability":{"value":"Common","source":"table"}},"component/Fifth Essence":{"availability":{"value":"Rare","source":"table"}},"component/Ogre Wax":{"availability":{"value":"Common","source":"table"}},"component/Sharpening Grit":{"availability":{"value":"Poor","source":"table"}},"component/Tanning Herbs":{"availability":{"value":"Common","source":"table"}},"component/Dark Iron":{"availability":{"value":"Rare","source":"table"}},"component/Dark Steel":{"availability":{"value":"Rare","source":"table"}},"component/Dimeritium":{"availability":{"value":"Rare","source":"table"}},"component/Gemstone":{"availability":{"value":"Rare","source":"table"}},"component/Glowing Ore":{"availability":{"value":"Rare","source":"table"}},"component/Gold":{"availability":{"value":"Rare","source":"table"}},"component/Iron":{"availability":{"value":"Poor","source":"table"}},"component/Mahakaman Dimeritium":{"availability":{"value":"Rare","source":"table"}},"component/Mahakaman Steel":{"availability":{"value":"Poor","source":"table"}},"component/Meteorite":{"availability":{"value":"Rare","source":"table"}},"component/River Clay":{"availability":{"value":"Poor","source":"table"}},"component/Silver":{"availability":{"value":"Rare","source":"table"}},"component/Steel":{"availability":{"value":"Poor","source":"table"}},"component/Stone":{"availability":{"value":"Everywhere","source":"table"}},"component/Tretogor Steel":{"availability":{"value":"Poor","source":"table"}},"component/Zerrikanian Powder":{"availability":{"value":"Poor","source":"table"}},"component/Balisse Fruit":{"availability":{"value":"Common","source":"table"}},"component/Barley":{"availability":{"value":"Common","source":"table"}},"component/Calcium Equum":{"availability":{"value":"Common","source":"table"}},"component/Crow’s Eye":{"availability":{"value":"Poor","source":"table"}},"component/Ghoul Claw":{"availability":{"value":"Rare","source":"table"}},"component/Nekker Teeth":{"availability":{"value":"Poor","source":"table"}},"component/Sewant Mushrooms":{"availability":{"value":"Poor","source":"table"}},"component/Troll Hide":{"availability":{"value":"Rare","source":"table"}},"component/White Myrtle Petals":{"availability":{"value":"Common","source":"table"}},"component/Celandine":{"availability":{"value":"Common","source":"table"}},"component/Drowner Brain":{"availability":{"value":"Poor","source":"table"}},"component/Han Fiber":{"availability":{"value":"Poor","source":"table"}},"component/Hag Teeth":{"availability":{"value":"Rare","source":"table"}},"component/Lunar Shards":{"availability":{"value":"Rare","source":"table"}},"component/Nekker Heart":{"availability":{"value":"Poor","source":"table"}},"component/Wine Stone":{"availability":{"value":"Rare","source":"table"}},"component/Allspice Root":{"availability":{"value":"Poor","source":"table"}},"component/Berbercane Fruit":{"availability":{"value":"Common","source":"table"}},"component/Essence of Wraith":{"availability":{"value":"Rare","source":"table"}},"component/Ginatia Petals":{"availability":{"value":"Poor","source":"table"}},"component/Hellebore Petals":{"availability":{"value":"Poor","source":"table"}},"component/Pearl":{"availability":{"value":"Rare","source":"table"}},"component/Quicksilver Solution":{"availability":{"value":"Rare","source":"table"}},"component/Scleroderm":{"availability":{"value":"Everywhere","source":"table"}},"component/Balisse Leaves":{"availability":{"value":"Common","source":"table"}},"component/Ducal Water":{"availability":{"value":"Common","source":"table"}},"component/Fool’s Parsley":{"availability":{"value":"Everywhere","source":"table"}},"component/Ghoul Marrow":{"availability":{"value":"Rare","source":"table"}},"component/Honeysuckle":{"availability":{"value":"Common","source":"table"}},"component/Optima Mater":{"availability":{"value":"Rare","source":"table"}},"component/Sulfur":{"availability":{"value":"Common","source":"table"}},"component/Cortinarius":{"availability":{"value":"Poor","source":"table"}},"component/Essence of Water":{"availability":{"value":"Rare","source":"table"}},"component/Infused Dust":{"availability":{"value":"Rare","source":"table"}},"component/Mistletoe":{"availability":{"value":"Poor","source":"table"}},"component/Nekker Claw":{"availability":{"value":"Poor","source":"table"}},"component/Troll Liver":{"availability":{"value":"Rare","source":"table"}},"component/Werewolf Saliva":{"availability":{"value":"Rare","source":"table"}},"component/Chitin":{"availability":{"value":"Rare","source":"table"}},"component/Endrega Saliva":{"availability":{"value":"Poor","source":"table"}},"component/Griffin Egg":{"availability":{"value":"Rare","source":"table"}},"component/Griffin Feathers":{"availability":{"value":"Rare","source":"table"}},"component/Mandrake Root":{"availability":{"value":"Rare","source":"table"}},"component/Phosphorus":{"availability":{"value":"Poor","source":"table"}},"component/Wolfsbane":{"availability":{"value":"Poor","source":"table"}},"component/Fiend’s Eye":{"availability":{"value":"Rare","source":"table"}},"component/Light Essence":{"availability":{"value":"Poor","source":"table"}},"component/Siren Vocal Chords":{"availability":{"value":"Rare","source":"table"}},"component/Vampire Saliva":{"availability":{"value":"Rare","source":"table"}},"component/Verbena":{"availability":{"value":"Poor","source":"table"}},"component/Wolf’s Aloe Leaves":{"availability":{"value":"Poor","source":"table"}},"component/Wyvern Eyes":{"availability":{"value":"Rare","source":"table"}},"component/Arachas Venom":{"availability":{"value":"Rare","source":"table"}},"component/Bryonia":{"availability":{"value":"Common","source":"table"}},"component/Drowner Tongue":{"availability":{"value":"Rare","source":"table"}},"component/Fiend Dung":{"availability":{"value":"Rare","source":"table"}},"component/Grave Hag Tongue":{"availability":{"value":"Rare","source":"table"}},"component/Green Mold":{"availability":{"value":"Common","source":"table"}},"component/Vampire Teeth":{"availability":{"value":"Rare","source":"table"}},"component/Venom Extract":{"availability":{"value":"Poor","source":"table"}},"component/Arachas Eyes":{"availability":{"value":"Rare","source":"table"}},"component/Dog Tallow":{"availability":{"value":"Common","source":"table"}},"component/Dwarven Immortelle":{"availability":{"value":"Rare","source":"table"}},"component/Endrega Embryo":{"availability":{"value":"Rare","source":"table"}},"component/Golem Heart":{"availability":{"value":"Rare","source":"table"}},"component/Grave Hag Ear":{"availability":{"value":"Rare","source":"table"}},"component/Specter Dust":{"availability":{"value":"Poor","source":"table"}},"component/Wyvern Egg":{"availability":{"value":"Rare","source":"table"}},"component/Bear Fat":{"availability":{"value":"Poor","source":"table"}},"component/Bear Hide":{"availability":{"value":"Poor","source":"table"}},"component/Bes Horn":{"availability":{"value":"Rare","source":"table"}},"component/Mari Lwyd Skull":{"availability":{"value":"Rare","source":"table"}},"alchemical/Acid Solution":{"availability":{"value":"Poor","source":"table"}},"alchemical/Adda’s Tomb":{"availability":{"value":"Common","source":"table"}},"alchemical/Alchemical Adhesive":{"availability":{"value":"Common","source":"table"}},"alchemical/Base Powder":{"availability":{"value":"Common","source":"table"}},"alchemical/Black Venom":{"availability":{"value":"Common","source":"table"}},"alchemical/Bredan’s Fury":{"availability":{"value":"Rare","source":"table"}},"alchemical/Chloroform":{"availability":{"value":"Common","source":"table"}},"alchemical/Clotting Powder":{"availability":{"value":"Common","source":"table"}},"alchemical/Fisstech":{"availability":{"value":"Poor","source":"table"}},"alchemical/Hallucinogen":{"availability":{"value":"Common","source":"table"}},"alchemical/Invisible Ink":{"availability":{"value":"Common","source":"table"}},"alchemical/Numbing Herbs":{"availability":{"value":"Everywhere","source":"table"}},"alchemical/Pantagran’s Elixir":{"availability":{"value":"Poor","source":"table"}},"alchemical/Perfume Potion":{"availability":{"value":"Poor","source":"table"}},"alchemical/Poisoner’s Friend":{"availability":{"value":"Common","source":"table"}},"alchemical/Quick Fire":{"availability":{"value":"Poor","source":"table"}},"alchemical/Smelling Salts":{"availability":{"value":"Common","source":"table"}},"alchemical/Sterilizing Fluid":{"availability":{"value":"Common","source":"table"}},"alchemical/Succubus’ Breath":{"availability":{"value":"Common","source":"table"}},"alchemical/Talgar’s Tears":{"availability":{"value":"Poor","source":"table"}},"alchemical/Wives’ Tears Potion":{"availability":{"value":"Poor","source":"table"}},"alchemical/Zerrikanian Fire":{"availability":{"value":"Poor","source":"table"}},"alchemical/Anabolic Steroids":{"availability":{"value":"Rare","source":"table"}},"alchemical/Last Hope":{"availability":{"value":"Rare","source":"table"}},"alchemical/Lightning":{"availability":{"value":"Rare","source":"table"}},"alchemical/Mongoose":{"availability":{"value":"Rare","source":"table"}},"alchemical/Strider":{"availability":{"value":"Rare","source":"table"}},"alchemical/Tempest":{"availability":{"value":"Rare","source":"table"}},"alchemical/Berserker’s Brew":{"availability":{"value":"Rare","source":"table"}},"alchemical/Cadaverine Solution":{"availability":{"value":"Poor","source":"table"}},"alchemical/Celestine":{"availability":{"value":"Poor","source":"table"}},"alchemical/Summer Ointment":{"availability":{"value":"Common","source":"table"}},"weapon/Dancing Star":{"weapon":{"text":"Fire (100%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Devil’s Puffball":{"weapon":{"text":"Poison (100%) Devil’s Puffball does double poison damage.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Dimeritium Bomb":{"weapon":{"text":"Negates the use of magic in this area for 20 rounds.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Dragon’s Dream":{"weapon":{"text":"Zapłon gazu powoduje 5d6 obrażeń i 75% szans podpalenia.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Grapeshot":{"weapon":{"text":"Fire (25%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Samum":{"weapon":{"text":"Ogłuszenie −2 i ślepota na 6 rund.","reach":false,"stun":2,"balanced":0,"charging":false,"brawling":false}},"weapon/Moon Dust":{"weapon":{"text":"Ujawnia i materializuje na 20 rund, blokuje regenerację i przemiany.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Northern Wind":{"weapon":{"text":"Zamrożenie do 8 rund, trafienia lub Krzepy DC 18. Cios +2d6.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Biter":{"weapon":{"text":"N/A","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Clawer":{"weapon":{"text":"Krwawienie 80%.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Conflagration":{"weapon":{"text":"Fire (75%)","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Fury":{"weapon":{"text":"Wytrzymałość DC 18, przy porażce atak na najbliższego do zdanego testu.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Marker":{"weapon":{"text":"Znak i zapach na dobę. Wykrywanie i tropienie +5.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}},"weapon/Talgar Winter":{"weapon":{"text":"Zamrożenie do 8 rund, trafienia lub Krzepy DC 18. Cios +2d6.","reach":false,"stun":null,"balanced":0,"charging":false,"brawling":false}}};
+const weSchools={"fire":["Brand of Fire","Melgar’s Fire","Aenye","Flaming Vortex","Wave of Fire","Breath of Fire","Cleansing Fire","Igni","Fire Stream"],"electricity":["Alzur’s Thunder","Lightning Storm","Ball Lightning"],"ice":["Waves of the Naglfar","Tryferi Gaeaf","Merigold’s Hailstorm"]},weHitConditions={"Waves of the Naglfar":[["freeze",100]],"Tryferi Gaeaf":[["freeze",100]],"Lightning Storm":[["fire",75]],"Suffocate":[["staggered",100]],"Water Jet":[["prone",100]],"Bekker’s Rockslide":[["prone",100]]};
+// Names are the English compendium entries. The system suffixes socketed items with "(Applied)".
+function weRunes(item){
+ const s=item?.system;
+ if(!s)return [];
+ const actor=item.actor??item.parent;
+ return (s.enhancementItemIds?.length?s.enhancementItemIds.map(key=>actor?.items?.get?.(key)??s.enhancementItems?.find(i=>i.id===key)):s.enhancementItems??[])
+  .filter(Boolean).map(r=>r.name.replace(/\s*\(Applied\)\s*$/i,""));
+}
+const weRuneStatus={Dazhbog:"fire",Devanna:"bleed",Morana:"poison",Stribog:"staggered",Zoria:"freeze"};
+function wePrepareHit(item,damage){
+ const p=damage.properties;
+ const effects=p.effects??=[];
+ const add=(statusEffect,percentage)=>effects.push({name:"",statusEffect,percentage});
+ const runes=weRunes(item);
+ // Some system versions already merge effects when making the attack. Preserve independent rolls.
+ const counts=new Map();
+ for(const effect of [...(item.system.damageProperties?.effects??[]),...runes.filter(r=>weRuneStatus[r]).map(r=>({statusEffect:weRuneStatus[r],percentage:30}))]){
+  if(!effect.statusEffect)continue;
+  const key=effect.statusEffect+":"+effect.percentage;
+  const n=(counts.get(key)??0)+1;
+  counts.set(key,n);
+  if(effects.filter(e=>e.statusEffect===effect.statusEffect&&Number(e.percentage)===Number(effect.percentage)).length<n)add(effect.statusEffect,effect.percentage);
+ }
+ if(runes.includes("Svarog"))p.armorPiercing=true;
+ if(runes.includes("Runeword: Shearing"))p.weShearing=true;
+ if(runes.includes("Runeword: Burning")&&confirm("Burning · Zadać obrażenia od ognia? Anuluj, aby zachować zwykły typ obrażeń. Bez automatycznego podpalenia."))damage.type="fire";
+ if(item.type!=="spell")return;
+ for(const [type,names] of Object.entries(weSchools))if(names.includes(item.name))damage.type=type;
+ for(const [status,chance] of weHitConditions[item.name]??[])if(!effects.some(e=>e.statusEffect===status))add(status,chance);
+ if(item.name==="Tryferi Gaeaf")p.weFreezeOnWound=true;
+ if(item.name==="Anialwch")p.bypassesNaturalArmor=p.bypassesWornArmor=true;
+}
+const weConditions={
+ "Quen":[],"Active Shield":[],"Magic Healing":[],"Blessing of Healing":[],"Yrden":[],
+ "Blinding Dust":["blinded"],"Korath’s Breath":["blinded"],"Magic Flare":["blinded"],
+ "Vahila’s Smoke":["blinded","suffocation"],"Rhewi":["freeze"],"Cryokinesis":["freeze"],
+ "Pyrokinesis":["fire"],"Cloak":["invisible"],"Crystal Stasis":["unconscious"],
+ "Web of Lies":["stun"],"Axii":["stun"],"Somne":["stun"],"Geokinesis":["prone","staggered"],
+ "Aard":["staggered","prone"],"Aard Sweep":["prone","staggered"],"Cursed Illness":[]
+};
+function weCast(message){
+ if(message.type!=="attack"||message.rolls?.[0]?.options?.fumble)return;
+ const itemUuid=message.system?.attack?.itemUuid??message.system?.damage?.itemUuid;
+ const item=itemUuid&&globalThis.fromUuidSync?.(itemUuid);
+ if(item?.type!=="spell"||item.system.causeDamages)return;
+ const name=item.name;
+ if(!Object.hasOwn(weConditions,name))return;
+ // SpellItem.hbs displays the initial STA before reductions from focus.
+ const sta=Number(message.flavor?.match(/<\/b>\s*(\d+)\s*\[/i)?.[1]??item.system.stamina);
+ return {total:0,damage:{itemUuid,cast:name,caster:message.system.attacker,sta,properties:{effects:weConditions[name].map(statusEffect=>({statusEffect,percentage:100}))}}};
+}
+function weStatus(key){
+ const name=String(key).trim().toLowerCase().replace(/[\s_-]/g,"");
+ return ({bleeding:"bleed",burning:"fire",ignited:"fire",knockdown:"prone",stagger:"staggered",fear:"frightened",
+  blinding:"blinded",blind:"blinded",frozen:"freeze",poisoned:"poison",stunned:"stun",suffocating:"suffocation",
+  magicalcharms:"charm",magicalcharm:"charm",charms:"charm",magicalscanning:"magicscanning",deafened:"deaf",
+  reducedvision:"reducedVision",holdaction:"holdAction"})[name]??name;
+}
+function weImmune(actor,key){
+ if(!key)return false;
+ const s=actor.system;
+ const list=new Set([...Array.from(s.statusEffectImmunities??[]),...String(s.immunities??"").split(/[,;&\n]/)].map(weStatus));
+ const k=weStatus(key);
+ return s.damageTypeModification?.[k]?.multiplication===0||list.has(k)||(k==="ice"&&list.has("freeze"))||(k==="freeze"&&list.has("ice"));
+}
+async function wePercent(actor,chance,label){
+ if(chance>=100)return true;
+ if(!(chance>0))return false;
+ const roll=await new Roll("1d100").evaluate();
+ await roll.toMessage({speaker:ChatMessage.getSpeaker({actor}),flavor:label+" · "+chance+"%"});
+ return roll.total<=chance;
+}
+async function weResolve(actor,damage,total,options,applyDamage){
+ const props=damage.properties,cast=damage.cast;
+ if(cast==="Quen"||cast==="Active Shield"){
+  return actor.update({"system.derivedStats.shield.value":damage.sta*(cast==="Quen"?5:10)});
+ }
+ if(cast==="Magic Healing"||cast==="Blessing of Healing"){
+  const hp=actor.system.derivedStats.hp;
+  return actor.update({"system.derivedStats.hp.value":Math.min(hp.max,hp.value+3)});
+ }
+ if(cast==="Yrden"){
+  const [effect]=await actor.createEmbeddedDocuments("ActiveEffect",[{
+   name:cast,origin:damage.itemUuid,type:"base",transfer:false,duration:{rounds:5},
+   changes:["spd","ref"].map(key=>({key:"system.stats."+key+".totalModifiers",mode:2,value:String(-damage.sta),priority:20}))
+  }]);
+  damage.createdEffect=effect?.id;
+  return;
+ }
+ const stat=props.isNonLethal?"sta":"hp";
+ const before=actor.system.derivedStats?.[stat]?.value;
+ if(!cast){
+  // Suppress the system's fire-and-forget status pass. Resolve it once, after armor and HP.
+  const native={...props,effects:[]};
+  if(weImmune(actor,"silver"))native.silverDamage="";
+  await applyDamage(actor,options,total,{...damage,properties:native},stat,String(total));
+ }
+ const wounded=actor.system.derivedStats?.[stat]?.value<before;
+ if(cast==="Cursed Illness"){
+  const statusEffect=({2:"staggered",4:"stun",6:"poison"})[damage.sta];
+  props.effects=[{statusEffect,percentage:100}];
+ }
+ let knock;
+ if(cast==="Aard"||cast==="Aard Sweep")knock=await wePercent(actor,damage.sta*10,cast);
+ for(const effect of props.effects??[]){
+  const status=weStatus(effect.statusEffect);
+  if(!status)continue;
+  let success=effect.applied;
+  effect.applied=false;
+  if(weImmune(actor,status)){
+   (damage.resisted??=[]).push(status);
+   continue;
+  }
+  if(!cast&&!wounded&&(["bleed","poison","disease"].includes(status)||(status==="freeze"&&props.weFreezeOnWound)))continue;
+  if(knock!==undefined)success=(cast==="Aard"&&status==="staggered")||knock;
+  if(success==null)success=await wePercent(actor,Number(effect.percentage??100),status);
+  if(!success||actor.statuses?.has(status))continue;
+  if(CONFIG.statusEffects?.length&&!CONFIG.statusEffects.some(e=>e.id===status))continue;
+  await actor.toggleStatusEffect(status,{active:true});
+  effect.applied=true;
+  effect.statusEffect=status;
+ }
+}
+
+const weSocketBusy=new Set();
+async function weSocket(actor,weapon,rune){
+ if(!actor.isOwner||!rune||rune.type!=="enhancement"||!["rune","weapon"].includes(rune.system.type))throw Error("Wybierz runę do broni.");
+ if(rune.system.applied||Number(rune.system.quantity)<=0)throw Error("Runa niedostępna.");
+ if(rune.parent?.uuid&&rune.parent.uuid!==actor.uuid)throw Error("Przenieś runę do ekwipunku tej postaci.");
+ const ids=weapon.system.enhancementItemIds??[],word=rune.name.startsWith("Runeword:");
+ if((word&&ids.length)||weRunes(weapon).some(n=>n.startsWith("Runeword:")))throw Error("Słowo runiczne wymaga osobnej broni. Najpierw usuń obecne ulepszenia.");
+ const slots=word?(/^Greater/.test(rune.system.description)?3:2):1;
+ if(!(Number(weapon.system.enhancements)-ids.length>=slots))throw Error("Wymagane wolne gniazda: "+slots);
+ if(weSocketBusy.has(actor.uuid)||!confirm(rune.name+" → "+weapon.name+" · Umieścić w broni?"))return;
+ weSocketBusy.add(actor.uuid);
+ let created;
+ try{
+  const updates=[],split=rune.parent?.uuid===actor.uuid&&Number(rune.system.quantity)>1;
+  let socket=rune;
+  if(split||rune.parent?.uuid!==actor.uuid){
+   const data=rune.toObject();delete data._id;
+   data.system.quantity=1;data.system.applied=true;data.name+="(Applied)";
+   [created]=await actor.createEmbeddedDocuments("Item",[data]);
+   socket=created;
+   if(split)updates.push({_id:rune.id,"system.quantity":String(Number(rune.system.quantity)-1)});
+  }else updates.push({_id:rune.id,name:rune.name+"(Applied)","system.applied":true});
+  updates.push({_id:weapon.id,"system.enhancementItemIds":[...ids,socket.id]});
+  await actor.updateEmbeddedDocuments("Item",updates);
+ }catch(error){
+  if(created&&!weapon.system.enhancementItemIds?.includes(created.id))await created.delete();
+  throw error;
+ }finally{weSocketBusy.delete(actor.uuid)}
+}
+function weDropRune(event,actor){
+ const weapon=actor.items.get(event.target.closest("[data-item-id]")?.dataset.itemId);
+ if(weapon?.type!=="weapon")return;
+ let data;
+ try{data=JSON.parse(event.dataTransfer.getData("text/plain"))}catch{return}
+ if(data?.type!=="Item"||!data.uuid)return;
+ const pack=/^Compendium\.witcher-expanded\.(enhancements|enchantments)\./.test(data.uuid);
+ if(!pack&&globalThis.fromUuidSync?.(data.uuid)?.type!=="enhancement")return;
+ event.preventDefault();event.stopImmediatePropagation();
+ fromUuid(data.uuid).then(rune=>weSocket(actor,weapon,rune)).catch(error=>ui.notifications.warn(error.message));
+}
+
 // TheWitcherTRPG 13.0.1. Extend the native attack / defense / damage pipeline in memory.
 const weGear=item=>{
  const flags=item?.flags?.[id];
@@ -2503,9 +2669,9 @@ function modifyAttack(damage){
 }
 async function stunOnHit(actor,damage){
  const weapon=globalThis.fromUuidSync?.(damage.itemUuid)??damage.item;
- const penalty=weGear(weapon)?.weapon?.stun;
+ const penalty=weGear(weapon)?.weapon?.stun??(weRunes(weapon).includes("Triglav")?1:null);
  if(penalty==null||(!["head","torso"].includes(damage.location?.name)&&weapon.name!=="Samum")||!actor.isOwner)return;
- if(Array.from(actor.system.statusEffectImmunities??[]).includes("stun")||actor.statuses?.has("stun"))return;
+ if(weImmune(actor,"stun")||weImmune(actor,damage.type)||actor.statuses?.has("stun"))return;
  const limit=Math.min(10,Number(actor.system.coreStats.stun.current))-penalty;
  if(!Number.isFinite(limit))return;
  const roll=await new Roll("1d10").evaluate();
@@ -2540,6 +2706,8 @@ function itemSummary(item,preview){
    const glyph=element(tag,"i");glyph.className="fa-solid "+icon;glyph.setAttribute("aria-hidden","true");
    element(tag,"span",String(amount));
   }
+  const runes=weRunes(item);
+  if(runes.length)element(preview,"strong",runes.join(" · ")+" · ");
   if(g?.weapon?.text&&text!==g.weapon.text)element(preview,"strong",g.weapon.text+" · ");
   if(text)element(preview,"span",text);
   return {text,value};
@@ -2586,6 +2754,7 @@ const chatRoots=new WeakSet();
 function bindItemChat(root,actor){
  if(chatRoots.has(root))return;
  chatRoots.add(root);
+ root.addEventListener("drop",event=>weDropRune(event,actor),true);
  root.addEventListener("click",event=>{
   const button=event.target.closest(".item-chat");
   const itemId=button?.closest("[data-item-id]")?.dataset.itemId;
@@ -2637,12 +2806,16 @@ function weSheet(app,html){
   if(!preview.childElementCount)preview.remove();
  }
 }
-const weDamageBusy=new Set();
+const weDamageBusy=new Set(),weOriginalHit=new WeakMap();
 function weDamageRoll(message){
  if(!message.id||message.visible===false||message.isContentVisible===false)return;
+ const cast=weCast(message);
+ if(cast)return cast;
  const total=message.rolls?.[0]?.total;
  if(!Number.isFinite(total)||total<0)return;
- const damage=message.getFlag("TheWitcherTRPG","damage");
+ // Read the original successful rolls, before the native menu's deferred wound filter.
+ const raw=message.flags?.TheWitcherTRPG?.damage??message.getFlag("TheWitcherTRPG","damage");
+ const damage=weOriginalHit.get(raw)??raw;
  if(damage?.properties&&(damage.properties.damageToAllLocations||Number(damage.location?.locationFormula)>0))return {total,damage};
 }
 // Some native shield, SP and status writes are started without awaiting them.
@@ -2672,13 +2845,13 @@ async function weRecord(actor,message,damage,run){
  const changes=[];
  for(const [key,after] of weFields(actor)){
   const old=before.get(key);
-  if(old>after)changes.push([key,old,after]);
+  if(Number.isFinite(old)&&old!==after)changes.push([key,old,after]);
  }
  const statuses=new Set(damage.properties.effects?.filter(e=>e.applied).map(e=>e.statusEffect));
  const source=damage.itemUuid?globalThis.fromUuidSync?.(damage.itemUuid):null;
  const names=new Set(Array.from(source?.effects??[]).filter(e=>e.system?.applyOnDamage).map(e=>e.name));
  const effects=Array.from(actor.effects??[]).filter(e=>!existing.has(e.id)&&
-  (names.has(e.name)||Array.from(e.statuses??[]).some(s=>statuses.has(s)))).map(e=>e.id);
+  (damage.createdEffect===e.id||names.has(e.name)||Array.from(e.statuses??[]).some(s=>statuses.has(s)))).map(e=>e.id);
  return {messageId:message.id,changes,effects};
 }
 function weIndex(actor){
@@ -2739,29 +2912,40 @@ async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/T
  if(!actor.isOwner)throw Error("Obrażenia może rozliczyć MG lub właściciel celu.");
  const roll=weDamageRoll(message);
  if(!roll)throw Error("Brak danych obrażeń.");
- const {damage,total}=roll;
+ const {total}=roll;
+ const damage={...roll.damage,properties:{...roll.damage.properties,effects:(roll.damage.properties.effects??[]).map(e=>({...e}))}};
+ if(weImmune(actor,damage.type))throw Error("Odporność całkowita · "+actor.name+" · "+damage.type);
+ if(["Quen","Active Shield","Cloak"].includes(damage.cast)&&damage.caster&&damage.caster!==actor.uuid)
+  throw Error("Oznacz rzucającego czar jako cel.");
+ if(damage.cast==="Yrden"&&actor.effects?.some(e=>e.name==="Yrden"&&!e.disabled))throw Error("Yrden już działa na ten cel.");
+ if(["Aard","Aard Sweep","Cursed Illness","Quen","Active Shield","Yrden"].includes(damage.cast)&&!damage.sta){
+  damage.sta=Number(prompt("Ile STA wydano przed uwzględnieniem Focus?"));
+  if(!Number.isInteger(damage.sta)||damage.sta<=0)throw Error("Brak wartości STA.");
+ }
+ if(damage.cast==="Cursed Illness"&&![2,4,6].includes(damage.sta))throw Error("Cursed Illness wymaga 2, 4 lub 6 STA.");
  const options={newLocation:"Empty",isVulnerable:false,addOilDmg:false,
   resistNonSilver:!!actor.system.resistantNonSilver,resistNonMeteorite:!!actor.system.resistantNonMeteorite};
- if((options.resistNonSilver||options.resistNonMeteorite)&&!CONFIG.WITCHER.damageTypes.some(t=>t.value===damage.type))
+ if(!damage.cast&&(options.resistNonSilver||options.resistNonMeteorite)&&!CONFIG.WITCHER.damageTypes.some(t=>t.value===damage.type))
   throw Error("Nieznany typ obrażeń. Sprawdź odporności celu.");
  if(weDamageBusy.has(actor.uuid))throw Error("Trwa rozliczanie obrażeń tego celu.");
  weDamageBusy.add(actor.uuid);
  try{
-  const {applyDamage}=await load();
+  const {applyDamage}=damage.cast?{}:await load();
   const recent=weHistory(actor);
   if(weReceipts.has(message.id)||recent.some(r=>r===message.id||r.messageId===message.id))throw Error("Ten rzut został już użyty dla tego celu.");
   // The system can modify armor or shields before the HP update completes.
   await actor.setFlag("witcher-expanded","appliedDamage",[...recent.slice(-99),message.id]);
   try{
    const record=await weRecord(actor,message,damage,()=>
-    applyDamage(actor,options,total,{...damage},damage.properties.isNonLethal?"sta":"hp",String(total)));
+    weResolve(actor,damage,total,options,applyDamage));
    await actor.setFlag(id,"appliedDamage",[...recent.slice(-99),record]);
    weReceipts.set(message.id,actor);
   }catch(error){
    console.error(error);
    throw Error("System przerwał rozliczanie. Sprawdź pancerz, tarczę i punkty celu przed ręczną korektą.");
   }
-  return actor.name;
+  const statuses=damage.properties.effects.filter(e=>e.applied).map(e=>e.statusEffect);
+  return [actor.name,...statuses,...(damage.resisted??[]).map(k=>"odporność · "+k)].join(" · ");
  }finally{weDamageBusy.delete(actor.uuid)}
 }
 function weDamageButton(message,html){
@@ -2776,8 +2960,9 @@ function weDamageButton(message,html){
  bar.className="we-damage-actions";bar.dataset.rollId=message.id;
  bar.style.cssText="display:flex;align-items:center;gap:5px;margin-top:4px";
  const button=element(bar,"button","Apply");
+ const cast=weCast(message)?.damage.cast;
  button.type="button";button.className="we-apply";button.style.flex="1";
- button.title="Rozlicz obrażenia na jednym oznaczonym celu (T)";
+ button.title=cast?cast+" · Zastosuj po rozstrzygnięciu czaru (T)":"Rozlicz obrażenia na jednym oznaczonym celu (T)";
  wePaint(bar,message.id);
  bar.addEventListener("click",async event=>{
   event.stopPropagation();
@@ -2788,8 +2973,8 @@ function weDamageButton(message,html){
   try{
    if(action===button){
     const current=game.messages?.get(key)??message;
-    ui.notifications.info("Rozliczono obrażenia · "+await weApply(current));
-   }else ui.notifications.info("Cofnięto obrażenia · "+await weReverse(key));
+    ui.notifications.info("Zastosowano · "+await weApply(current));
+   }else ui.notifications.info("Cofnięto · "+await weReverse(key));
   }catch(error){ui.notifications.warn(error.message)}
   finally{weCardBusy.delete(key);wePaint(bar,key);weRefresh(key)}
  });
@@ -2816,7 +3001,7 @@ function installMechanics(){
  // Chat history may already have rendered by the time ready runs.
  if(typeof document!=="undefined")for(const row of document.querySelectorAll("[data-message-id]")){
   const message=game.messages?.get(row.dataset.messageId);
-  if(message&&row.querySelector(".damage-message"))weDamageButton(message,row);
+  if(message&&(row.querySelector(".damage-message")||weCast(message)))weDamageButton(message,row);
  }
  Hooks.on("updateChatMessage",message=>{
   if(!weDamageRoll(message))return;
@@ -2847,6 +3032,47 @@ function installMechanics(){
    return result;
   });
  }
+ extend(actor,"toggleStatusEffect",base=>function(key,options,...args){
+  if(options?.active!==false&&!this.statuses?.has(key)&&weImmune(this,key))return Promise.resolve(false);
+  return base.call(this,key,options,...args);
+ });
+ extend(actor,"calculateResistances",base=>function(total,damage,armor){
+  if(weImmune(this,damage.type))return 0;
+  const reduced=base.call(this,total,{...damage,damageProperties:damage.properties},armor);
+  const resist=String(this.system.resistances??"").split(/[,;&]/).some(s=>s.trim().toLowerCase()===damage.type);
+  if(!resist||reduced!==total)return reduced;
+  if(damage.type!=="fire"&&(damage.properties.armorPiercing||damage.properties.improvedArmorPiercing))return reduced;
+  return Math.floor(total/2);
+ });
+ // castSpell constructs the check synchronously before opening the native casting dialog.
+ const greater=new WeakSet();
+ extend(actor,"castSpell",base=>function(...args){
+  if(!this.items.some(w=>w.type==="weapon"&&w.system.equipped&&!w.system.isStored&&weRunes(w).includes("Veles"))||
+     !confirm("Rzucasz przez broń z Veles? Greater Focus +2 do trudności czaru."))return base.apply(this,args);
+  greater.add(this);
+  try{return base.apply(this,args)}finally{greater.delete(this)}
+ });
+ extend(actor,"addAllModifiers",base=>function(...args){
+  return base.apply(this,args)+(greater.has(this)?" +2[Greater Focus]":"");
+ });
+ extend(item,"update",base=>async function(delta,...args){
+  const value=delta["system.reliable"]??delta["system.reliability"]??delta.system?.reliable;
+  if(this.type==="weapon"&&Number(value)<this.system.reliable&&weRunes(this).includes("Chemobog")){
+   const roll=await new Roll("1d6").evaluate();
+   await roll.toMessage({speaker:ChatMessage.getSpeaker({actor:this.actor}),flavor:"Chemobog · 4–6"});
+   if(roll.total>=4){
+    delta={...delta};
+    delete delta["system.reliable"];delete delta["system.reliability"];
+    if(delta.system){delta.system={...delta.system};delete delta.system.reliable}
+   }
+  }
+  return base.call(this,delta,...args);
+ });
+ Hooks.on("preUpdateActor",(a,delta,options,user)=>{
+  const stat=delta.system?.adrenaline;
+  if(user!==game.user.id||!stat||stat.current!==a.system.adrenaline?.current+1)return;
+  if(a.items.some(w=>w.type==="weapon"&&w.system.equipped&&!w.system.isStored&&weRunes(w).includes("Perun")))stat.current++;
+ });
  extend(actor,"addSkillModifiers",base=>function(skill){
   const formula=base.call(this,skill);
   return socialBonus(this,skill)?formula+" +1[Trustworthy]":formula;
@@ -2889,9 +3115,15 @@ function installMechanics(){
  });
  extend(item,"rollDamage",base=>function(damage,...args){
   const traits=weGear(this)?.weapon;
-  if(!traits&&!damage?.properties?.effects?.some(e=>e.id==="weSplitAmmo00001"))return base.call(this,damage,...args);
+  if(!traits&&this.type!=="spell"&&!weRunes(this).length&&!damage?.properties?.effects?.some(e=>e.id==="weSplitAmmo00001"))return base.call(this,damage,...args);
   // A second click on a strong attack must not double the previous roll again.
-  const copy={...damage,properties:foundry.utils.deepClone(damage.properties)};
+  const copy={...damage,itemUuid:damage.itemUuid??this.uuid,properties:foundry.utils.deepClone(damage.properties??{})};
+  wePrepareHit(this,copy);
+  if(this.name==="Water Jet"){
+   const choice=prompt("Water Jet · 1 cięte, 2 kłute, 3 obuchowe","1");
+   copy.type=({"1":"slashing","2":"piercing","3":"bludgeoning"})[choice];
+   if(!copy.type)return;
+  }
   if(copy.properties.effects?.some(e=>e.id==="weSplitAmmo00001")){
    const margin=prompt("Split · przewaga nad obroną (do 3 trafień)","1");
    if(margin===null)return;
@@ -2923,12 +3155,18 @@ function installMechanics(){
   if(!pending.length)return damage;
   for(const e of pending)e.applied=false;
   deferred.set(properties,pending);
-  return {...damage,properties};
+  const filtered={...damage,properties};
+  weOriginalHit.set(filtered,damage);
+  return filtered;
  });
  extend(actor,"applySpDamage",base=>async function(location,properties,...rest){
-  const result=await base.call(this,location,properties,...rest);
+  let result=await base.call(this,location,properties,...rest);
+  if(properties.weShearing&&!properties.bypassesWornArmor){
+   await Promise.all(weWrites.get(this)??[]);
+   result+=await this.applyAlwaysSpDamage(location,{...properties,spDamage:1},...rest);
+  }
   for(const e of deferred.get(properties)??[]){
-   e.applied=!Array.from(this.system.statusEffectImmunities??[]).includes(e.statusEffect);
+   e.applied=!weImmune(this,e.statusEffect);
   }
   return result;
  });

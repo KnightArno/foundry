@@ -1,10 +1,10 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.14.3",
+  "version": "0.15.0",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "https://raw.githubusercontent.com/KnightArno/foundry/main/module.json",
-  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.14.3.zip",
+  "download": "https://raw.githubusercontent.com/KnightArno/foundry/main/witcher-expanded-0.15.0.zip",
   "compatibility": {
     "minimum": "11",
     "maximum": "14"
@@ -59,7 +59,7 @@
       "label": "Witcher Expanded • Zaklęcia",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/spells-bb4c88455657",
+      "path": "packs/spells-438288b6870a",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -70,7 +70,7 @@
       "label": "Witcher Expanded • Inwokacje",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/invocations-7bbcf0fef1d0",
+      "path": "packs/invocations-77d9cba29e0f",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -81,7 +81,7 @@
       "label": "Witcher Expanded • Znaki",
       "type": "Item",
       "system": "TheWitcherTRPG",
-      "path": "packs/signs-1227897da7fe",
+      "path": "packs/signs-3ec8fb12d8bc",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
