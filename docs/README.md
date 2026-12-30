@@ -1,4 +1,4 @@
-# Witcher Expanded 0.14.1
+# Witcher Expanded 0.14.2
 
 ## Instalacja i aktualizacja
 
@@ -52,9 +52,11 @@ Po npm ci uruchom node build.mjs. Użyj wypisanej ścieżki jako argumentu dla n
 
 Do ponownego wygenerowania stron i pól wiedzy z własnych PDF-ów użyj Pythona z PyMuPDF 1.26.6. Skrypty `tools/prepare-books.py` i `tools/extract-lore.py` uruchamiaj z katalogu projektu. Każdemu przekaż pięć ścieżek w kolejności Lords and Lands, A Witcher’s Journal, A Book of Tales, A Tome of Chaos, The Witcher TRPG v1.3. Zwykła budowa korzysta z gotowych danych.
 
-## Walka i tabele w wersji 0.14.1
+## Walka i tabele w wersji 0.14.2
 
 Po rzucie obrażeń w systemie TheWitcherTRPG 13.0.x oznacz dokładnie jeden cel klawiszem T i kliknij **Apply** na czacie jako MG albo właściciel celu. Zwykły rzut kośćmi bez danych trafienia nie ma tego przycisku. System rozlicza osłonę, pancerz, miejsce trafienia, właściwości ataku i odporności zapisane na karcie. Obrażenia nieśmiertelne zmniejszają STA. Jeśli MG musi zmienić lokalizację lub ręcznie zaznaczyć podatność, użyj menu systemu zamiast Apply. Nie używaj obu metod do jednego trafienia. Moduł pamięta 100 ostatnich użyć Apply na aktorze. Rozliczenie powinien wykonać jeden użytkownik.
+
+Po rozliczeniu przycisk Apply szarzeje. Mniejszy przycisk **Reverse** cofa zmiany HP, STA, osłony, pancerza i rozpoznane nowe efekty na pierwotnym celu. Nie trzeba ponownie go oznaczać. Jeśli którakolwiek z zapisanych wartości zmieniła się później, moduł zablokuje cofnięcie. Funkcja wymaga historii zapisanej od wersji 0.14.2 i dostępu do aktora lub jego tokenu na bieżącej scenie.
 
 Nowe tokeny z kompendium zajmują od 0,5×0,5 do 4×4 pól. To dobór modułu na podstawie gabarytów. Horse i War Horse zajmują 2×2 pola. Kreator tworzy jeźdźca 1×1. Moduł nie zmienia tokenów na scenach.
 

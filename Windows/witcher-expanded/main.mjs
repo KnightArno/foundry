@@ -2641,6 +2641,93 @@ function weDamageRoll(message){
  const damage=message.getFlag("TheWitcherTRPG","damage");
  if(damage?.properties&&(damage.properties.damageToAllLocations||Number(damage.location?.locationFormula)>0))return {total,damage};
 }
+// Some native shield, SP and status writes are started without awaiting them.
+const weWrites=new WeakMap(),weReceipts=new Map(),weCardBusy=new Set();
+function weHistory(actor){
+ return actor.getFlag(id,"appliedDamage")??[];
+}
+function weFields(actor){
+ const values=new Map();
+ function add(key,value){if(Number.isFinite(value))values.set(key,value)}
+ for(const stat of ["hp","sta","shield"])add("derivedStats."+stat+".value",actor.system.derivedStats?.[stat]?.value);
+ for(const key of ["armorHead","armorUpper","armorLower","armorTailWing"])add(key,actor.system[key]);
+ for(const item of actor.items??[]){
+  if(item.type!=="armor")continue;
+  for(const [key,value] of Object.entries(item.system))if(key.endsWith("Stopping"))add(item.id+"/"+key,value);
+ }
+ return values;
+}
+async function weRecord(actor,message,damage,run){
+ const before=weFields(actor),existing=new Set(Array.from(actor.effects??[],e=>e.id));
+ const pending=[];
+ weWrites.set(actor,pending);
+ try{
+  await run();
+  while(pending.length)await Promise.all(pending.splice(0));
+ }finally{weWrites.delete(actor)}
+ const changes=[];
+ for(const [key,after] of weFields(actor)){
+  const old=before.get(key);
+  if(old>after)changes.push([key,old,after]);
+ }
+ const statuses=new Set(damage.properties.effects?.filter(e=>e.applied).map(e=>e.statusEffect));
+ const source=damage.itemUuid?globalThis.fromUuidSync?.(damage.itemUuid):null;
+ const names=new Set(Array.from(source?.effects??[]).filter(e=>e.system?.applyOnDamage).map(e=>e.name));
+ const effects=Array.from(actor.effects??[]).filter(e=>!existing.has(e.id)&&
+  (names.has(e.name)||Array.from(e.statuses??[]).some(s=>statuses.has(s)))).map(e=>e.id);
+ return {messageId:message.id,changes,effects};
+}
+function weIndex(actor){
+ for(const [key,owner] of weReceipts)if(owner.uuid===actor.uuid)weReceipts.delete(key);
+ if(actor.isOwner)for(const record of weHistory(actor)){
+  if(record?.messageId)weReceipts.set(record.messageId,actor);
+ }
+}
+function weRefresh(key){
+ for(const bar of document.querySelectorAll('.we-damage-actions[data-roll-id="'+key+'"]'))wePaint(bar,key);
+}
+function wePaint(bar,key){
+ const target=weReceipts.get(key),busy=weCardBusy.has(key);
+ const apply=bar.querySelector(".we-apply");
+ apply.disabled=busy||!!target;
+ apply.style.opacity=apply.disabled?"0.45":"1";
+ apply.style.filter=apply.disabled?"grayscale(1)":"";
+ let reverse=bar.querySelector(".we-reverse");
+ if(!target){reverse?.remove();return}
+ if(!reverse){
+  reverse=element(bar,"button","Reverse");
+  reverse.className="we-reverse";reverse.type="button";
+  reverse.style.cssText="flex:0 0 auto;width:auto;font-size:0.8em;padding:0 6px;height:24px;line-height:20px";
+ }
+ reverse.disabled=busy;
+ reverse.title="Cofnij obrażenia · "+target.name;
+}
+async function weReverse(key){
+ const actor=weReceipts.get(key);
+ if(!actor?.isOwner)throw Error("Brak dostępu do pierwotnego celu.");
+ if(weDamageBusy.has(actor.uuid))throw Error("Trwa rozliczanie obrażeń tego celu.");
+ const history=weHistory(actor),record=history.find(r=>r.messageId===key);
+ if(!record)throw Error("Brak zapisu trafienia.");
+ const values=weFields(actor),updates={},armor=new Map();
+ for(const [field,before,after] of record.changes){
+  if(values.get(field)!==after)throw Error("Stan celu zmienił się. Cofnij najpierw późniejsze trafienia.");
+  if(field.includes("/")){
+   const [item,key]=field.split("/");
+   if(!armor.has(item))armor.set(item,{_id:item});
+   armor.get(item)["system."+key]=before;
+  }else updates["system."+field]=before;
+ }
+ const effects=record.effects.filter(effect=>actor.effects.get(effect));
+ weDamageBusy.add(actor.uuid);
+ try{
+  if(armor.size)await actor.updateEmbeddedDocuments("Item",[...armor.values()]);
+  if(effects.length)await actor.deleteEmbeddedDocuments("ActiveEffect",effects);
+  updates["flags."+id+".appliedDamage"]=history.filter(r=>r!==record);
+  await actor.update(updates);
+  weReceipts.delete(key);
+  return actor.name;
+ }finally{weDamageBusy.delete(actor.uuid)}
+}
 async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/TheWitcherTRPG/module/scripts/combat/applyDamage.js"))){
  const targets=Array.from(game.user.targets);
  const actor=targets[0]?.actor;
@@ -2657,12 +2744,15 @@ async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/T
  weDamageBusy.add(actor.uuid);
  try{
   const {applyDamage}=await load();
-  const recent=actor.getFlag("witcher-expanded","appliedDamage")??[];
-  if(recent.includes(message.id))throw Error("Ten rzut został już użyty dla tego celu.");
+  const recent=weHistory(actor);
+  if(weReceipts.has(message.id)||recent.some(r=>r===message.id||r.messageId===message.id))throw Error("Ten rzut został już użyty dla tego celu.");
   // The system can modify armor or shields before the HP update completes.
   await actor.setFlag("witcher-expanded","appliedDamage",[...recent.slice(-99),message.id]);
   try{
-   await applyDamage(actor,options,total,{...damage},damage.properties.isNonLethal?"sta":"hp",String(total));
+   const record=await weRecord(actor,message,damage,()=>
+    applyDamage(actor,options,total,{...damage},damage.properties.isNonLethal?"sta":"hp",String(total)));
+   await actor.setFlag(id,"appliedDamage",[...recent.slice(-99),record]);
+   weReceipts.set(message.id,actor);
   }catch(error){
    console.error(error);
    throw Error("System przerwał rozliczanie. Sprawdź pancerz, tarczę i punkty celu przed ręczną korektą.");
@@ -2678,18 +2768,26 @@ function weDamageButton(message,html){
  const marker=root.querySelector(".damage-message");
  if(!marker&&!weDamageRoll(message))return;
  const body=root.querySelector(".dice-roll")??root.querySelector(".message-content")??marker??root;
- const button=element(body,"button","Apply");
- button.type="button";button.className="we-apply";
+ const bar=element(body,"div");
+ bar.className="we-damage-actions";bar.dataset.rollId=message.id;
+ bar.style.cssText="display:flex;align-items:center;gap:5px;margin-top:4px";
+ const button=element(bar,"button","Apply");
+ button.type="button";button.className="we-apply";button.style.flex="1";
  button.title="Rozlicz obrażenia na jednym oznaczonym celu (T)";
- button.addEventListener("click",async event=>{
+ wePaint(bar,message.id);
+ bar.addEventListener("click",async event=>{
   event.stopPropagation();
-  button.disabled=true;
+  const action=event.target.closest("button"),key=message.id;
+  if(!action||action.disabled||weCardBusy.has(key))return;
+  weCardBusy.add(key);
+  wePaint(bar,key);weRefresh(key);
   try{
-   const current=game.messages?.get(message.id)??message;
-   ui.notifications.info("Rozliczono obrażenia · "+await weApply(current));
-  }
-  catch(error){ui.notifications.warn(error.message)}
-  finally{button.disabled=false}
+   if(action===button){
+    const current=game.messages?.get(key)??message;
+    ui.notifications.info("Rozliczono obrażenia · "+await weApply(current));
+   }else ui.notifications.info("Cofnięto obrażenia · "+await weReverse(key));
+  }catch(error){ui.notifications.warn(error.message)}
+  finally{weCardBusy.delete(key);wePaint(bar,key);weRefresh(key)}
  });
 }
 function installMechanics(){
@@ -2697,6 +2795,19 @@ function installMechanics(){
  Hooks.on("renderActorSheet",weSheet);
  Hooks.on("renderWitcherActorSheet",weSheet);
  if(!/^v?13\.0\./.test(game.system.version))return;
+ function rebuild(){
+  weReceipts.clear();
+  for(const actor of game.actors??[])weIndex(actor);
+  for(const token of globalThis.canvas?.tokens?.placeables??[])if(token.actor)weIndex(token.actor);
+  if(typeof document!=="undefined")for(const bar of document.querySelectorAll(".we-damage-actions"))wePaint(bar,bar.dataset.rollId);
+ }
+ rebuild();
+ Hooks.on("canvasReady",rebuild);
+ Hooks.on("updateActor",(doc,delta)=>{
+  if(!delta.flags?.[id]?.appliedDamage)return;
+  weIndex(doc);
+  for(const bar of document.querySelectorAll(".we-damage-actions"))wePaint(bar,bar.dataset.rollId);
+ });
  Hooks.on("renderChatMessageHTML",weDamageButton);
  // Chat history may already have rendered by the time ready runs.
  if(typeof document!=="undefined")for(const row of document.querySelectorAll("[data-message-id]")){
@@ -2713,6 +2824,24 @@ function installMechanics(){
  function extend(proto,key,wrapper){
   const original=proto[key];
   if(typeof original==="function")proto[key]=wrapper(original);
+ }
+ // Foundry 14 validates the document type before preCreateChatMessage.
+ // The system passes the numeric OTHER style as the document type.
+ function patchChat(cls){
+  extend(cls,"create",base=>function(data,...rest){
+   const fix=row=>row?.type===0||row?.type==="0"?{...row,type:"base",style:row.style??0}:row;
+   return base.call(this,Array.isArray(data)?data.map(fix):fix(data),...rest);
+  });
+ }
+ patchChat(ChatMessage);
+ if(CONFIG.ChatMessage.documentClass.create!==ChatMessage.create)patchChat(CONFIG.ChatMessage.documentClass);
+ for(const [proto,method] of [[actor,"update"],[item,"update"],[actor,"toggleStatusEffect"],[actor,"createEmbeddedDocuments"]]){
+  extend(proto,method,base=>function(...args){
+   const writes=weWrites.get(proto===item?this.parent:this);
+   const result=base.apply(this,args);
+   if(writes&&result?.then)writes.push(result);
+   return result;
+  });
  }
  extend(actor,"addSkillModifiers",base=>function(skill){
   const formula=base.call(this,skill);

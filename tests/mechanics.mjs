@@ -37,14 +37,14 @@ class Actor{
  toggleStatusEffect(status,options){assert(options.active);this.statuses.add(status)}
 }
 const rolls=[];
-class Weapon{rollDamage(d){rolls.push(d);return d.formula}}
+class Weapon{async update(delta){await new Promise(resolve=>setTimeout(resolve,5));Object.assign(this.system,delta)}rollDamage(d){rolls.push(d);return d.formula}}
 class Message{getFlag(){return this.damage}}
 let die=6;
 class Roll{async evaluate(){this.total=die;return this}async toMessage(){}}
 const CONFIG={Actor:{documentClass:Actor},Item:{documentClass:Weapon},ChatMessage:{documentClass:Message}};
 globalThis.fromUuidSync=uuid=>get(uuid);
 const code=readFileSync(dir+"/main.mjs","utf8");
-const {installMechanics,stunOnHit,weApply}=new Function("Hooks","CONFIG","game","foundry","Roll","ChatMessage","prompt",code+";return {installMechanics,stunOnHit,weApply}")({once(){},on(){}},CONFIG,game,{utils:{deepClone:structuredClone}},Roll,{getSpeaker:()=>({})},()=>"4");
+const {installMechanics,stunOnHit,weApply,weReverse,weIndex}=new Function("Hooks","CONFIG","game","foundry","Roll","ChatMessage","prompt",code+";return {installMechanics,stunOnHit,weApply,weReverse,weIndex}")({once(){},on(){}},CONFIG,game,{utils:{deepClone:structuredClone}},Roll,{getSpeaker:()=>({})},()=>"4");
 installMechanics();
 const actor=new Actor();
 actor.items=[get("Human","races")];
@@ -130,3 +130,42 @@ assert.equal(calls[0][4],"hp");
 card.id="nonlethal";card.damage.properties.isNonLethal=true;
 await weApply(card,load);
 assert.equal(calls[1][4],"sta");
+
+// Reverse uses the actual loss, including asynchronous armor wear, and the original actor.
+const armor=Object.assign(new Weapon(),{id:"mail",type:"armor",system:{torsoStopping:8},parent:victim});
+victim.items=[armor];
+victim.system.derivedStats={hp:{value:40},shield:{value:4}};
+victim.system.armorUpper=2;
+victim.effects=new Map();
+victim.updateEmbeddedDocuments=async(type,[change])=>{
+ assert.equal(change._id,"mail");
+ armor.system.torsoStopping=change["system.torsoStopping"];
+};
+victim.update=async changes=>{
+ for(const [path,value]of Object.entries(changes)){
+  if(path==="flags.witcher-expanded.appliedDamage"){applied=value;continue}
+  const keys=path.split("."),last=keys.pop();
+  keys.reduce((obj,k)=>obj[k],victim)[last]=value;
+ }
+};
+card.id="undo";card.damage.properties.isNonLethal=false;
+await weApply(card,async()=>({applyDamage:async a=>{
+ a.system.derivedStats.hp.value=34;
+ a.system.derivedStats.shield.value=0;
+ a.system.armorUpper=1;
+ armor.update({torsoStopping:7});
+}}));
+weIndex(victim);
+game.user.targets.clear();
+victim.system.derivedStats.hp.value=29;
+await assert.rejects(weReverse("undo"),/zmienił/);
+assert.equal(armor.system.torsoStopping,7);
+victim.system.derivedStats.hp.value=34;
+await weReverse("undo");
+assert.equal(victim.system.derivedStats.hp.value,40);
+assert.equal(victim.system.derivedStats.shield.value,4);
+assert.equal(victim.system.armorUpper,2);
+assert.equal(armor.system.torsoStopping,8);
+assert(!applied.some(r=>r.messageId==="undo"));
+await assert.rejects(weReverse("undo"));
+console.log("Verified damage reversal and stale-state protection");
