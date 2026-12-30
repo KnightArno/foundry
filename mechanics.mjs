@@ -243,6 +243,8 @@ function weRefresh(key){
 function wePaint(bar,key){
  const target=weReceipts.get(key),busy=weCardBusy.has(key);
  const apply=bar.querySelector(".we-apply");
+ const immune=target&&weHistory(target).some(r=>r.messageId===key&&r.immune);
+ apply.textContent=immune?"Apply · 0 obrażeń":"Apply";
  apply.disabled=busy||!!target;
  apply.style.opacity=apply.disabled?"0.45":"1";
  apply.style.filter=apply.disabled?"grayscale(1)":"";
@@ -291,7 +293,7 @@ async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/T
  if(!roll)throw Error("Brak danych obrażeń.");
  const {total}=roll;
  const damage={...roll.damage,properties:{...roll.damage.properties,effects:(roll.damage.properties.effects??[]).map(e=>({...e}))}};
- if(weImmune(actor,damage.type))throw Error("Odporność całkowita · "+actor.name+" · "+damage.type);
+ const immune=!damage.cast&&weImmune(actor,damage.type);
  if(["Quen","Active Shield","Cloak"].includes(damage.cast)&&damage.caster&&damage.caster!==actor.uuid)
   throw Error("Oznacz rzucającego czar jako cel.");
  if(damage.cast==="Yrden"&&actor.effects?.some(e=>e.name==="Yrden"&&!e.disabled))throw Error("Yrden już działa na ten cel.");
@@ -302,14 +304,21 @@ async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/T
  if(damage.cast==="Cursed Illness"&&![2,4,6].includes(damage.sta))throw Error("Cursed Illness wymaga 2, 4 lub 6 STA.");
  const options={newLocation:"Empty",isVulnerable:false,addOilDmg:false,
   resistNonSilver:!!actor.system.resistantNonSilver,resistNonMeteorite:!!actor.system.resistantNonMeteorite};
- if(!damage.cast&&(options.resistNonSilver||options.resistNonMeteorite)&&!CONFIG.WITCHER.damageTypes.some(t=>t.value===damage.type))
+ if(!immune&&!damage.cast&&(options.resistNonSilver||options.resistNonMeteorite)&&!CONFIG.WITCHER.damageTypes.some(t=>t.value===damage.type))
   throw Error("Nieznany typ obrażeń. Sprawdź odporności celu.");
  if(weDamageBusy.has(actor.uuid))throw Error("Trwa rozliczanie obrażeń tego celu.");
  weDamageBusy.add(actor.uuid);
  try{
-  const {applyDamage}=damage.cast?{}:await load();
+  const {applyDamage}=damage.cast||immune?{}:await load();
   const recent=weHistory(actor);
   if(weReceipts.has(message.id)||recent.some(r=>r===message.id||r.messageId===message.id))throw Error("Ten rzut został już użyty dla tego celu.");
+  // Even a zero passed to the system can trigger armor wear, silver or on-hit effects.
+  if(immune){
+   const record={messageId:message.id,immune:true,changes:[],effects:[]};
+   await actor.setFlag(id,"appliedDamage",[...recent.slice(-99),record]);
+   weReceipts.set(message.id,actor);
+   return actor.name+" · 0 obrażeń · odporność całkowita";
+  }
   // The system can modify armor or shields before the HP update completes.
   await actor.setFlag("witcher-expanded","appliedDamage",[...recent.slice(-99),message.id]);
   try{

@@ -122,7 +122,7 @@ const fs=require('fs');
   let history=[];
   const victim={uuid:"target",name:"Wolf",isOwner:true,system:{derivedStats:{hp:{value:32}}},
    getFlag:()=>history,setFlag:(scope,key,list)=>{history=list},update:delta=>{
-    victim.system.derivedStats.hp.value=delta["system.derivedStats.hp.value"];
+    if("system.derivedStats.hp.value" in delta)victim.system.derivedStats.hp.value=delta["system.derivedStats.hp.value"];
     history=delta["flags.witcher-expanded.appliedDamage"];
    }};
   game.user.targets=new Set([{actor:victim}]);
@@ -139,6 +139,18 @@ const fs=require('fs');
   chat.querySelector(".we-reverse").click();
   const result=await reversed;
   if(apply.disabled||chat.querySelector(".we-reverse")||victim.system.derivedStats.hp.value!==32||history.length)throw Error(result);
+  game.messages.get(hit.id).getFlag=()=>({type:"fire",properties:{ablating:true,silverDamage:"2d6",effects:[{statusEffect:"fire",applied:true}]},location:{locationFormula:1}});
+  Object.assign(victim.system,{immunities:"Fire",armorUpper:8});
+  Object.assign(victim.system.derivedStats,{sta:{value:15},shield:{value:5}});
+  const before=JSON.stringify(victim.system);
+  game.user.targets.add({actor:victim});
+  const immune=new Promise(resolve=>ui.notifications.info=ui.notifications.warn=resolve);
+  apply.click();
+  if(!(await immune).includes("0 obrażeń")||!apply.disabled||!apply.textContent.includes("0 obrażeń")||JSON.stringify(victim.system)!==before)throw Error("Immune hit");
+  const reset=new Promise(resolve=>ui.notifications.info=ui.notifications.warn=resolve);
+  chat.querySelector(".we-reverse").click();
+  await reset;
+  if(history.length||apply.disabled||apply.textContent!=="Apply"||JSON.stringify(victim.system)!==before)throw Error("Reverse immune hit");
   delete game.system;
   for(const key of ["Actor","Item","ChatMessage"])delete CONFIG[key];
   game.user.targets.clear();

@@ -1,7 +1,7 @@
 {
   "id": "witcher-expanded",
   "title": "Witcher Expanded",
-  "version": "0.15.1",
+  "version": "0.15.2",
   "url": "https://github.com/KnightArno/foundry",
   "manifest": "http://127.0.0.1:38764/witcher-expanded/module.json",
   "download": "http://127.0.0.1:38764/witcher-expanded/module.zip",

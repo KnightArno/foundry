@@ -1,4 +1,4 @@
-# Witcher Expanded 0.15.1
+# Witcher Expanded 0.15.2
 
 ## Instalacja i aktualizacja
 
@@ -64,10 +64,10 @@ Bestiariusz pokazuje tylko wiedzę i progi ze źródeł. 66 wpisów ma oceny zgo
 
 W zakładce tabel kompendiów otwórz **Witcher • Tabele losowe** (147 tabel, m.in. ścieżki życia, rany krytyczne, pech i trafienia) lub **Witcher • Łupy** (74 tabele dla MG). Rzut tabeli łupów ustala pierwszą zmienną ilość, a dalsze rzuty są osadzone w wyniku. Ułamki sztuk zaokrąglamy w górę. Wynik nie dodaje przedmiotów do ekwipunku.
 
-## Efekty trafień i runy w 0.15.1
+## Efekty trafień i runy w 0.15.2
 
 - Po obronie oznacz cel klawiszem T i użyj **Apply** na wyniku obrażeń. Liczy się wynik procentowy już wylosowany na czacie. Krwawienie, trucizna i choroba z broni wymagają utraty HP lub STA. **Reverse** cofa nowe stany, zachowując istniejące wcześniej.
-- Immunity na ogień blokuje całe trafienie ogniem przed osłoną i pancerzem. Przy cięciu z szansą podpalenia blokuje sam stan. Resistance na ogień zmniejsza obrażenia o połowę. Moduł odczytuje identyfikatory stanów, angielskie nazwy odporności oraz zerowy mnożnik typu obrażeń. Reguły fabularne, np. zakaz magicznego wykrycia, rozstrzyga MG.
+- Przy całkowitej odporności na typ obrażeń Apply rozlicza trafienie za 0 obrażeń. Rzut pozostaje widoczny, osłona i pancerz pozostają nienaruszone, a Reverse cofa samo rozliczenie. Przy cięciu z szansą podpalenia blokuje sam stan. Resistance na ogień zmniejsza obrażenia o połowę. Moduł odczytuje identyfikatory stanów, angielskie nazwy odporności oraz zerowy mnożnik typu obrażeń. Reguły fabularne, np. zakaz magicznego wykrycia, rozstrzyga MG.
 - Przeciągnij runę z ekwipunku lub kompendium na wiersz broni. Potwierdź osadzenie. Zwykła runa zajmuje jedno gniazdo, słowo mniejsze wymaga dwóch, większe trzech. Przed osadzeniem słowa usuń pozostałe ulepszenia. Moduł nie niszczy dotychczasowych run. Z **Runeword: Burning** w oknie ataku na liście **Damage Type** pojawi się **Fire**. Zwykły typ pozostaje domyślny. Przycisk Damage korzysta z wyboru zapisanego przy ataku. Burning nie podpala. Dazhbog daje oddzielną szansę podpalenia.
 - Dla czarów z obrażeniami użyj **Damage → Apply**. Przykładowo Igni i Aenye zadają obrażenia od ognia, a Alzur’s Thunder od elektryczności z szansą podpalenia. W oknie rzucania Water Jet wybierz rodzaj obrażeń. Gdy trzymasz wyposażoną broń z Veles, możesz zaznaczyć Greater Focus (+2) w tym samym oknie. Dla nowych formuł Water Jet, Bekker’s Rockslide i Van Adelaide’s Gale użyj wpisów z aktualnego kompendium.
 - Po rozstrzygnięciu obrony możesz zastosować efekt bezpośrednio z karty rzutu m.in. dla Axii, Somne, Aard, Aard Sweep, Yrden, Rhewi, Blinding Dust, Vahila’s Smoke i Cursed Illness. Oznacz rzucającego dla Quen, Active Shield i Cloak. Magic Healing oraz Blessing of Healing przywracają 3 HP za jedną rundę. Nie używaj jednocześnie systemowego leczenia lub osłony i Apply. Kolejne rundy, wyjście z obszaru, odrzut, testy obrony oraz zakończenie stanów zależne od warunków rozstrzygaj w grze.
