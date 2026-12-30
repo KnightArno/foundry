@@ -23,7 +23,6 @@ function wePrepareHit(item,damage){
  }
  if(runes.includes("Svarog"))p.armorPiercing=true;
  if(runes.includes("Runeword: Shearing"))p.weShearing=true;
- if(runes.includes("Runeword: Burning")&&confirm("Burning · Zadać obrażenia od ognia? Anuluj, aby zachować zwykły typ obrażeń. Bez automatycznego podpalenia."))damage.type="fire";
  if(item.type!=="spell")return;
  for(const [type,names] of Object.entries(weSchools))if(names.includes(item.name))damage.type=type;
  for(const [status,chance] of weHitConditions[item.name]??[])if(!effects.some(e=>e.statusEffect===status))add(status,chance);
@@ -131,7 +130,7 @@ async function weSocket(actor,weapon,rune){
  if((word&&ids.length)||weRunes(weapon).some(n=>n.startsWith("Runeword:")))throw Error("Słowo runiczne wymaga osobnej broni. Najpierw usuń obecne ulepszenia.");
  const slots=word?(/^Greater/.test(rune.system.description)?3:2):1;
  if(!(Number(weapon.system.enhancements)-ids.length>=slots))throw Error("Wymagane wolne gniazda: "+slots);
- if(weSocketBusy.has(actor.uuid)||!confirm(rune.name+" → "+weapon.name+" · Umieścić w broni?"))return;
+ if(weSocketBusy.has(actor.uuid)||!await weConfirm(rune.name+" → "+weapon.name+" · Umieścić w broni?"))return;
  weSocketBusy.add(actor.uuid);
  let created;
  try{
@@ -161,4 +160,98 @@ function weDropRune(event,actor){
  if(!pack&&globalThis.fromUuidSync?.(data.uuid)?.type!=="enhancement")return;
  event.preventDefault();event.stopImmediatePropagation();
  fromUuid(data.uuid).then(rune=>weSocket(actor,weapon,rune)).catch(error=>ui.notifications.warn(error.message));
+}
+// The system builds the attack form asynchronously. Bind choices to this one
+// invocation, then let its own callback read the selected damage type.
+function weAttackFields(options,ctx){
+ const view=document.createElement("template");
+ view.innerHTML=options.content;
+ const root=view.content;
+ function addType(select,key){
+  if(select.querySelector('option[value="'+key+'"]'))return;
+  const label=game.i18n.localize("WITCHER.DamageType."+key);
+  element(select,"option",label).value=key;
+ }
+ if(ctx.burning){
+  const select=root.querySelector('select[name="damageType"]');
+  if(select)addType(select,"fire");
+ }
+ if(ctx.charge){
+  const row=root.querySelector('[name="customDmg"]')?.closest("tr");
+  if(row){
+   const extra=document.createElement("tr");
+   element(element(extra,"td"),"label","Szarża (m)");
+   const field=element(element(extra,"td"),"input");
+   Object.assign(field,{type:"number",name:"weCharge",min:"0",max:"999",step:"1",className:"small"});
+   field.defaultValue="0";
+   row.after(extra);
+  }
+ }
+ if(ctx.water){
+  const label=element(root,"label",game.i18n.localize("WITCHER.Dialog.damageType")+" ");
+  const select=element(label,"select");
+  select.name="damageType";
+  for(const key of ["slashing","piercing","bludgeoning"])addType(select,key);
+  element(root,"br");
+ }
+ if(ctx.veles){
+  const label=element(root,"label","Veles · Greater Focus (+2) ");
+  Object.assign(element(label,"input"),{type:"checkbox",name:"weVeles"});
+ }
+ const original=options.ok.callback;
+ return {...options,content:view.innerHTML,ok:{...options.ok,callback:function(event,button,...args){
+  const result=original.call(this,event,button,...args);
+  const fields=button.form.elements;
+  if(ctx.water)ctx.item.updateSource({"system.damageType":fields.damageType.value});
+  if(fields.weVeles?.checked)result.customModifier=Number(result.customModifier||0)+2;
+  const meters=Number(fields.weCharge?.value);
+  if(Number.isInteger(meters)&&meters>0&&meters<=999)result.customDmg=(result.customDmg||0)+"+"+meters+"d6";
+  return result;
+ }}};
+}
+function weInstallAttacks(actor,extend){
+ const Dialog=foundry.applications?.api?.DialogV2;
+ if(!Dialog)return;
+ const pending=new Set();
+ for(const method of ["weaponAttack","castSpell"]){
+  extend(actor,method,base=>async function(item,...args){
+   const spell=method==="castSpell";
+   const water=spell&&item.name==="Water Jet";
+   // Only the transient copy sees the spell's chosen type. Keep its embedded UUID.
+   if(water)item=item.clone({},{keepId:true});
+   const ctx={item,water,spell,
+    veles:spell&&this.items.some(w=>w.type==="weapon"&&w.system.equipped&&!w.system.isStored&&weRunes(w).includes("Veles")),
+    burning:!spell&&weRunes(item).includes("Runeword: Burning"),
+    charge:!spell&&weGear(item)?.weapon?.charging};
+   pending.add(ctx);
+   try{return await base.call(this,item,...args)}finally{pending.delete(ctx)}
+  });
+ }
+ extend(Dialog,"prompt",base=>function(options,...args){
+  if(pending.size&&typeof options?.content==="string"&&options.ok?.callback){
+   const title=options.window?.title;
+   const ctx=Array.from(pending).find(c=>c.spell?
+    title===game.i18n.localize("WITCHER.Spell.MagicCost")&&options.content.includes('name="customMod"'):
+    title===game.i18n.localize("WITCHER.Dialog.attackWith")+": "+c.item.name&&options.content.includes("weapon_roll_sheet"));
+   if(ctx){
+    pending.delete(ctx);
+    if(ctx.burning||ctx.charge||ctx.water||ctx.veles)options=weAttackFields(options,ctx);
+   }
+  }
+  return base.call(this,options,...args);
+ });
+}
+const weSplitCount=new WeakMap();
+function weSplitField(message,html){
+ const damage=message.system?.damage;
+ if(message.isContentVisible===false||!damage?.properties?.effects?.some(e=>e.id==="weSplitAmmo00001"))return;
+ const root=html?.[0]??html;
+ const button=root?.querySelector("button.damage");
+ if(!button||root.querySelector(".we-split"))return;
+ const label=document.createElement("label");
+ label.className="we-split";label.textContent="Split · przewaga nad obroną ";
+ const select=element(label,"select");
+ for(const n of [1,2,3])element(select,"option",n===3?"3+":String(n)).value=String(n);
+ button.before(label);
+ button.addEventListener("click",()=>weSplitCount.set(message.system.damage,Number(select.value)),true);
 }

@@ -1,4 +1,4 @@
-# Witcher Expanded 0.15.0
+# Witcher Expanded 0.15.1
 
 ## Instalacja i aktualizacja
 
@@ -35,7 +35,7 @@ Otwórz **Kompendia → Witcher • Podręczniki**. Każdy z pięciu dzienników
 Integracja walki korzysta z metod TheWitcherTRPG 13.0.x. Sprawdzono strukturę 13.0.1. Przy innej wersji systemu moduł pomija rozszerzenia metod. Zwykłe właściwości zapisane na przedmiotach obsługuje system.
 
 1. Wykonaj atak z karty. Obrońca rozstrzyga obronę z wiadomości ataku. Przy trafieniu bronią Stun w głowę lub tułów moduł wykonuje test k10 poniżej STUN pomniejszonego o karę. Wymaga prawa do karty obrońcy. Sam rzut obrażeń pomija obronę.
-2. Użyj przycisku obrażeń i zastosuj wynik z czatu do obrońcy. Balanced zmienia rzut na krytyk, a właściwości amunicji trafiają do danych ataku. Krwawienie, trucizna i choroba broni z modułu wymagają przebicia. Trafienia w obszarze rozliczaj dla każdej ofiary osobno. Przy szarży wpisz dystans, przy Split podaj przewagę nad obroną. Czas trwania specjalnych stanów i zasięg kontroluje MG.
+2. Użyj przycisku obrażeń i zastosuj wynik z czatu do obrońcy. Balanced zmienia rzut na krytyk, a właściwości amunicji trafiają do danych ataku. Krwawienie, trucizna i choroba broni z modułu wymagają przebicia. Trafienia w obszarze rozliczaj dla każdej ofiary osobno. W oknie ataku wpisz dystans szarży w metrach. Przy Split wybierz przewagę nad obroną przy przycisku Damage na czacie. Czas trwania specjalnych stanów i zasięg kontroluje MG.
 3. Na karcie postaci pod nazwą przedmiotu widać pełny opis. Ikony lupy, ciężarka i monet pokazują dostępność, wagę oraz cenę jednej sztuki z karty przedmiotu. Brakujące wartości są pomijane. Zaklęcia, znaki, inwokacje, klątwy i rytuały nie pokazują wagi ani ceny na karcie postaci i czacie. Kliknij ikonę dymku przy przedmiocie, aby wysłać kartę na czat jako postać. Widoczność wiadomości zależy od wybranego trybu rzutu. Wierzchowce i pojazdy modułu zachowują własną wagę, ale nie obciążają postaci. E, C, P, R odpowiadają Everywhere, Common, Poor i Rare. Bez oznaczenia w źródle nie przypisujemy dostępności. Broń naturalna nie jest towarem.
 4. Trustworthy dodaje +1 do Charisma, Persuasion i Seduction, kiedy gracz wskazał dokładnie jeden inny ludzki cel na mapie. Nie doliczaj premii ręcznie. Bez celu lub przy kilku celach premia nie wchodzi. Rasa pochodzi z przedmiotu na karcie. Krasnolud otrzymuje +25 udźwigu i 2 naturalnego SP, vran 4 SP. Osobny założony pancerz naturalny zastępuje SP rasy.
 
@@ -64,10 +64,10 @@ Bestiariusz pokazuje tylko wiedzę i progi ze źródeł. 66 wpisów ma oceny zgo
 
 W zakładce tabel kompendiów otwórz **Witcher • Tabele losowe** (147 tabel, m.in. ścieżki życia, rany krytyczne, pech i trafienia) lub **Witcher • Łupy** (74 tabele dla MG). Rzut tabeli łupów ustala pierwszą zmienną ilość, a dalsze rzuty są osadzone w wyniku. Ułamki sztuk zaokrąglamy w górę. Wynik nie dodaje przedmiotów do ekwipunku.
 
-## Efekty trafień i runy w 0.15.0
+## Efekty trafień i runy w 0.15.1
 
 - Po obronie oznacz cel klawiszem T i użyj **Apply** na wyniku obrażeń. Liczy się wynik procentowy już wylosowany na czacie. Krwawienie, trucizna i choroba z broni wymagają utraty HP lub STA. **Reverse** cofa nowe stany, zachowując istniejące wcześniej.
 - Immunity na ogień blokuje całe trafienie ogniem przed osłoną i pancerzem. Przy cięciu z szansą podpalenia blokuje sam stan. Resistance na ogień zmniejsza obrażenia o połowę. Moduł odczytuje identyfikatory stanów, angielskie nazwy odporności oraz zerowy mnożnik typu obrażeń. Reguły fabularne, np. zakaz magicznego wykrycia, rozstrzyga MG.
-- Przeciągnij runę z ekwipunku lub kompendium na wiersz broni. Potwierdź osadzenie. Zwykła runa zajmuje jedno gniazdo, słowo mniejsze wymaga dwóch, większe trzech. Przed osadzeniem słowa usuń pozostałe ulepszenia. Moduł nie niszczy dotychczasowych run. Przy rzucie obrażeń z **Runeword: Burning** wybierz ogień lub anuluj, by zachować oryginalny typ. Burning nie podpala. Dazhbog daje oddzielną szansę podpalenia.
-- Dla czarów z obrażeniami użyj **Damage → Apply**. Przykładowo Igni i Aenye zadają obrażenia od ognia, a Alzur’s Thunder od elektryczności z szansą podpalenia. W przypadku Water Jet wybierz rodzaj obrażeń. Dla nowych formuł Water Jet, Bekker’s Rockslide i Van Adelaide’s Gale użyj wpisów z aktualnego kompendium.
+- Przeciągnij runę z ekwipunku lub kompendium na wiersz broni. Potwierdź osadzenie. Zwykła runa zajmuje jedno gniazdo, słowo mniejsze wymaga dwóch, większe trzech. Przed osadzeniem słowa usuń pozostałe ulepszenia. Moduł nie niszczy dotychczasowych run. Z **Runeword: Burning** w oknie ataku na liście **Damage Type** pojawi się **Fire**. Zwykły typ pozostaje domyślny. Przycisk Damage korzysta z wyboru zapisanego przy ataku. Burning nie podpala. Dazhbog daje oddzielną szansę podpalenia.
+- Dla czarów z obrażeniami użyj **Damage → Apply**. Przykładowo Igni i Aenye zadają obrażenia od ognia, a Alzur’s Thunder od elektryczności z szansą podpalenia. W oknie rzucania Water Jet wybierz rodzaj obrażeń. Gdy trzymasz wyposażoną broń z Veles, możesz zaznaczyć Greater Focus (+2) w tym samym oknie. Dla nowych formuł Water Jet, Bekker’s Rockslide i Van Adelaide’s Gale użyj wpisów z aktualnego kompendium.
 - Po rozstrzygnięciu obrony możesz zastosować efekt bezpośrednio z karty rzutu m.in. dla Axii, Somne, Aard, Aard Sweep, Yrden, Rhewi, Blinding Dust, Vahila’s Smoke i Cursed Illness. Oznacz rzucającego dla Quen, Active Shield i Cloak. Magic Healing oraz Blessing of Healing przywracają 3 HP za jedną rundę. Nie używaj jednocześnie systemowego leczenia lub osłony i Apply. Kolejne rundy, wyjście z obszaru, odrzut, testy obrony oraz zakończenie stanów zależne od warunków rozstrzygaj w grze.

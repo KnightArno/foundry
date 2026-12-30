@@ -7,6 +7,31 @@ function element(parent, tag, text = "") {
   return node;
 }
 
+function weDialogBody(text){
+ const body=document.createElement("div");
+ const label=element(body,"p",text);
+ label.style.whiteSpace="pre-wrap";
+ return body;
+}
+async function weConfirm(text){
+ return (await foundry.applications.api.DialogV2.confirm({
+  window:{title:"Witcher Expanded"},content:'<p style="white-space:pre-wrap">'+foundry.utils.escapeHTML(text)+"</p>",
+  modal:true,rejectClose:false,defaultYes:false
+ }))===true;
+}
+async function weField(text,choices=null){
+ const body=weDialogBody(text);
+ const field=element(body,choices?"select":"input");
+ field.name="weValue";field.required=true;field.style.width="100%";
+ if(choices)choices.forEach((v,i)=>element(field,"option",v).value=String(i));
+ else Object.assign(field,{type:"number",min:"1",step:"1"});
+ const value=await foundry.applications.api.DialogV2.prompt({
+  window:{title:"Witcher Expanded"},content:body.outerHTML,modal:true,rejectClose:false,
+  ok:{label:"Zatwierdź",callback:(_,button)=>button.form.elements.weValue.value}
+ });
+ return typeof value==="string"&&value!==""?Number(value):-1;
+}
+
 Hooks.once("ready", () => {
   installMechanics();
   const mod = game.modules.get(id);
@@ -41,7 +66,7 @@ Hooks.once("ready", () => {
         }
         if(required)throw Error("Brakuje "+required+" × "+c.name+" poza magazynem i bez założonych ulepszeń.");
       }
-      if(!confirm(a.name+" — potwierdzasz udany test i zużycie materiałów?\n"+lines.join("\n")+"\nDodaj "+product.name+" × "+s.resultQuantity+". Karty z ilością 0 pozostaną."))return;
+      if(!await weConfirm(a.name+" — potwierdzasz udany test i zużycie materiałów?\n"+lines.join("\n")+"\nDodaj "+product.name+" × "+s.resultQuantity+". Karty z ilością 0 pozostaną."))return;
       try{
         const changed=await a.updateEmbeddedDocuments("Item",updates);
         if(changed.length!==updates.length)throw Error("Nie udało się rozliczyć materiałów.");
@@ -59,29 +84,25 @@ Hooks.once("ready", () => {
   }
   const regions={north:"The North",nilfgaard:"Nilfgaard",skellige:"Skellige",dolBlathanna:"Dol Blathanna",mahakam:"Mahakam"};
   const standings={equal:"Equal",tolerated:"Tolerated",hated:"Hated",feared:"Feared",hatedFeared:"Hated & Feared",toleratedFeared:"Tolerated & Feared"};
-  function choose(title,options){
+  async function choose(title,options){
     if(!options.length)throw Error("Brak dostępnych opcji.");
-    const input=prompt(title+"\n"+options.map((x,i)=>(i+1)+". "+x).join("\n"),"1");
-    if(input===null)return -1;
-    const i=Number(input)-1;
-    if(!Number.isInteger(i)||i<0||i>=options.length)throw Error("Wybierz numer z listy.");
-    return i;
+    return weField(title,options);
   }
   async function standing(a,doc){
     const keys=Object.keys(regions);
-    const i=choose("Region · "+doc.name,keys.map(k=>regions[k]+" — "+standings[doc.system.socialStanding[k]]));
+    const i=await choose("Region · "+doc.name,keys.map(k=>regions[k]+" — "+standings[doc.system.socialStanding[k]]));
     if(i<0)return;
     const k=keys[i];
     let code=doc.system.socialStanding[k];
     const job=a.items.find(x=>x.type==="profession")?.name;
-    if(job==="Mage"&&confirm("Zastosować status maga zamiast rasy?"))code=["hatedFeared","tolerated","tolerated","equal","tolerated"][i];
+    if(job==="Mage"&&await weConfirm("Zastosować status maga zamiast rasy?"))code=["hatedFeared","tolerated","tolerated","equal","tolerated"][i];
     if(job?.startsWith("Priest")||job==="Druid"){
-      const j=choose("Status społeczny",["Według rasy",job?.startsWith("Priest")?"Szacunek dla bóstwa":"Skellige lub wieś","Pozostałe społeczności","Wrogość wobec magii i wiary"]);
+      const j=await choose("Status społeczny",["Według rasy",job?.startsWith("Priest")?"Szacunek dla bóstwa":"Skellige lub wieś","Pozostałe społeczności","Wrogość wobec magii i wiary"]);
       if(j<0)return;
       code=[code,"equal","tolerated","hatedFeared"][j];
     }
     if(!standings[code])throw Error("Nieznany status społeczny.");
-    if(confirm(a.name+" • "+regions[k]+" → "+standings[code]+"\nZapisać na karcie i uwzględniać w testach?")){
+    if(await weConfirm(a.name+" • "+regions[k]+" → "+standings[code]+"\nZapisać na karcie i uwzględniać w testach?")){
       await a.update({"system.general.socialStanding":code,["flags."+id+".region"]:k});
       ui.notifications.info(a.name+" • "+standings[code]);
     }
@@ -92,7 +113,7 @@ Hooks.once("ready", () => {
   async function auxiliary(a,title,text,formulas=[]){
     const dice=[...new Set([...formulas,...(text.match(/\b\d{1,2}[dk]\d{1,3}(?:[+-]\d{1,3})?\b/gi)??[])].map(x=>x.toLowerCase().replace("k","d")).filter(x=>/^\d{1,2}d\d{1,3}([+-]\d{1,3})?$/.test(x)))];
     if(!dice.length)return say(a,title,text);
-    const j=choose(title+"\n"+text.slice(0,600),[...dice,"Wyślij opis na czat"]);
+    const j=await choose(title+"\n"+text.slice(0,600),[...dice,"Wyślij opis na czat"]);
     if(j<0)return;
     if(j===dice.length)return say(a,title,text);
     return new Roll(dice[j]).toMessage({speaker:speaker(a),flavor:escape(title)});
@@ -106,11 +127,11 @@ Hooks.once("ready", () => {
         if(x.system[key]>0)parts.push({x,key,label:x.name+" • "+label+" SP "+x.system[key]});
       }
     }
-    const idx=choose("Armored Buffer · trafiona lokacja",parts.map(p=>p.label));
+    const idx=await choose("Armored Buffer · trafiona lokacja",parts.map(p=>p.label));
     if(idx<0)return;
-    const dc=Number(prompt("Wynik ataku przeciwnika (DC)"));
+    const dc=await weField("Wynik ataku przeciwnika (DC)");
     if(!Number.isSafeInteger(dc)||dc<1)return;
-    const level=choose("Poziom rany krytycznej",["Simple","Complex","Difficult","Deadly"])+1;
+    const level=await choose("Poziom rany krytycznej",["Simple","Complex","Difficult","Deadly"])+1;
     if(!level)return;
     await a.doProfessionSkillRoll(skill);
     // The native exploding roll has no return value. Verify success in chat before applying ablation.
@@ -126,7 +147,7 @@ Hooks.once("ready", () => {
       const roll=await new Roll(level+"d10").evaluate();
       await roll.toMessage({speaker:speaker(a),flavor:"Armored Buffer • DC "+dc});
       const before=x.system[key],after=Math.max(0,before-roll.total);
-      if(confirm(parts[idx].label+" • "+before+" → "+after+" SP. Zastosować ablację zamiast rany?"))await x.update({["system."+key]:after});
+      if(await weConfirm(parts[idx].label+" • "+before+" → "+after+" SP. Zastosować ablację zamiast rany?"))await x.update({["system."+key]:after});
     });
     button(modal,"Porażka lub anuluj",()=>modal.remove());
     modal.show();
@@ -134,10 +155,10 @@ Hooks.once("ready", () => {
   async function applyOil(a,item){
     const type={"Cursed Oil":"CursedOne","Hanged Man’s Venom":"Humanoid"}[item.name]??item.name.split(" ")[0];
     const weapons=a.items.filter(x=>x.type==="weapon"&&!x.system.isAmmo&&!x.system.isStored&&!x.system.damageProperties?.oilEffect);
-    const idx=choose(item.name+" · wybierz broń bez oleju",weapons.map(w=>w.name));
+    const idx=await choose(item.name+" · wybierz broń bez oleju",weapons.map(w=>w.name));
     if(idx<0)return;
     const w=weapons[idx],q=Number(item.system.quantity);
-    if(!(q>=1)||!confirm("Zużyć 1 × "+item.name+" na "+w.name+"? +5 przeciw "+type+" przez 30 minut gry."))return;
+    if(!(q>=1)||!await weConfirm("Zużyć 1 × "+item.name+" na "+w.name+"? +5 przeciw "+type+" przez 30 minut gry."))return;
     const [effect]=await w.createEmbeddedDocuments("ActiveEffect",[{
       name:item.name,transfer:false,type:"temporaryItemImprovement",system:{isTransferred:true},
       origin:item.uuid,duration:{seconds:1800,startTime:game.time.worldTime},
@@ -152,19 +173,19 @@ Hooks.once("ready", () => {
   async function mutation(a,item){
     const active=a.effects.find(e=>e.origin===item.uuid);
     if(active){
-      if(confirm("Usunąć premię "+active.name+"?"))await active.delete();
+      if(await weConfirm("Usunąć premię "+active.name+"?"))await active.delete();
       return;
     }
     const s=item.system;
     if(a.type!=="character")throw Error("Wybierz postać.");
     if(Number(s.quantity)<=0)throw Error("Brak mutagenu.");
-    const selection=choose(item.name+" · DC "+s.alchemyDC,["Test alchemii","Zastosuj po udanej mutacji"]);
+    const selection=await choose(item.name+" · DC "+s.alchemyDC,["Test alchemii","Zastosuj po udanej mutacji"]);
     if(selection<0)return;
     if(!selection)return a.rollSkill("alchemy",s.alchemyDC);
     const match=s.effect.match(/^\+(\d+) (melee|hp|ref|will|body|vigor)/i);
     if(!match)throw Error("Sprawdź efekt na karcie.");
     const key={melee:"attackStats.meleeBonus",hp:"derivedStats.hp.totalModifiers",ref:"stats.ref.totalModifiers",body:"stats.body.totalModifiers",will:"stats.will.totalModifiers",vigor:"derivedStats.vigor.totalModifiers"}[match[2].toLowerCase()];
-    if(!confirm("Po sprawdzeniu warunków mutacji dodaj "+s.effect+" do "+a.name+"? Drobna mutacja: "+s.minorMutation+". Rozlicz zużycie i skutki uboczne na karcie."))return;
+    if(!await weConfirm("Po sprawdzeniu warunków mutacji dodaj "+s.effect+" do "+a.name+"? Drobna mutacja: "+s.minorMutation+". Rozlicz zużycie i skutki uboczne na karcie."))return;
     return a.createEmbeddedDocuments("ActiveEffect",[{name:item.name,type:"base",origin:item.uuid,transfer:false,changes:[{key:"system."+key,mode:2,value:match[1],priority:20}]}]);
   }
   async function passive(a,item,skill,description){
@@ -189,7 +210,7 @@ Hooks.once("ready", () => {
     const changes=Object.entries(specs[n]).map(([key,v])=>({key:"system."+key,mode:2,value:String(v),priority:20}));
     const remove=existing&&(!l||existing.changes[0]?.value===changes[0].value||n==="Frenzy"&&!a.statuses.has("poison"));
     const msg=remove?"Usuń premię":(existing?"Zaktualizuj premię":"Dodaj premię")+" +"+changes[0].value;
-    if(!confirm(a.name+" • "+n+" • "+msg+"?\n"+description+"\nSprawdź, czy nie ma już ręcznej premii."+(n==="Frenzy"?" Po wygaśnięciu trucizny ponownie użyj makra.":"")))return;
+    if(!await weConfirm(a.name+" • "+n+" • "+msg+"?\n"+description+"\nSprawdź, czy nie ma już ręcznej premii."+(n==="Frenzy"?" Po wygaśnięciu trucizny ponownie użyj makra.":"")))return;
     if(remove)return existing.delete();
     if(existing)return existing.update({changes});
     return a.createEmbeddedDocuments("ActiveEffect",[{name:n,type:"base",origin:item.uuid,transfer:false,changes,flags:{[id]:{skill:n}}}]);
@@ -210,7 +231,7 @@ Hooks.once("ready", () => {
       }
       const entry=a.flags?.[id]?.actions?.[path];
       if(!entry||!game.user.isGM)throw Error("Wybierz potwora z bestiariusza jako MG.");
-      if(a.name!==name&&!confirm("Użyć "+entry.name+" z karty "+a.name+"?"))return;
+      if(a.name!==name&&!await weConfirm("Użyć "+entry.name+" z karty "+a.name+"?"))return;
       return auxiliary(a,entry.name,[...entry.dc,...entry.rolls].join(" · ")||a.name,entry.rolls);
     }
     const pack=game.packs.get(id+"."+g);
@@ -234,7 +255,7 @@ Hooks.once("ready", () => {
       return a.doProfessionSkillRoll({...skill.toObject?.()??skill,skillName:skill.skillName,definition:description,stat:skill.stat,level:skill.level});
     }
     if(doc.type==="component"&&doc.system.forage&&/^\d+$/.test(doc.system.forage)){
-      if(confirm(name+" • Wilderness Survival DC "+doc.system.forage+" • "+doc.system.quantityObtainable+"\nWykonać test zbierania?"))return a.rollSkill("wilderness",Number(doc.system.forage));
+      if(await weConfirm(name+" • Wilderness Survival DC "+doc.system.forage+" • "+doc.system.quantityObtainable+"\nWykonać test zbierania?"))return a.rollSkill("wilderness",Number(doc.system.forage));
       return doc.sheet.render(true);
     }
     if(!item){
@@ -259,8 +280,8 @@ Hooks.once("ready", () => {
     if(Number(item.system.quantity)<=0)throw Error("Brak zapasu.");
     if(item.type==="alchemical"&&item.system.type==="oil")return applyOil(a,item);
     if(item.type==="weapon"&&!item.system.isAmmo)return a.useItem(item.id);
-    if(item.type==="armor"&&confirm(name+" • "+(item.system.equipped?"Zdjąć?":"Założyć?")))return item.update({"system.equipped":!item.system.equipped});
-    if(item.system.isConsumable&&confirm("Zużyć 1 × "+name+"?"))return a.useItem(item.id);
+    if(item.type==="armor"&&await weConfirm(name+" • "+(item.system.equipped?"Zdjąć?":"Założyć?")))return item.update({"system.equipped":!item.system.equipped});
+    if(item.system.isConsumable&&await weConfirm("Zużyć 1 × "+name+"?"))return a.useItem(item.id);
     const info=item.system.effect||item.system.description?.split("@UUID")[0];
     return info?auxiliary(a,name,info):item.sheet.render(true);
   }
@@ -272,7 +293,7 @@ Hooks.once("ready", () => {
     if(!game.user.isGM)throw Error("Tylko MG.");
     const locked=ownPacks().filter(p=>p.locked);
     if(!locked.length){ui.notifications.info("Kompendia modułu są odblokowane.");return}
-    if(!confirm("Odblokować "+locked.length+" kompendiów Witcher Expanded dla MG? Aktualizacja modułu może zastąpić lokalne edycje. Zachowaj własne kopie w świecie."))return;
+    if(!await weConfirm("Odblokować "+locked.length+" kompendiów Witcher Expanded dla MG? Aktualizacja modułu może zastąpić lokalne edycje. Zachowaj własne kopie w świecie."))return;
     for(const p of locked){
       await p.configure({locked:false});
       if(p.locked)throw Error("Nie udało się odblokować "+p.collection);
@@ -508,8 +529,8 @@ async function createCharacter(){
   const p=pathState,mode=route(),path=paths[mode];
   const count=Math.max(0,Math.floor(s.age/10)-(path?2:0));
   const top=box(({core:"Podstawka",witcher:"Wiedźmin",mage:"A Tome of Chaos"})[mode]+" · "+s.age+" lat · pełne dekady przygód "+count);
-  function fresh(manual){
-   if(p.data&&!confirm("Zastąpić dotychczasowe wyniki ścieżki życia?"))return;
+  async function fresh(manual){
+   if(p.data&&!await weConfirm("Zastąpić dotychczasowe wyniki ścieżki życia?"))return;
    return rebuild({manual,data:null,picks:{},people:{},skip:false});
   }
   action(top,p.data?"Rzuć ponownie całość":"Rzuć całą ścieżkę",()=>fresh(false));
@@ -554,8 +575,8 @@ async function createCharacter(){
    for(const type of ["Sojusznik","Wróg","Inna relacja"])action(contacts,type,()=>{
     p.opened.add("extra"+p.extra.length);return rebuild({extra:[...p.extra,type]});
    });
-   if(p.extra.length)action(contacts,"Usuń ostatni",()=>{
-    if(confirm("Usunąć ostatni dodatkowy kontakt?")){
+   if(p.extra.length)action(contacts,"Usuń ostatni",async()=>{
+    if(await weConfirm("Usunąć ostatni dodatkowy kontakt?")){
      const key="extra"+(p.extra.length-1)+"/";
      return rebuild({extra:p.extra.slice(0,-1),people:Object.fromEntries(Object.entries(p.people).filter(([k])=>!k.startsWith(key)))});
     }
@@ -748,7 +769,7 @@ async function createCharacter(){
  }
  async function save(){
   for(let i=0;i<5;i++)validate(i);
-  if(!confirm("Utworzyć nową postać "+s.name.trim()+"?"))return;
+  if(!await weConfirm("Utworzyć nową postać "+s.name.trim()+"?"))return;
   const items=[];
   async function add(g,name,quantity){
    const data=await source(g,name);
@@ -872,7 +893,7 @@ async function createCharacter(){
   if(busy)return;
   busy=next.disabled=back.disabled=close.disabled=true;
   try{validate(step);
-   if(step===0&&pathState?.data&&pathState.context!==context()&&!confirm("Zmiana pochodzenia lub wieku zastąpi dotychczasową ścieżkę życia. Kontynuować?"))return;
+   if(step===0&&pathState?.data&&pathState.context!==context()&&!await weConfirm("Zmiana pochodzenia lub wieku zastąpi dotychczasową ścieżkę życia. Kontynuować?"))return;
    if(step===5)await save();else{step++;render();body.scrollTop=0}}
   catch(e){msg.textContent=e.message;console.error(id,e)}
   finally{busy=next.disabled=back.disabled=close.disabled=false}

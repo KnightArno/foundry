@@ -7,6 +7,31 @@ function element(parent, tag, text = "") {
   return node;
 }
 
+function weDialogBody(text){
+ const body=document.createElement("div");
+ const label=element(body,"p",text);
+ label.style.whiteSpace="pre-wrap";
+ return body;
+}
+async function weConfirm(text){
+ return (await foundry.applications.api.DialogV2.confirm({
+  window:{title:"Witcher Expanded"},content:'<p style="white-space:pre-wrap">'+foundry.utils.escapeHTML(text)+"</p>",
+  modal:true,rejectClose:false,defaultYes:false
+ }))===true;
+}
+async function weField(text,choices=null){
+ const body=weDialogBody(text);
+ const field=element(body,choices?"select":"input");
+ field.name="weValue";field.required=true;field.style.width="100%";
+ if(choices)choices.forEach((v,i)=>element(field,"option",v).value=String(i));
+ else Object.assign(field,{type:"number",min:"1",step:"1"});
+ const value=await foundry.applications.api.DialogV2.prompt({
+  window:{title:"Witcher Expanded"},content:body.outerHTML,modal:true,rejectClose:false,
+  ok:{label:"Zatwierdź",callback:(_,button)=>button.form.elements.weValue.value}
+ });
+ return typeof value==="string"&&value!==""?Number(value):-1;
+}
+
 Hooks.once("ready", () => {
   installMechanics();
   const mod = game.modules.get(id);
@@ -41,7 +66,7 @@ Hooks.once("ready", () => {
         }
         if(required)throw Error("Brakuje "+required+" × "+c.name+" poza magazynem i bez założonych ulepszeń.");
       }
-      if(!confirm(a.name+" — potwierdzasz udany test i zużycie materiałów?\n"+lines.join("\n")+"\nDodaj "+product.name+" × "+s.resultQuantity+". Karty z ilością 0 pozostaną."))return;
+      if(!await weConfirm(a.name+" — potwierdzasz udany test i zużycie materiałów?\n"+lines.join("\n")+"\nDodaj "+product.name+" × "+s.resultQuantity+". Karty z ilością 0 pozostaną."))return;
       try{
         const changed=await a.updateEmbeddedDocuments("Item",updates);
         if(changed.length!==updates.length)throw Error("Nie udało się rozliczyć materiałów.");
@@ -59,29 +84,25 @@ Hooks.once("ready", () => {
   }
   const regions={north:"The North",nilfgaard:"Nilfgaard",skellige:"Skellige",dolBlathanna:"Dol Blathanna",mahakam:"Mahakam"};
   const standings={equal:"Equal",tolerated:"Tolerated",hated:"Hated",feared:"Feared",hatedFeared:"Hated & Feared",toleratedFeared:"Tolerated & Feared"};
-  function choose(title,options){
+  async function choose(title,options){
     if(!options.length)throw Error("Brak dostępnych opcji.");
-    const input=prompt(title+"\n"+options.map((x,i)=>(i+1)+". "+x).join("\n"),"1");
-    if(input===null)return -1;
-    const i=Number(input)-1;
-    if(!Number.isInteger(i)||i<0||i>=options.length)throw Error("Wybierz numer z listy.");
-    return i;
+    return weField(title,options);
   }
   async function standing(a,doc){
     const keys=Object.keys(regions);
-    const i=choose("Region · "+doc.name,keys.map(k=>regions[k]+" — "+standings[doc.system.socialStanding[k]]));
+    const i=await choose("Region · "+doc.name,keys.map(k=>regions[k]+" — "+standings[doc.system.socialStanding[k]]));
     if(i<0)return;
     const k=keys[i];
     let code=doc.system.socialStanding[k];
     const job=a.items.find(x=>x.type==="profession")?.name;
-    if(job==="Mage"&&confirm("Zastosować status maga zamiast rasy?"))code=["hatedFeared","tolerated","tolerated","equal","tolerated"][i];
+    if(job==="Mage"&&await weConfirm("Zastosować status maga zamiast rasy?"))code=["hatedFeared","tolerated","tolerated","equal","tolerated"][i];
     if(job?.startsWith("Priest")||job==="Druid"){
-      const j=choose("Status społeczny",["Według rasy",job?.startsWith("Priest")?"Szacunek dla bóstwa":"Skellige lub wieś","Pozostałe społeczności","Wrogość wobec magii i wiary"]);
+      const j=await choose("Status społeczny",["Według rasy",job?.startsWith("Priest")?"Szacunek dla bóstwa":"Skellige lub wieś","Pozostałe społeczności","Wrogość wobec magii i wiary"]);
       if(j<0)return;
       code=[code,"equal","tolerated","hatedFeared"][j];
     }
     if(!standings[code])throw Error("Nieznany status społeczny.");
-    if(confirm(a.name+" • "+regions[k]+" → "+standings[code]+"\nZapisać na karcie i uwzględniać w testach?")){
+    if(await weConfirm(a.name+" • "+regions[k]+" → "+standings[code]+"\nZapisać na karcie i uwzględniać w testach?")){
       await a.update({"system.general.socialStanding":code,["flags."+id+".region"]:k});
       ui.notifications.info(a.name+" • "+standings[code]);
     }
@@ -92,7 +113,7 @@ Hooks.once("ready", () => {
   async function auxiliary(a,title,text,formulas=[]){
     const dice=[...new Set([...formulas,...(text.match(/\b\d{1,2}[dk]\d{1,3}(?:[+-]\d{1,3})?\b/gi)??[])].map(x=>x.toLowerCase().replace("k","d")).filter(x=>/^\d{1,2}d\d{1,3}([+-]\d{1,3})?$/.test(x)))];
     if(!dice.length)return say(a,title,text);
-    const j=choose(title+"\n"+text.slice(0,600),[...dice,"Wyślij opis na czat"]);
+    const j=await choose(title+"\n"+text.slice(0,600),[...dice,"Wyślij opis na czat"]);
     if(j<0)return;
     if(j===dice.length)return say(a,title,text);
     return new Roll(dice[j]).toMessage({speaker:speaker(a),flavor:escape(title)});
@@ -106,11 +127,11 @@ Hooks.once("ready", () => {
         if(x.system[key]>0)parts.push({x,key,label:x.name+" • "+label+" SP "+x.system[key]});
       }
     }
-    const idx=choose("Armored Buffer · trafiona lokacja",parts.map(p=>p.label));
+    const idx=await choose("Armored Buffer · trafiona lokacja",parts.map(p=>p.label));
     if(idx<0)return;
-    const dc=Number(prompt("Wynik ataku przeciwnika (DC)"));
+    const dc=await weField("Wynik ataku przeciwnika (DC)");
     if(!Number.isSafeInteger(dc)||dc<1)return;
-    const level=choose("Poziom rany krytycznej",["Simple","Complex","Difficult","Deadly"])+1;
+    const level=await choose("Poziom rany krytycznej",["Simple","Complex","Difficult","Deadly"])+1;
     if(!level)return;
     await a.doProfessionSkillRoll(skill);
     // The native exploding roll has no return value. Verify success in chat before applying ablation.
@@ -126,7 +147,7 @@ Hooks.once("ready", () => {
       const roll=await new Roll(level+"d10").evaluate();
       await roll.toMessage({speaker:speaker(a),flavor:"Armored Buffer • DC "+dc});
       const before=x.system[key],after=Math.max(0,before-roll.total);
-      if(confirm(parts[idx].label+" • "+before+" → "+after+" SP. Zastosować ablację zamiast rany?"))await x.update({["system."+key]:after});
+      if(await weConfirm(parts[idx].label+" • "+before+" → "+after+" SP. Zastosować ablację zamiast rany?"))await x.update({["system."+key]:after});
     });
     button(modal,"Porażka lub anuluj",()=>modal.remove());
     modal.show();
@@ -134,10 +155,10 @@ Hooks.once("ready", () => {
   async function applyOil(a,item){
     const type={"Cursed Oil":"CursedOne","Hanged Man’s Venom":"Humanoid"}[item.name]??item.name.split(" ")[0];
     const weapons=a.items.filter(x=>x.type==="weapon"&&!x.system.isAmmo&&!x.system.isStored&&!x.system.damageProperties?.oilEffect);
-    const idx=choose(item.name+" · wybierz broń bez oleju",weapons.map(w=>w.name));
+    const idx=await choose(item.name+" · wybierz broń bez oleju",weapons.map(w=>w.name));
     if(idx<0)return;
     const w=weapons[idx],q=Number(item.system.quantity);
-    if(!(q>=1)||!confirm("Zużyć 1 × "+item.name+" na "+w.name+"? +5 przeciw "+type+" przez 30 minut gry."))return;
+    if(!(q>=1)||!await weConfirm("Zużyć 1 × "+item.name+" na "+w.name+"? +5 przeciw "+type+" przez 30 minut gry."))return;
     const [effect]=await w.createEmbeddedDocuments("ActiveEffect",[{
       name:item.name,transfer:false,type:"temporaryItemImprovement",system:{isTransferred:true},
       origin:item.uuid,duration:{seconds:1800,startTime:game.time.worldTime},
@@ -152,19 +173,19 @@ Hooks.once("ready", () => {
   async function mutation(a,item){
     const active=a.effects.find(e=>e.origin===item.uuid);
     if(active){
-      if(confirm("Usunąć premię "+active.name+"?"))await active.delete();
+      if(await weConfirm("Usunąć premię "+active.name+"?"))await active.delete();
       return;
     }
     const s=item.system;
     if(a.type!=="character")throw Error("Wybierz postać.");
     if(Number(s.quantity)<=0)throw Error("Brak mutagenu.");
-    const selection=choose(item.name+" · DC "+s.alchemyDC,["Test alchemii","Zastosuj po udanej mutacji"]);
+    const selection=await choose(item.name+" · DC "+s.alchemyDC,["Test alchemii","Zastosuj po udanej mutacji"]);
     if(selection<0)return;
     if(!selection)return a.rollSkill("alchemy",s.alchemyDC);
     const match=s.effect.match(/^\+(\d+) (melee|hp|ref|will|body|vigor)/i);
     if(!match)throw Error("Sprawdź efekt na karcie.");
     const key={melee:"attackStats.meleeBonus",hp:"derivedStats.hp.totalModifiers",ref:"stats.ref.totalModifiers",body:"stats.body.totalModifiers",will:"stats.will.totalModifiers",vigor:"derivedStats.vigor.totalModifiers"}[match[2].toLowerCase()];
-    if(!confirm("Po sprawdzeniu warunków mutacji dodaj "+s.effect+" do "+a.name+"? Drobna mutacja: "+s.minorMutation+". Rozlicz zużycie i skutki uboczne na karcie."))return;
+    if(!await weConfirm("Po sprawdzeniu warunków mutacji dodaj "+s.effect+" do "+a.name+"? Drobna mutacja: "+s.minorMutation+". Rozlicz zużycie i skutki uboczne na karcie."))return;
     return a.createEmbeddedDocuments("ActiveEffect",[{name:item.name,type:"base",origin:item.uuid,transfer:false,changes:[{key:"system."+key,mode:2,value:match[1],priority:20}]}]);
   }
   async function passive(a,item,skill,description){
@@ -189,7 +210,7 @@ Hooks.once("ready", () => {
     const changes=Object.entries(specs[n]).map(([key,v])=>({key:"system."+key,mode:2,value:String(v),priority:20}));
     const remove=existing&&(!l||existing.changes[0]?.value===changes[0].value||n==="Frenzy"&&!a.statuses.has("poison"));
     const msg=remove?"Usuń premię":(existing?"Zaktualizuj premię":"Dodaj premię")+" +"+changes[0].value;
-    if(!confirm(a.name+" • "+n+" • "+msg+"?\n"+description+"\nSprawdź, czy nie ma już ręcznej premii."+(n==="Frenzy"?" Po wygaśnięciu trucizny ponownie użyj makra.":"")))return;
+    if(!await weConfirm(a.name+" • "+n+" • "+msg+"?\n"+description+"\nSprawdź, czy nie ma już ręcznej premii."+(n==="Frenzy"?" Po wygaśnięciu trucizny ponownie użyj makra.":"")))return;
     if(remove)return existing.delete();
     if(existing)return existing.update({changes});
     return a.createEmbeddedDocuments("ActiveEffect",[{name:n,type:"base",origin:item.uuid,transfer:false,changes,flags:{[id]:{skill:n}}}]);
@@ -210,7 +231,7 @@ Hooks.once("ready", () => {
       }
       const entry=a.flags?.[id]?.actions?.[path];
       if(!entry||!game.user.isGM)throw Error("Wybierz potwora z bestiariusza jako MG.");
-      if(a.name!==name&&!confirm("Użyć "+entry.name+" z karty "+a.name+"?"))return;
+      if(a.name!==name&&!await weConfirm("Użyć "+entry.name+" z karty "+a.name+"?"))return;
       return auxiliary(a,entry.name,[...entry.dc,...entry.rolls].join(" · ")||a.name,entry.rolls);
     }
     const pack=game.packs.get(id+"."+g);
@@ -234,7 +255,7 @@ Hooks.once("ready", () => {
       return a.doProfessionSkillRoll({...skill.toObject?.()??skill,skillName:skill.skillName,definition:description,stat:skill.stat,level:skill.level});
     }
     if(doc.type==="component"&&doc.system.forage&&/^\d+$/.test(doc.system.forage)){
-      if(confirm(name+" • Wilderness Survival DC "+doc.system.forage+" • "+doc.system.quantityObtainable+"\nWykonać test zbierania?"))return a.rollSkill("wilderness",Number(doc.system.forage));
+      if(await weConfirm(name+" • Wilderness Survival DC "+doc.system.forage+" • "+doc.system.quantityObtainable+"\nWykonać test zbierania?"))return a.rollSkill("wilderness",Number(doc.system.forage));
       return doc.sheet.render(true);
     }
     if(!item){
@@ -259,8 +280,8 @@ Hooks.once("ready", () => {
     if(Number(item.system.quantity)<=0)throw Error("Brak zapasu.");
     if(item.type==="alchemical"&&item.system.type==="oil")return applyOil(a,item);
     if(item.type==="weapon"&&!item.system.isAmmo)return a.useItem(item.id);
-    if(item.type==="armor"&&confirm(name+" • "+(item.system.equipped?"Zdjąć?":"Założyć?")))return item.update({"system.equipped":!item.system.equipped});
-    if(item.system.isConsumable&&confirm("Zużyć 1 × "+name+"?"))return a.useItem(item.id);
+    if(item.type==="armor"&&await weConfirm(name+" • "+(item.system.equipped?"Zdjąć?":"Założyć?")))return item.update({"system.equipped":!item.system.equipped});
+    if(item.system.isConsumable&&await weConfirm("Zużyć 1 × "+name+"?"))return a.useItem(item.id);
     const info=item.system.effect||item.system.description?.split("@UUID")[0];
     return info?auxiliary(a,name,info):item.sheet.render(true);
   }
@@ -272,7 +293,7 @@ Hooks.once("ready", () => {
     if(!game.user.isGM)throw Error("Tylko MG.");
     const locked=ownPacks().filter(p=>p.locked);
     if(!locked.length){ui.notifications.info("Kompendia modułu są odblokowane.");return}
-    if(!confirm("Odblokować "+locked.length+" kompendiów Witcher Expanded dla MG? Aktualizacja modułu może zastąpić lokalne edycje. Zachowaj własne kopie w świecie."))return;
+    if(!await weConfirm("Odblokować "+locked.length+" kompendiów Witcher Expanded dla MG? Aktualizacja modułu może zastąpić lokalne edycje. Zachowaj własne kopie w świecie."))return;
     for(const p of locked){
       await p.configure({locked:false});
       if(p.locked)throw Error("Nie udało się odblokować "+p.collection);
@@ -508,8 +529,8 @@ async function createCharacter(){
   const p=pathState,mode=route(),path=paths[mode];
   const count=Math.max(0,Math.floor(s.age/10)-(path?2:0));
   const top=box(({core:"Podstawka",witcher:"Wiedźmin",mage:"A Tome of Chaos"})[mode]+" · "+s.age+" lat · pełne dekady przygód "+count);
-  function fresh(manual){
-   if(p.data&&!confirm("Zastąpić dotychczasowe wyniki ścieżki życia?"))return;
+  async function fresh(manual){
+   if(p.data&&!await weConfirm("Zastąpić dotychczasowe wyniki ścieżki życia?"))return;
    return rebuild({manual,data:null,picks:{},people:{},skip:false});
   }
   action(top,p.data?"Rzuć ponownie całość":"Rzuć całą ścieżkę",()=>fresh(false));
@@ -554,8 +575,8 @@ async function createCharacter(){
    for(const type of ["Sojusznik","Wróg","Inna relacja"])action(contacts,type,()=>{
     p.opened.add("extra"+p.extra.length);return rebuild({extra:[...p.extra,type]});
    });
-   if(p.extra.length)action(contacts,"Usuń ostatni",()=>{
-    if(confirm("Usunąć ostatni dodatkowy kontakt?")){
+   if(p.extra.length)action(contacts,"Usuń ostatni",async()=>{
+    if(await weConfirm("Usunąć ostatni dodatkowy kontakt?")){
      const key="extra"+(p.extra.length-1)+"/";
      return rebuild({extra:p.extra.slice(0,-1),people:Object.fromEntries(Object.entries(p.people).filter(([k])=>!k.startsWith(key)))});
     }
@@ -748,7 +769,7 @@ async function createCharacter(){
  }
  async function save(){
   for(let i=0;i<5;i++)validate(i);
-  if(!confirm("Utworzyć nową postać "+s.name.trim()+"?"))return;
+  if(!await weConfirm("Utworzyć nową postać "+s.name.trim()+"?"))return;
   const items=[];
   async function add(g,name,quantity){
    const data=await source(g,name);
@@ -872,7 +893,7 @@ async function createCharacter(){
   if(busy)return;
   busy=next.disabled=back.disabled=close.disabled=true;
   try{validate(step);
-   if(step===0&&pathState?.data&&pathState.context!==context()&&!confirm("Zmiana pochodzenia lub wieku zastąpi dotychczasową ścieżkę życia. Kontynuować?"))return;
+   if(step===0&&pathState?.data&&pathState.context!==context()&&!await weConfirm("Zmiana pochodzenia lub wieku zastąpi dotychczasową ścieżkę życia. Kontynuować?"))return;
    if(step===5)await save();else{step++;render();body.scrollTop=0}}
   catch(e){msg.textContent=e.message;console.error(id,e)}
   finally{busy=next.disabled=back.disabled=close.disabled=false}
@@ -2481,7 +2502,6 @@ function wePrepareHit(item,damage){
  }
  if(runes.includes("Svarog"))p.armorPiercing=true;
  if(runes.includes("Runeword: Shearing"))p.weShearing=true;
- if(runes.includes("Runeword: Burning")&&confirm("Burning · Zadać obrażenia od ognia? Anuluj, aby zachować zwykły typ obrażeń. Bez automatycznego podpalenia."))damage.type="fire";
  if(item.type!=="spell")return;
  for(const [type,names] of Object.entries(weSchools))if(names.includes(item.name))damage.type=type;
  for(const [status,chance] of weHitConditions[item.name]??[])if(!effects.some(e=>e.statusEffect===status))add(status,chance);
@@ -2589,7 +2609,7 @@ async function weSocket(actor,weapon,rune){
  if((word&&ids.length)||weRunes(weapon).some(n=>n.startsWith("Runeword:")))throw Error("Słowo runiczne wymaga osobnej broni. Najpierw usuń obecne ulepszenia.");
  const slots=word?(/^Greater/.test(rune.system.description)?3:2):1;
  if(!(Number(weapon.system.enhancements)-ids.length>=slots))throw Error("Wymagane wolne gniazda: "+slots);
- if(weSocketBusy.has(actor.uuid)||!confirm(rune.name+" → "+weapon.name+" · Umieścić w broni?"))return;
+ if(weSocketBusy.has(actor.uuid)||!await weConfirm(rune.name+" → "+weapon.name+" · Umieścić w broni?"))return;
  weSocketBusy.add(actor.uuid);
  let created;
  try{
@@ -2619,6 +2639,100 @@ function weDropRune(event,actor){
  if(!pack&&globalThis.fromUuidSync?.(data.uuid)?.type!=="enhancement")return;
  event.preventDefault();event.stopImmediatePropagation();
  fromUuid(data.uuid).then(rune=>weSocket(actor,weapon,rune)).catch(error=>ui.notifications.warn(error.message));
+}
+// The system builds the attack form asynchronously. Bind choices to this one
+// invocation, then let its own callback read the selected damage type.
+function weAttackFields(options,ctx){
+ const view=document.createElement("template");
+ view.innerHTML=options.content;
+ const root=view.content;
+ function addType(select,key){
+  if(select.querySelector('option[value="'+key+'"]'))return;
+  const label=game.i18n.localize("WITCHER.DamageType."+key);
+  element(select,"option",label).value=key;
+ }
+ if(ctx.burning){
+  const select=root.querySelector('select[name="damageType"]');
+  if(select)addType(select,"fire");
+ }
+ if(ctx.charge){
+  const row=root.querySelector('[name="customDmg"]')?.closest("tr");
+  if(row){
+   const extra=document.createElement("tr");
+   element(element(extra,"td"),"label","Szarża (m)");
+   const field=element(element(extra,"td"),"input");
+   Object.assign(field,{type:"number",name:"weCharge",min:"0",max:"999",step:"1",className:"small"});
+   field.defaultValue="0";
+   row.after(extra);
+  }
+ }
+ if(ctx.water){
+  const label=element(root,"label",game.i18n.localize("WITCHER.Dialog.damageType")+" ");
+  const select=element(label,"select");
+  select.name="damageType";
+  for(const key of ["slashing","piercing","bludgeoning"])addType(select,key);
+  element(root,"br");
+ }
+ if(ctx.veles){
+  const label=element(root,"label","Veles · Greater Focus (+2) ");
+  Object.assign(element(label,"input"),{type:"checkbox",name:"weVeles"});
+ }
+ const original=options.ok.callback;
+ return {...options,content:view.innerHTML,ok:{...options.ok,callback:function(event,button,...args){
+  const result=original.call(this,event,button,...args);
+  const fields=button.form.elements;
+  if(ctx.water)ctx.item.updateSource({"system.damageType":fields.damageType.value});
+  if(fields.weVeles?.checked)result.customModifier=Number(result.customModifier||0)+2;
+  const meters=Number(fields.weCharge?.value);
+  if(Number.isInteger(meters)&&meters>0&&meters<=999)result.customDmg=(result.customDmg||0)+"+"+meters+"d6";
+  return result;
+ }}};
+}
+function weInstallAttacks(actor,extend){
+ const Dialog=foundry.applications?.api?.DialogV2;
+ if(!Dialog)return;
+ const pending=new Set();
+ for(const method of ["weaponAttack","castSpell"]){
+  extend(actor,method,base=>async function(item,...args){
+   const spell=method==="castSpell";
+   const water=spell&&item.name==="Water Jet";
+   // Only the transient copy sees the spell's chosen type. Keep its embedded UUID.
+   if(water)item=item.clone({},{keepId:true});
+   const ctx={item,water,spell,
+    veles:spell&&this.items.some(w=>w.type==="weapon"&&w.system.equipped&&!w.system.isStored&&weRunes(w).includes("Veles")),
+    burning:!spell&&weRunes(item).includes("Runeword: Burning"),
+    charge:!spell&&weGear(item)?.weapon?.charging};
+   pending.add(ctx);
+   try{return await base.call(this,item,...args)}finally{pending.delete(ctx)}
+  });
+ }
+ extend(Dialog,"prompt",base=>function(options,...args){
+  if(pending.size&&typeof options?.content==="string"&&options.ok?.callback){
+   const title=options.window?.title;
+   const ctx=Array.from(pending).find(c=>c.spell?
+    title===game.i18n.localize("WITCHER.Spell.MagicCost")&&options.content.includes('name="customMod"'):
+    title===game.i18n.localize("WITCHER.Dialog.attackWith")+": "+c.item.name&&options.content.includes("weapon_roll_sheet"));
+   if(ctx){
+    pending.delete(ctx);
+    if(ctx.burning||ctx.charge||ctx.water||ctx.veles)options=weAttackFields(options,ctx);
+   }
+  }
+  return base.call(this,options,...args);
+ });
+}
+const weSplitCount=new WeakMap();
+function weSplitField(message,html){
+ const damage=message.system?.damage;
+ if(message.isContentVisible===false||!damage?.properties?.effects?.some(e=>e.id==="weSplitAmmo00001"))return;
+ const root=html?.[0]??html;
+ const button=root?.querySelector("button.damage");
+ if(!button||root.querySelector(".we-split"))return;
+ const label=document.createElement("label");
+ label.className="we-split";label.textContent="Split · przewaga nad obroną ";
+ const select=element(label,"select");
+ for(const n of [1,2,3])element(select,"option",n===3?"3+":String(n)).value=String(n);
+ button.before(label);
+ button.addEventListener("click",()=>weSplitCount.set(message.system.damage,Number(select.value)),true);
 }
 
 // TheWitcherTRPG 13.0.1. Extend the native attack / defense / damage pipeline in memory.
@@ -2919,7 +3033,7 @@ async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/T
   throw Error("Oznacz rzucającego czar jako cel.");
  if(damage.cast==="Yrden"&&actor.effects?.some(e=>e.name==="Yrden"&&!e.disabled))throw Error("Yrden już działa na ten cel.");
  if(["Aard","Aard Sweep","Cursed Illness","Quen","Active Shield","Yrden"].includes(damage.cast)&&!damage.sta){
-  damage.sta=Number(prompt("Ile STA wydano przed uwzględnieniem Focus?"));
+  damage.sta=await weField("Ile STA wydano przed uwzględnieniem Focus?");
   if(!Number.isInteger(damage.sta)||damage.sta<=0)throw Error("Brak wartości STA.");
  }
  if(damage.cast==="Cursed Illness"&&![2,4,6].includes(damage.sta))throw Error("Cursed Illness wymaga 2, 4 lub 6 STA.");
@@ -2997,10 +3111,11 @@ function installMechanics(){
   weIndex(doc);
   for(const bar of document.querySelectorAll(".we-damage-actions"))wePaint(bar,bar.dataset.rollId);
  });
- Hooks.on("renderChatMessageHTML",weDamageButton);
+ Hooks.on("renderChatMessageHTML",(message,html)=>{weSplitField(message,html);weDamageButton(message,html)});
  // Chat history may already have rendered by the time ready runs.
  if(typeof document!=="undefined")for(const row of document.querySelectorAll("[data-message-id]")){
   const message=game.messages?.get(row.dataset.messageId);
+  if(message)weSplitField(message,row);
   if(message&&(row.querySelector(".damage-message")||weCast(message)))weDamageButton(message,row);
  }
  Hooks.on("updateChatMessage",message=>{
@@ -3044,17 +3159,7 @@ function installMechanics(){
   if(damage.type!=="fire"&&(damage.properties.armorPiercing||damage.properties.improvedArmorPiercing))return reduced;
   return Math.floor(total/2);
  });
- // castSpell constructs the check synchronously before opening the native casting dialog.
- const greater=new WeakSet();
- extend(actor,"castSpell",base=>function(...args){
-  if(!this.items.some(w=>w.type==="weapon"&&w.system.equipped&&!w.system.isStored&&weRunes(w).includes("Veles"))||
-     !confirm("Rzucasz przez broń z Veles? Greater Focus +2 do trudności czaru."))return base.apply(this,args);
-  greater.add(this);
-  try{return base.apply(this,args)}finally{greater.delete(this)}
- });
- extend(actor,"addAllModifiers",base=>function(...args){
-  return base.apply(this,args)+(greater.has(this)?" +2[Greater Focus]":"");
- });
+ weInstallAttacks(actor,extend);
  extend(item,"update",base=>async function(delta,...args){
   const value=delta["system.reliable"]??delta["system.reliability"]??delta.system?.reliable;
   if(this.type==="weapon"&&Number(value)<this.system.reliable&&weRunes(this).includes("Chemobog")){
@@ -3119,28 +3224,16 @@ function installMechanics(){
   // A second click on a strong attack must not double the previous roll again.
   const copy={...damage,itemUuid:damage.itemUuid??this.uuid,properties:foundry.utils.deepClone(damage.properties??{})};
   wePrepareHit(this,copy);
-  if(this.name==="Water Jet"){
-   const choice=prompt("Water Jet · 1 cięte, 2 kłute, 3 obuchowe","1");
-   copy.type=({"1":"slashing","2":"piercing","3":"bludgeoning"})[choice];
-   if(!copy.type)return;
-  }
   if(copy.properties.effects?.some(e=>e.id==="weSplitAmmo00001")){
-   const margin=prompt("Split · przewaga nad obroną (do 3 trafień)","1");
-   if(margin===null)return;
-   if(!/^\d+$/.test(margin)||+margin<=0)return ui.notifications.warn("Wymagana dodatnia przewaga.");
    return (async()=>{
-    for(let i=0;i<Math.min(3,+margin);i++){
+    const count=weSplitCount.get(damage)??await weField("Split · przewaga nad obroną");
+    weSplitCount.delete(damage);
+    for(let i=0;i<Math.min(3,count);i++){
      await base.call(this,{...copy,properties:foundry.utils.deepClone(copy.properties),location:{name:"randomHuman"}},...args);
     }
    })();
   }
   if(traits?.brawling)copy.formula="("+copy.formula+")+1d6";
-  if(traits?.charging){
-   const meters=prompt("Szarża konna · przebyte metry (0 dla zwykłego ataku)","0");
-   if(meters===null)return;
-   if(!/^\d{1,3}$/.test(meters))return ui.notifications.warn("Podaj całkowitą liczbę metrów.");
-   if(+meters)copy.formula="("+copy.formula+")+"+Number(meters)+"d6";
-  }
   return base.call(this,copy,...args);
  });
  // Native damage resolves percentage rolls before armor, then applies statuses even on a block.

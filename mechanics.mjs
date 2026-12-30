@@ -296,7 +296,7 @@ async function weApply(message,load=()=>import(foundry.utils.getRoute("systems/T
   throw Error("Oznacz rzucającego czar jako cel.");
  if(damage.cast==="Yrden"&&actor.effects?.some(e=>e.name==="Yrden"&&!e.disabled))throw Error("Yrden już działa na ten cel.");
  if(["Aard","Aard Sweep","Cursed Illness","Quen","Active Shield","Yrden"].includes(damage.cast)&&!damage.sta){
-  damage.sta=Number(prompt("Ile STA wydano przed uwzględnieniem Focus?"));
+  damage.sta=await weField("Ile STA wydano przed uwzględnieniem Focus?");
   if(!Number.isInteger(damage.sta)||damage.sta<=0)throw Error("Brak wartości STA.");
  }
  if(damage.cast==="Cursed Illness"&&![2,4,6].includes(damage.sta))throw Error("Cursed Illness wymaga 2, 4 lub 6 STA.");
@@ -374,10 +374,11 @@ function installMechanics(){
   weIndex(doc);
   for(const bar of document.querySelectorAll(".we-damage-actions"))wePaint(bar,bar.dataset.rollId);
  });
- Hooks.on("renderChatMessageHTML",weDamageButton);
+ Hooks.on("renderChatMessageHTML",(message,html)=>{weSplitField(message,html);weDamageButton(message,html)});
  // Chat history may already have rendered by the time ready runs.
  if(typeof document!=="undefined")for(const row of document.querySelectorAll("[data-message-id]")){
   const message=game.messages?.get(row.dataset.messageId);
+  if(message)weSplitField(message,row);
   if(message&&(row.querySelector(".damage-message")||weCast(message)))weDamageButton(message,row);
  }
  Hooks.on("updateChatMessage",message=>{
@@ -421,17 +422,7 @@ function installMechanics(){
   if(damage.type!=="fire"&&(damage.properties.armorPiercing||damage.properties.improvedArmorPiercing))return reduced;
   return Math.floor(total/2);
  });
- // castSpell constructs the check synchronously before opening the native casting dialog.
- const greater=new WeakSet();
- extend(actor,"castSpell",base=>function(...args){
-  if(!this.items.some(w=>w.type==="weapon"&&w.system.equipped&&!w.system.isStored&&weRunes(w).includes("Veles"))||
-     !confirm("Rzucasz przez broń z Veles? Greater Focus +2 do trudności czaru."))return base.apply(this,args);
-  greater.add(this);
-  try{return base.apply(this,args)}finally{greater.delete(this)}
- });
- extend(actor,"addAllModifiers",base=>function(...args){
-  return base.apply(this,args)+(greater.has(this)?" +2[Greater Focus]":"");
- });
+ weInstallAttacks(actor,extend);
  extend(item,"update",base=>async function(delta,...args){
   const value=delta["system.reliable"]??delta["system.reliability"]??delta.system?.reliable;
   if(this.type==="weapon"&&Number(value)<this.system.reliable&&weRunes(this).includes("Chemobog")){
@@ -496,28 +487,16 @@ function installMechanics(){
   // A second click on a strong attack must not double the previous roll again.
   const copy={...damage,itemUuid:damage.itemUuid??this.uuid,properties:foundry.utils.deepClone(damage.properties??{})};
   wePrepareHit(this,copy);
-  if(this.name==="Water Jet"){
-   const choice=prompt("Water Jet · 1 cięte, 2 kłute, 3 obuchowe","1");
-   copy.type=({"1":"slashing","2":"piercing","3":"bludgeoning"})[choice];
-   if(!copy.type)return;
-  }
   if(copy.properties.effects?.some(e=>e.id==="weSplitAmmo00001")){
-   const margin=prompt("Split · przewaga nad obroną (do 3 trafień)","1");
-   if(margin===null)return;
-   if(!/^\d+$/.test(margin)||+margin<=0)return ui.notifications.warn("Wymagana dodatnia przewaga.");
    return (async()=>{
-    for(let i=0;i<Math.min(3,+margin);i++){
+    const count=weSplitCount.get(damage)??await weField("Split · przewaga nad obroną");
+    weSplitCount.delete(damage);
+    for(let i=0;i<Math.min(3,count);i++){
      await base.call(this,{...copy,properties:foundry.utils.deepClone(copy.properties),location:{name:"randomHuman"}},...args);
     }
    })();
   }
   if(traits?.brawling)copy.formula="("+copy.formula+")+1d6";
-  if(traits?.charging){
-   const meters=prompt("Szarża konna · przebyte metry (0 dla zwykłego ataku)","0");
-   if(meters===null)return;
-   if(!/^\d{1,3}$/.test(meters))return ui.notifications.warn("Podaj całkowitą liczbę metrów.");
-   if(+meters)copy.formula="("+copy.formula+")+"+Number(meters)+"d6";
-  }
   return base.call(this,copy,...args);
  });
  // Native damage resolves percentage rolls before armor, then applies statuses even on a block.

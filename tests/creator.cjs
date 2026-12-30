@@ -16,7 +16,7 @@ const fs=require('fs');
  await p.evaluate(([groups,map])=>{
  window.Hooks={once:(_,cb)=>window.ready=cb};
  window.Roll=class{constructor(f){this.total=Math.min(5,Number(f.split("d")[1]))}async evaluate(){return this}};
- window.mod={};window.confirm=()=>true;
+ window.mod={};window.confirm=window.prompt=()=>{throw Error("Browser dialog")};
  window.ui={notifications:{info:()=>{},error:console.error}};
  window.CONFIG={WITCHER:{skillMap:map}};window.Actor={create:async d=>{window.created=d;return {name:d.name,sheet:{render:()=>{}}}}};
  window.game={modules:{get:()=>mod},packs:new Map(Object.entries(groups).map(([k,v])=>['witcher-expanded.'+k,{getIndex:async()=>v,getDocument:async id=>({toObject:()=>structuredClone(v.find(x=>x._id===id))})}])),user:{isGM:true,id:'abc'}};
@@ -59,7 +59,58 @@ const fs=require('fs');
   game.system={id:"TheWitcherTRPG",version:"v13.0.1"};
   for(const key of ["Actor","Item","ChatMessage"])CONFIG[key]={documentClass:class{}};
   window.ChatMessage={create:data=>data};
+  const weaponHTML='<div class="weapon_roll_sheet"><select name="damageType"><option value="slashing">Slashing</option><option value="piercing">Piercing</option></select><table><tr><td><input name="customDmg" value="0"></td></tr></table></div>';
+  const spellHTML='<input name="customMod" value="0">';
+  game.i18n={localize:k=>k};
+  let checkForm;
+  const DialogV2={prompt:async options=>{
+   const form=document.createElement("form");
+   form.innerHTML=options.content;
+   checkForm(form.elements);
+   return options.ok.callback(null,{form});
+  }};
+  window.foundry={applications:{api:{DialogV2}}};
+  class Attacker{
+   items=[];
+   async weaponAttack(w){
+    await Promise.resolve();
+    return DialogV2.prompt({window:{title:"WITCHER.Dialog.attackWith: "+w.name},content:weaponHTML,
+     ok:{callback:(_,b)=>({damageType:b.form.elements.damageType.value,customDmg:b.form.elements.customDmg.value})}});
+   }
+   async castSpell(spell){
+    const choice=await DialogV2.prompt({window:{title:"WITCHER.Spell.MagicCost"},content:spellHTML,
+     ok:{callback:(_,b)=>({customModifier:b.form.elements.customMod.value})}});
+    return {...choice,type:spell.system.damageType};
+   }
+  }
+  CONFIG.Actor.documentClass=Attacker;
   installMechanics();
+  const attacker=new Attacker(),blade=structuredClone(weapon);
+  blade.system.enhancementItems=[{name:"Runeword: Burning(Applied)"}];
+  checkForm=elements=>{
+   const select=elements.damageType;
+   if(select.value!=="slashing"||select.querySelectorAll('option[value="fire"]').length!==1)throw Error("Burning options");
+   select.value="fire";
+  };
+  if((await attacker.weaponAttack(blade)).damageType!=="fire")throw Error("Burning selection");
+  checkForm=fields=>{if(fields.damageType.querySelector('[value="fire"]'))throw Error("Fire leaked")};
+  await attacker.weaponAttack(weapon);
+  blade.flags["witcher-expanded"].weapon.charging=true;
+  checkForm=fields=>{fields.weCharge.value="4";fields.customDmg.value="2"};
+  if((await attacker.weaponAttack(blade)).customDmg!=="2+4d6")throw Error("Charge");
+  attacker.items=[{type:"weapon",system:{equipped:true,enhancementItems:[{name:"Veles"}]}}];
+  const jet={name:"Water Jet",system:{damageType:"elemental"},clone(){return {...this,system:{...this.system},updateSource(data){this.system.damageType=data["system.damageType"]}}}};
+  checkForm=fields=>{fields.damageType.value="piercing";fields.weVeles.checked=true;fields.customMod.value="-1"};
+  const cast=await attacker.castSpell(jet);
+  if(cast.type!=="piercing"||cast.customModifier!==1||jet.system.damageType!=="elemental")throw Error("Water Jet or Veles");
+  const splitRow=document.createElement("div");
+  const splitDamage={properties:{effects:[{id:"weSplitAmmo00001"}]}};
+  splitRow.innerHTML='<button class="damage">Damage</button>';
+  hooks.renderChatMessageHTML({system:{damage:splitDamage}},splitRow);
+  splitRow.querySelector("select").value="3";
+  splitRow.querySelector("button").click();
+  if(weSplitCount.get(splitDamage)!==3)throw Error("Split selection");
+
   if(ChatMessage.create({type:0}).type!=="base"||ChatMessage.create({type:"0"}).style!==0||ChatMessage.create({type:"attack"}).type!=="attack")throw Error("Chat type");
   const render=hooks.renderChatMessageHTML;
   render({...hit,isContentVisible:false},chat);
@@ -95,7 +146,7 @@ const fs=require('fs');
   const sent=[];
   game.settings={get:()=>"gmroll"};
   window.ChatMessage={getSpeaker:({actor:a})=>({alias:a.name}),applyRollMode:(data,m)=>data.mode=m,create:data=>sent.push(data)};
-  window.foundry={applications:{handlebars:{renderTemplate:async(_,ctx)=>'<section class="chat-item-description"><header class="chat-item-header">'+ctx.item.name+'</header><div class="list-item-description"><h4>Description</h4><span>'+ctx.item.system.description+'</span></div><span class="item-tag"><i class="fa-coins"></i>11</span></section>'}}};
+  window.foundry={utils:{escapeHTML:x=>x},applications:{api:{DialogV2:{confirm:async()=>true}},handlebars:{renderTemplate:async(_,ctx)=>'<section class="chat-item-description"><header class="chat-item-header">'+ctx.item.name+'</header><div class="list-item-description"><h4>Description</h4><span>'+ctx.item.system.description+'</span></div><span class="item-tag"><i class="fa-coins"></i>11</span></section>'}}};
   actor.name="Gerwin";
   const send=document.createElement("a");send.className="item-chat";send.innerHTML="<i></i>";
   row.append(send);send.addEventListener("click",()=>sent.push("duplicate"));
